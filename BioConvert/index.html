@@ -965,6 +965,24 @@ html[data-theme=light] #bc .vr.big[id$="-r-b"]::after{background:radial-gradient
 #bc.hasres .vr.big[id$="-r-b"]::after{opacity:1;transform:none}
 /* changement de thème en fondu */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+
+/* ---------- v8.2 ---------- */
+/* Android : la page défile dans <body> (barre de défilement d'élément, masquable) au lieu du document */
+html.bscroll{height:100%;overflow:hidden}
+html.bscroll body{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.bscroll body::-webkit-scrollbar{display:none!important;width:0!important}
+/* plus de tache derrière le résultat : le champ du résultat prend un liseré bleu discret quand il y a un résultat */
+#bc .vr.big[id$="-r-b"]::after{display:none!important}
+#bc .vr.big[id$="-r-b"] .val{transition:border-color .5s cubic-bezier(.22,1,.36,1),color .3s}
+#bc.hasres .vr.big[id$="-r-b"] .val{border-color:rgba(10,132,255,.45)!important}
+html[data-theme=light] #bc.hasres .vr.big[id$="-r-b"] .val{border-color:rgba(0,122,255,.4)!important}
+/* notes sous le résultat (« Multiplier par… », « Unités équivalentes ») retirées ; seules les erreurs restent */
+#bc .tip:not(.err):not(.warn){display:none!important}
+/* « Données » inutile au-dessus de Valeur / Résultat */
+#bc.cv .view .gh[data-key="known"]{display:none!important}
+#bc.cv .fgrp{margin-bottom:28px}
+/* bouton inactif plus discret */
+#bc .acts .ab:disabled{opacity:.32!important}
 </style>
 </head>
 <body>
@@ -1632,6 +1650,8 @@ BC.addEventListener('touchend',e=>{if(selJust&&e.target===selJust){const el=selJ
 (()=>{const _s=show;show=function(v,o){_s(v,o);BC.classList.toggle('hasres',v!=null)};
  let vt=false;BC.addEventListener('click',e=>{if(vt||RM||!document.startViewTransition||!e.target.closest('#themeBtn'))return;
   e.stopImmediatePropagation();e.preventDefault();document.startViewTransition(()=>{vt=true;$('themeBtn').click();vt=false})},true)})();
+/* ---------- 15f. Android : défilement dans <body> (barre masquable) ---------- */
+if(/Android/i.test(navigator.userAgent)){root.classList.add('bscroll');document.body.addEventListener('scroll',()=>dispatchEvent(new Event('scroll')),{passive:true})}
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
