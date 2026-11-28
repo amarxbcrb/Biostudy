@@ -1004,6 +1004,23 @@ html[data-theme] #bc .acts .ab:not(:first-child){background:var(--flat)!importan
 html[data-theme] #bc .acts .ab:not(:first-child) .ic{color:var(--flat-tx)!important}
 html[data-theme] #bc .acts .ab.ab:first-child,html[data-theme] #bc .acts .ab.ab:not(:first-child),html[data-theme=light] #bc .acts .ab.ab:first-child,html[data-theme=light] #bc .acts .ab.ab:not(:first-child){box-shadow:none!important}
 html[data-theme] #bc .rg.rg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- v8.4 : du relief partout, la même recette en clair et en sombre ----------
+   Toutes les commandes (pilule, menu, barre, grandeur recherchée, ⇅, unités, exposants, Enregistrer) = même verre
+   bombé : fond translucide, reflet en haut, ombre douce dessous. Copier = même relief, plein. Champs = creusés. */
+html[data-theme]{--gl-top:inset 0 1px 0 rgba(255,255,255,.22);--gl-bot:inset 0 -1px 0 rgba(0,0,0,.25);--gl-drop:0 6px 18px rgba(0,0,0,.45);--gl-drop-s:0 3px 10px rgba(0,0,0,.4);
+ --gl-fill:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));--well-in:inset 0 2px 6px rgba(0,0,0,.55);--well-bd:rgba(255,255,255,.1)}
+html[data-theme=light]{--gl-top:inset 0 1px 0 rgba(255,255,255,1);--gl-bot:inset 0 -1px 0 rgba(0,0,0,.06);--gl-drop:0 6px 18px rgba(0,0,0,.1);--gl-drop-s:0 3px 10px rgba(0,0,0,.08);
+ --gl-fill:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.7));--well-in:inset 0 2px 5px rgba(0,0,0,.08);--well-bd:rgba(0,0,0,.08)}
+html[data-theme] #bc :is(.tools,.mb,.nav-in,.seg.cal,.swap){background:var(--gl-fill),var(--fl-bg)!important;box-shadow:var(--gl-top),var(--gl-bot),var(--gl-drop)!important}
+html[data-theme] #bc .vr :is(.sel,.exp),html[data-theme] #bc .acts .ab.ab:not(:first-child){background-image:var(--gl-fill)!important;box-shadow:var(--gl-top),var(--gl-bot),var(--gl-drop-s)!important;border:var(--fl-bd)!important}
+html[data-theme] #bc .vr .sel.ucap:not(.one):not(.u1){background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e"),var(--gl-fill)!important;background-repeat:no-repeat,no-repeat!important;background-position:right 12px center,0 0!important;background-size:12px,100% 100%!important}
+html[data-theme] #bc .acts .ab.ab:first-child{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 3px rgba(0,0,0,.12),var(--gl-drop)!important;
+ background-image:linear-gradient(180deg,rgba(255,255,255,.0),rgba(0,0,0,.06))!important}
+html[data-theme=light] #bc .acts .ab.ab:first-child{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 3px rgba(0,0,0,.3),var(--gl-drop)!important;background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0))!important}
+html[data-theme] #bc :is(.sl,.cal .th){background:var(--gl-fill)!important;box-shadow:var(--gl-top),var(--gl-drop-s)!important}
+html[data-theme] #bc .vr .val{box-shadow:var(--well-in)!important;border-color:var(--well-bd)!important}
+html[data-theme] #bc .acts .ab:disabled{box-shadow:none!important}
 </style>
 </head>
 <body>
