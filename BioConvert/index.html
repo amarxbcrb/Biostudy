@@ -1091,6 +1091,47 @@ html[data-theme] #bc .acts .ab:disabled{opacity:.35!important;box-shadow:none!im
  html[data-theme] #bc .grp.cvg>.vr.big+.vr.big{padding:22px 0 26px 40px!important}
  html[data-theme] #bc .vr.big .val{height:70px!important;font-size:50px!important}
 }
+
+/* ---------- v10 : verre liquide (moteur /verre-liquide.js, même rendu que @zakisheriff/liquid-glass) ----------
+   Les éléments en verre reçoivent la classe .vl : verre peu flou et très saturé, filet du bord calculé au pixel
+   (::before), lueur qui suit le doigt à l'appui (::after), réfraction du bord sur Chrome / Edge.
+   « #bc#bc » : deux identifiants pour passer devant toutes les couches précédentes. */
+html[data-theme] #bc#bc .vl{background-color:var(--vl-f,var(--vl-fill))!important;background-image:none!important;border:0!important;
+ box-shadow:var(--vl-sh,var(--vl-shadow)),inset 0 0 0 .5px var(--vl-edge)!important;
+ -webkit-backdrop-filter:blur(var(--vl-b,var(--vl-blur))) saturate(var(--vl-sat))!important;
+ backdrop-filter:blur(var(--vl-b,var(--vl-blur))) saturate(var(--vl-sat)) brightness(var(--vl-bri))!important}
+html[data-theme] #bc#bc .vl[data-vl-refr]{backdrop-filter:var(--vl-refr) blur(var(--vl-b,var(--vl-blur))) saturate(var(--vl-sat)) brightness(var(--vl-bri))!important}
+html[data-theme] #bc#bc .vl::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;padding:0!important;border-radius:inherit;
+ background:var(--vl-rim,none) 0 0/100% 100% no-repeat!important;opacity:var(--vl-rim-o)!important;-webkit-mask:none!important;mask:none!important;pointer-events:none;z-index:0!important}
+html[data-theme] #bc#bc .vl::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;padding:0!important;border-radius:inherit;
+ background:radial-gradient(ellipse 85% 85% at var(--vl-x,50%) var(--vl-y,50%),var(--vl-glow),transparent)!important;-webkit-mask:none!important;mask:none!important;
+ opacity:0!important;transition:opacity .36s ease!important;pointer-events:none;z-index:0!important}
+html[data-theme] #bc#bc .vl[data-pressed]::after{opacity:1!important;transition-duration:80ms!important}
+html[data-theme] #bc#bc .vl[data-pressed]{background-color:var(--vl-fill-p)!important}
+/* Copier : bouton plein teinté de l'accent ; inactif = verre */
+html[data-theme] #bc#bc .vl-filled{--vl-f:var(--vl-accent);--vl-glow:rgb(255 255 255/.24);color:#fff!important}
+html[data-theme] #bc#bc .vl-filled .ic{color:#fff!important}
+html[data-theme] #bc#bc .vl-filled[data-pressed]{background-color:color-mix(in srgb,var(--vl-accent) 82%,#fff)!important}
+html[data-theme] #bc#bc .vl-filled:disabled{--vl-f:var(--vl-fill);color:var(--tx)!important;opacity:.45!important}
+html[data-theme] #bc#bc .vl-filled:disabled .ic{color:var(--tx)!important}
+/* unités : garder le chevron */
+html[data-theme] #bc#bc :is(.vr,#ru) .sel.ucap.vl:not(.one):not(.u1){background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e")!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px!important}
+/* ⇅ : l'anneau de la couleur de la carte reste ; l'appui ne rétrécit plus (le moteur gonfle) */
+html[data-theme] #bc#bc .swap.vl{box-shadow:var(--vl-shadow),inset 0 0 0 .5px var(--vl-edge),0 0 0 6px var(--v9-card)!important;color:var(--tx)!important}
+#bc#bc .swap:active{transform:translate(-50%,50%)!important}
+@media (min-width:1024px){#bc#bc .swap:active{transform:translate(50%,-50%)!important}}
+#bc#bc :is(.mb,.tb,.vr .sel,.acts .ab):active{transform:none!important;opacity:1!important}
+/* barre d'onglets : pastille de sélection au repos, lentille de verre qui grossit quand on la touche ou la glisse */
+html[data-theme] #bc#bc .sl.vl{background-color:var(--vl-tab-sel)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:absolute!important}
+html[data-theme] #bc#bc .sl.vl::before{opacity:0!important;transition:opacity .25s!important}
+html[data-theme] #bc#bc .sl.vl::after{display:none!important}
+html[data-theme] #bc#bc .sl.vl.interacting{background-color:rgb(255 255 255/.09)!important;box-shadow:var(--vl-lens-sh),inset 0 0 0 .5px var(--vl-lens-edge)!important;
+ -webkit-backdrop-filter:blur(.3px) saturate(1.5) brightness(1.06)!important;backdrop-filter:blur(.3px) saturate(1.5) brightness(1.06)!important}
+html[data-theme] #bc#bc .sl.vl.interacting[data-vl-refr]{backdrop-filter:var(--vl-refr) blur(.3px) saturate(1.5) brightness(1.06)!important}
+html[data-theme] #bc#bc .sl.vl.interacting::before{opacity:.5!important}
+html[data-theme=light] #bc#bc .sl.vl.interacting{background-color:rgb(255 255 255/.14)!important;box-shadow:var(--vl-lens-sh),inset 0 0 0 .5px var(--vl-lens-edge),inset 0 3px 7px rgb(45 48 53/.1),inset 0 -1px 2px rgb(255 255 255/.8)!important}
+html[data-theme] #bc#bc .cal .th{background:var(--vl-tab-sel)!important;box-shadow:none!important}
+html[data-theme=dark] #bc#bc .cal .th{background:rgb(255 255 255/.14)!important}
 </style>
 </head>
 <body>
@@ -1143,6 +1184,7 @@ html[data-theme] #bc .acts .ab:disabled{opacity:.35!important;box-shadow:none!im
 </div>
 
 <script src="/liquid-glass.js"></script>
+<script src="/verre-liquide.js"></script>
 <script>
 (()=>{'use strict';
 /* ---------- 1. Outils ---------- */
@@ -1777,6 +1819,15 @@ if(/[?&#]tests\b/.test(location.search+location.hash)){const R=BioConvertTests()
   box.innerHTML=`<b>Tests BioConvert : ${R.filter(x=>x.ok).length}/${R.length}</b><br><br>`+R.map(x=>`<div class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${esc(x.n)}${x.got?` → ${esc(x.got)}`:''}</div>`).join('')+'<br><button type="button" class="clr" style="width:100%" onclick="this.parentNode.remove()">Fermer</button>';BC.appendChild(box)}
 /* pied de page : placé dans la page, sous le contenu */
 applyFx();
+/* 16. verre liquide (/verre-liquide.js) : reflet du bord, réfraction, appui façon gelée */
+if(window.VL){
+ VL.glass(document.querySelector('#bc .tools'));VL.glass($('mb'),{press:true});
+ document.querySelectorAll('#bc .tools .tb').forEach(b=>VL.press(b));
+ VL.glass($('nav'),{variant:'nav'});VL.glass(sl,{kind:'lens'});
+ VL.all('#bc .seg.cal');VL.all('#bc .swap',{press:true});
+ VL.glass($('bCopy'),{variant:'filled',press:true});VL.glass($('bSave'),{press:true});
+ VL.all('#bc .vr .sel,#ru .sel',{refract:false,press:true});
+}
 document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.modern-transparent-footer');if(f)$('shell').appendChild(f)});
 })();
 </script>
