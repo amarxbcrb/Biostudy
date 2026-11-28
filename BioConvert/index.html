@@ -752,11 +752,11 @@ html[data-theme=light]{--amb1:rgba(0,122,255,.30);--amb2:rgba(175,82,222,.20);--
  --rim:linear-gradient(150deg,#fff,rgba(255,255,255,.6) 30%,rgba(255,255,255,.25) 60%,rgba(255,255,255,.9));
  --well:rgba(118,118,128,.1);--chip:rgba(118,118,128,.12);--card-2:rgba(255,255,255,.75)}
 #bc::before,[data-theme] #bc::before{display:block!important;opacity:var(--amb-o);filter:blur(70px);will-change:transform,opacity;
- background:radial-gradient(circle at var(--ax1) var(--ay1),var(--amb1),transparent 38%),radial-gradient(circle at var(--ax2) var(--ay2),var(--amb2),transparent 40%),radial-gradient(circle at var(--ax3) var(--ay3),var(--amb3),transparent 40%)!important;
+ background:radial-gradient(circle at 18% 22%,var(--amb1),transparent 38%),radial-gradient(circle at 85% 55%,var(--amb2),transparent 40%),radial-gradient(circle at 35% 88%,var(--amb3),transparent 40%)!important;
  animation:bcDrift 16s ease-in-out infinite alternate,bcAmoled 11s ease-in-out infinite!important}
 /* l'ambiance respire : lumière → noir AMOLED pur → lumière, pendant que les taches dérivent */
 @keyframes bcDrift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-4%) scale(1.12)}66%{transform:translate(-5%,5%) scale(.94)}100%{transform:translate(3%,2%) scale(1.06) rotate(6deg)}}
-@keyframes bcAmoled{0%,12%{opacity:var(--amb-o)}45%,58%{opacity:0}88%,100%{opacity:var(--amb-o)}}
+@keyframes bcAmoled{0%,100%{opacity:var(--amb-o)}50%{opacity:0}}
 /* cartes en verre */
 #bc :is(.fgrp,.grp),#bc:not(.cv) .rg{position:relative;background:var(--gcard)!important;border:0!important;box-shadow:var(--gcard-sh)!important;
  -webkit-backdrop-filter:blur(30px) saturate(170%)!important;backdrop-filter:blur(30px) saturate(170%)!important}
@@ -791,29 +791,21 @@ html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#
 @media (prefers-reduced-motion:reduce){#bc::before{animation:none!important}}
 @media (prefers-reduced-transparency:reduce){#bc::before{display:none!important}#bc :is(.fgrp,.grp),#bc:not(.cv) .rg{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 
-/* ambiance propre à chaque onglet : couleurs et orientation, fondu entre onglets (propriétés enregistrées) */
-@property --amb1{syntax:'<color>';inherits:true;initial-value:transparent}
-@property --amb2{syntax:'<color>';inherits:true;initial-value:transparent}
-@property --amb3{syntax:'<color>';inherits:true;initial-value:transparent}
-@property --ax1{syntax:'<percentage>';inherits:true;initial-value:18%}
-@property --ay1{syntax:'<percentage>';inherits:true;initial-value:22%}
-@property --ax2{syntax:'<percentage>';inherits:true;initial-value:85%}
-@property --ay2{syntax:'<percentage>';inherits:true;initial-value:55%}
-@property --ax3{syntax:'<percentage>';inherits:true;initial-value:35%}
-@property --ay3{syntax:'<percentage>';inherits:true;initial-value:88%}
-#bc{transition:--amb1 1.2s ease,--amb2 1.2s ease,--amb3 1.2s ease,--ax1 1.4s cubic-bezier(.22,1,.36,1),--ay1 1.4s cubic-bezier(.22,1,.36,1),--ax2 1.4s cubic-bezier(.22,1,.36,1),--ay2 1.4s cubic-bezier(.22,1,.36,1),--ax3 1.4s cubic-bezier(.22,1,.36,1),--ay3 1.4s cubic-bezier(.22,1,.36,1)}
-/* Masse : orange et ambre, lumière en haut à gauche */
-#bc[data-tab="0"]{--amb1:rgba(255,149,0,.5);--amb2:rgba(255,94,58,.32);--amb3:rgba(255,204,0,.2);--ax1:15%;--ay1:18%;--ax2:88%;--ay2:58%;--ax3:30%;--ay3:90%}
-/* Volume : cyan et sarcelle, lumière en haut à droite */
-#bc[data-tab="1"]{--amb1:rgba(50,173,230,.5);--amb2:rgba(48,176,199,.36);--amb3:rgba(0,199,190,.22);--ax1:85%;--ay1:15%;--ax2:12%;--ay2:60%;--ax3:70%;--ay3:92%}
-/* Concentration : bleu et indigo, lumière en bas à gauche */
-#bc[data-tab="2"]{--amb1:rgba(10,132,255,.55);--amb2:rgba(94,92,230,.42);--amb3:rgba(100,210,255,.22);--ax1:18%;--ay1:80%;--ax2:85%;--ay2:20%;--ax3:55%;--ay3:50%}
-/* Quantité : violet et rose, lumière en bas à droite */
-#bc[data-tab="3"]{--amb1:rgba(175,82,222,.5);--amb2:rgba(255,55,95,.3);--amb3:rgba(94,92,230,.28);--ax1:82%;--ay1:82%;--ax2:15%;--ay2:25%;--ax3:50%;--ay3:12%}
-html[data-theme=light] #bc[data-tab="0"]{--amb1:rgba(255,149,0,.3);--amb2:rgba(255,94,58,.18);--amb3:rgba(255,204,0,.2)}
-html[data-theme=light] #bc[data-tab="1"]{--amb1:rgba(50,173,230,.3);--amb2:rgba(48,176,199,.22);--amb3:rgba(0,199,190,.18)}
-html[data-theme=light] #bc[data-tab="2"]{--amb1:rgba(0,122,255,.3);--amb2:rgba(94,92,230,.2);--amb3:rgba(90,200,250,.26)}
-html[data-theme=light] #bc[data-tab="3"]{--amb1:rgba(175,82,222,.28);--amb2:rgba(255,55,95,.16);--amb3:rgba(94,92,230,.2)}
+
+/* ---------- 13. Couleur qui coule en continu (nov. 2026, demande de l'utilisateur) ----------
+   Une seule teinte --hue tourne sans arrêt sur le cercle des couleurs ; l'ambiance, les boutons, le nom
+   « Convert », les icônes et les chiffres du résultat la suivent en même temps (oklch : clarté constante). */
+@property --hue{syntax:'<number>';inherits:true;initial-value:250}
+#bc{animation:bcHue 36s linear infinite}
+@keyframes bcHue{from{--hue:250}to{--hue:610}}
+#bc,#bc[data-tab],html[data-theme] #bc[data-tab]{
+ --o:oklch(.64 .2 var(--hue));--o-tx:oklch(.78 .15 var(--hue));--o-sh:oklch(.64 .2 var(--hue) / .3);
+ --acc:var(--o);--acc-tx:var(--o-tx);--brand:var(--o-tx);
+ --amb1:oklch(.62 .22 var(--hue) / .55);--amb2:oklch(.55 .2 calc(var(--hue) + 55) / .42);--amb3:oklch(.75 .14 calc(var(--hue) - 45) / .25)}
+html[data-theme=light] #bc,html[data-theme=light] #bc[data-tab]{
+ --o:oklch(.6 .21 var(--hue));--o-tx:oklch(.52 .2 var(--hue));
+ --amb1:oklch(.7 .18 var(--hue) / .32);--amb2:oklch(.7 .16 calc(var(--hue) + 55) / .22);--amb3:oklch(.8 .12 calc(var(--hue) - 45) / .26)}
+@media (prefers-reduced-motion:reduce){#bc{animation:none}}
 </style>
 </head>
 <body>
