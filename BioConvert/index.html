@@ -751,9 +751,12 @@ html[data-theme=light]{--amb1:rgba(0,122,255,.30);--amb2:rgba(175,82,222,.20);--
  --gcard-sh:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.04),0 20px 40px -14px rgba(30,40,90,.18);
  --rim:linear-gradient(150deg,#fff,rgba(255,255,255,.6) 30%,rgba(255,255,255,.25) 60%,rgba(255,255,255,.9));
  --well:rgba(118,118,128,.1);--chip:rgba(118,118,128,.12);--card-2:rgba(255,255,255,.75)}
-#bc::before,[data-theme] #bc::before{display:block!important;opacity:var(--amb-o)!important;filter:blur(70px);
+#bc::before,[data-theme] #bc::before{display:block!important;opacity:var(--amb-o);filter:blur(70px);will-change:transform,opacity;
  background:radial-gradient(circle at 18% 22%,var(--amb1),transparent 38%),radial-gradient(circle at 85% 55%,var(--amb2),transparent 40%),radial-gradient(circle at 35% 88%,var(--amb3),transparent 40%)!important;
- animation:flow 26s ease-in-out infinite alternate}
+ animation:bcDrift 32s ease-in-out infinite alternate,bcAmoled 22s ease-in-out infinite!important}
+/* l'ambiance respire : lumière → noir AMOLED pur → lumière, pendant que les taches dérivent */
+@keyframes bcDrift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(6%,-4%) scale(1.12)}66%{transform:translate(-5%,5%) scale(.94)}100%{transform:translate(3%,2%) scale(1.06) rotate(6deg)}}
+@keyframes bcAmoled{0%,12%{opacity:var(--amb-o)}45%,58%{opacity:0}88%,100%{opacity:var(--amb-o)}}
 /* cartes en verre */
 #bc :is(.fgrp,.grp),#bc:not(.cv) .rg{position:relative;background:var(--gcard)!important;border:0!important;box-shadow:var(--gcard-sh)!important;
  -webkit-backdrop-filter:blur(30px) saturate(170%)!important;backdrop-filter:blur(30px) saturate(170%)!important}
