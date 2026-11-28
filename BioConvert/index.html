@@ -702,6 +702,9 @@ html[data-theme=light] #bc .fh:active{background:rgba(0,0,0,.04)}
  html{--gl-bd:1px solid rgba(255,255,255,.4)}html[data-theme=light]{--gl-bd:1px solid rgba(0,0,0,.35)}
  #bc :is(.fold,.grp,.vr .val,.vr .sel,.vr .exp){border-color:currentColor!important}}
 @media (prefers-reduced-motion:reduce){#bc *,#bc *::before,#bc *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Comment ça marche + Afficher la formule : un seul bloc qui bouge d'un seul tenant */
+.fgrp{display:block}
+#bc .fl.fold.hit{animation:none}
 </style>
 </head>
 <body>
@@ -1029,7 +1032,7 @@ function setTab(i,dir){
   const enter=()=>{if(my!==tabTok)return;
     if(prev)prev.classList.remove('on');next.classList.add('on');dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
     if(RM||!prev)return;
-    $$('.gh,.cal,.grp,.fl',next).forEach((e,k)=>play(e,[{opacity:0,transform:`translateX(${dir*38}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:600,delay:k*50,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+    $$('.fgrp,.gh,.cal,.grp',next).forEach((e,k)=>play(e,[{opacity:0,transform:`translateX(${dir*38}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:600,delay:k*50,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
     resAnim(dir,90)};
   if(RM||!prev||!prev.classList.contains('on'))enter();
   else{const rg=document.querySelector('.rg');if(rg)play(rg,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(26px) scale(.92)'}],{duration:200,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
@@ -1324,7 +1327,7 @@ TABS.forEach((tb,i)=>{const v=$('view'+i),fl=$(tb.id+'-fml').parentNode;
  /* aide : placée en haut de l'onglet */
  const how=document.createElement('div');how.className='fold how-w';how.dataset.t='comment ça marche';
  how.innerHTML=foldHead('Comment ça marche ?','q')+`<div class="fx"><div><div class="hb how"><ol>${HINT[tb.id].map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${tb.id}">Essayer un exemple</button></div></div></div>`;
- v.insertBefore(how,v.firstChild);how.after(fl)});
+ const fg=document.createElement('div');fg.className='fgrp';v.insertBefore(fg,v.firstChild);fg.append(how,fl)});
 BC.addEventListener('click',e=>{
  const fh=e.target.closest('.fh');
  if(fh){const f=fh.parentNode,on=!f.classList.contains('open');buzz(8);f.classList.toggle('open',on);fh.setAttribute('aria-expanded',on);
