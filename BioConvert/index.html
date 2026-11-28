@@ -616,9 +616,9 @@ transition:transform .6s var(--spring),scale .3s var(--spring)}
 /* actions : bouton principal plein, secondaire gris (styles d'Apple) */
 #bc.cv #rt,#bc.cv .rv,#bc.cv #mini{display:none!important}
 #bc.cv .rg{background:none!important;overflow:visible;margin-top:16px}
-#bc.cv .acts{border:0;gap:12px}
-#bc.cv .acts .ab{height:50px;border-radius:999px;border:0!important;font-size:17px;font-weight:600;letter-spacing:-.43px;background:var(--fill);color:var(--acc-tx)}
-#bc.cv .acts .ab:first-child{background:var(--acc);color:#fff}
+#bc .acts{border:0;gap:12px}
+#bc .acts .ab{height:50px;border-radius:999px;border:0!important;font-size:17px;font-weight:600;letter-spacing:-.43px;background:var(--fill);color:var(--acc-tx)}
+#bc .acts .ab:first-child{background:var(--acc);color:#fff}
 #bc .tip{margin:12px 20px 0;font-size:13px;line-height:18px;letter-spacing:-.08px;color:var(--tx2)}
 @media (min-width:900px){#bc.cv .stage{display:block}#bc.cv .stage>*{width:100%;max-width:600px;margin-inline:auto}#bc.cv .inputs{display:flex}#bc.cv .results{margin-top:0;padding-inline:0}#bc.cv .thead{margin-left:20px}}
 
@@ -636,7 +636,7 @@ html body,#bc{background:transparent!important}
 #bc,#bc[data-tab]{--acc:var(--c-orange)}
 html[data-theme=dark] #bc[data-tab]{--acc-tx:#ffb340}html:not([data-theme=dark]) #bc[data-tab]{--acc-tx:#c93400}
 /* classe de verre réutilisable */
-.lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc.cv .acts .ab:not(:first-child){
+.lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc .acts .ab:not(:first-child){
  background:var(--gl-bg)!important;border:var(--gl-bd)!important;box-shadow:var(--gl-sh)!important;
  -webkit-backdrop-filter:var(--gl-blur)!important;backdrop-filter:var(--gl-blur)!important}
 #bc .vr .exp,#bc .vr .sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)!important}
@@ -656,7 +656,7 @@ html[data-theme=light] #bc .vr :is(.exp,.sel){box-shadow:inset 0 1px 0 rgba(255,
 html[data-theme=light] #bc .swap{background:rgba(255,255,255,.85)}
 #bc .swap:active{transform:translate(-50%,50%) scale(.88)}
 /* Copier en relief */
-#bc.cv .acts .ab:first-child{background:linear-gradient(180deg,#F7B456,#EE9A2C)!important;color:#fff!important;border:0!important;
+#bc .acts .ab:first-child{background:linear-gradient(180deg,#F7B456,#EE9A2C)!important;color:#fff!important;border:0!important;
  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12),0 8px 22px rgba(242,163,58,.25)!important}
 /* barre d'onglets : une pilule de verre, onglet actif clair + orange */
 #bc .nav{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
@@ -669,7 +669,7 @@ html[data-theme=light] #bc .sl{background:rgba(0,0,0,.06)!important;box-shadow:i
 /* rien sous la barre : marge du bas suffisante */
 #bc .shell{padding-bottom:calc(var(--navh) + 48px + env(safe-area-inset-bottom))!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel,.swap),#bc.cv .acts .ab:not(:first-child){background:rgba(30,30,30,.9)!important}
+ .lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel,.swap),#bc .acts .ab:not(:first-child){background:rgba(30,30,30,.9)!important}
  html[data-theme=light] :is(.lgx,#bc .fold,#bc .grp,#bc .tools,#bc .mb,#bc .nav-in,#bc .vr .exp,#bc .vr .sel,#bc .swap){background:rgba(255,255,255,.95)!important}}
 
 /* ==== v5 (nov. 2026, skill design iOS 27 de l'utilisateur) ====
@@ -677,7 +677,7 @@ html[data-theme=light] #bc .sl{background:rgba(0,0,0,.06)!important;box-shadow:i
    le contenu garde l'aspect verre (dégradé, liseré, reflet) sans flou, et sans verre imbriqué dans du verre.
    Hiérarchie : ombre forte pour ce qui flotte, légère pour le contenu ; teinte = prééminence (Copier teinté, Enregistrer verre normal).
    Interactif : les commandes en verre s'éclairent et rebondissent au toucher. Accessibilité : transparence et animations réduites, contraste accru. */
-#bc :is(.fold,.grp,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc.cv .acts .ab:not(:first-child){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#bc :is(.fold,.grp,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc .acts .ab:not(:first-child){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html{--gl-sh-c:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.03),0 4px 14px rgba(0,0,0,.35)}
 html[data-theme=light]{--gl-sh-c:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05)}
 #bc :is(.fold,.grp),#bc:not(.cv) .rg{box-shadow:var(--gl-sh-c)!important}
@@ -692,8 +692,8 @@ html[data-theme=light] #bc .fh:active{background:rgba(0,0,0,.04)}
 /* cibles d'au moins 44 px */
 #bc .tools .tb{min-width:44px;min-height:44px}
 /* Enregistrer = verre normal, texte neutre ; l'orange reste pour l'action principale */
-#bc.cv .acts .ab:not(:first-child){color:var(--tx)!important}
-#bc.cv .acts .ab:not(:first-child) .ic{color:var(--acc-tx)}
+#bc .acts .ab:not(:first-child){color:var(--tx)!important}
+#bc .acts .ab:not(:first-child) .ic{color:var(--acc-tx)}
 /* accessibilité */
 @media (prefers-reduced-transparency:reduce){
  #bc :is(.tools,.mb,.nav-in,.swap){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#1c1c1e!important}
@@ -702,6 +702,9 @@ html[data-theme=light] #bc .fh:active{background:rgba(0,0,0,.04)}
  html{--gl-bd:1px solid rgba(255,255,255,.4)}html[data-theme=light]{--gl-bd:1px solid rgba(0,0,0,.35)}
  #bc :is(.fold,.grp,.vr .val,.vr .sel,.vr .exp){border-color:currentColor!important}}
 @media (prefers-reduced-motion:reduce){#bc *,#bc *::before,#bc *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* Copier / Enregistrer identiques partout : capsules, aussi dans la carte de résultat de Quantité */
+#bc:not(.cv) .acts{padding:4px 16px 16px}
+#bc .acts .ab+.ab{border-left:var(--gl-bd)!important}
 /* Comment ça marche + Afficher la formule : un seul bloc qui bouge d'un seul tenant */
 .fgrp{display:block}
 #bc .fl.fold.hit{animation:none}
