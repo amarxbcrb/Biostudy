@@ -983,6 +983,27 @@ html[data-theme=light] #bc.hasres .vr.big[id$="-r-b"] .val{border-color:rgba(0,1
 #bc.cv .fgrp{margin-bottom:28px}
 /* bouton inactif plus discret */
 #bc .acts .ab:disabled{opacity:.32!important}
+
+/* ---------- v8.3 : une seule recette de profondeur, identique en clair et en sombre ----------
+   Flottant (pilule, menu, barre d'onglets, grandeur recherchée, ⇅) = verre : fond translucide + flou,
+   liseré clair en haut, ombre courte et douce. Contenu (champs, unités, exposants, Enregistrer, Copier) = à plat,
+   sans ombre portée ni ombre intérieure. */
+html[data-theme]{--fl-bg:rgba(44,44,46,.62);--fl-hi:inset 0 .5px 0 rgba(255,255,255,.22);--fl-sh:0 4px 16px rgba(0,0,0,.35);--fl-bd:.5px solid rgba(255,255,255,.12);
+ --flat:rgba(118,118,128,.24);--flat-tx:#fff}
+html[data-theme=light]{--fl-bg:rgba(255,255,255,.72);--fl-hi:inset 0 .5px 0 rgba(255,255,255,.9);--fl-sh:0 4px 16px rgba(0,0,0,.08);--fl-bd:.5px solid rgba(0,0,0,.08);
+ --flat:rgba(118,118,128,.12);--flat-tx:#000}
+html[data-theme] #bc :is(.tools,.mb,.nav-in,.seg.cal,.swap){background:var(--fl-bg)!important;border:var(--fl-bd)!important;box-shadow:var(--fl-hi),var(--fl-sh)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important}
+html[data-theme] #bc .swap{color:var(--flat-tx)!important}
+html[data-theme] #bc :is(.sl,.cal .th){background:var(--flat)!important;border:0!important;box-shadow:none!important}
+html[data-theme] #bc .tools.tools.tools::after,html[data-theme] #bc .mb.mb.mb::after,html[data-theme] #bc .nav-in.nav-in.nav-in::after,html[data-theme] #bc .seg.cal.cal.cal::after{display:none!important}
+html[data-theme] #bc .vr :is(.sel,.exp){background-color:var(--flat)!important;border:0!important;box-shadow:none!important;color:var(--flat-tx)!important}
+html[data-theme] #bc .vr .val{box-shadow:none!important;background:transparent!important}
+html[data-theme] #bc .acts .ab{box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-theme] #bc .acts .ab:not(:first-child){background:var(--flat)!important}
+html[data-theme] #bc .acts .ab:not(:first-child) .ic{color:var(--flat-tx)!important}
+html[data-theme] #bc .acts .ab.ab:first-child,html[data-theme] #bc .acts .ab.ab:not(:first-child),html[data-theme=light] #bc .acts .ab.ab:first-child,html[data-theme=light] #bc .acts .ab.ab:not(:first-child){box-shadow:none!important}
+html[data-theme] #bc .rg.rg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
