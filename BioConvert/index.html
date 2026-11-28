@@ -701,8 +701,8 @@ html[data-theme=light] #bc .cal .th{background:rgba(0,0,0,.06)!important;box-sha
 #bc .cal button.on b{transform:scale(1.08)}
 #bc .cal button:active{transform:scale(.92)}
 /* pied de page un peu plus bas */
-#bc .shell>footer{margin-top:72px!important}
-@media (min-width:1024px){#bc .shell>footer{margin-top:96px!important}}
+#bc .shell>footer{margin-top:auto!important;padding-top:140px!important}
+@media (min-width:1024px){#bc .shell>footer{padding-top:160px!important}}
 /* ---------- 8. Retour au toucher (commandes interactives) ---------- */
 #bc :is(.tools .tb,.mb,.nb,.vr .sel){transition:transform .4s var(--spring),filter .2s,background-color .4s}
 #bc :is(.tools .tb,.mb,.acts .ab,.vr .sel,.how .ex):active{transform:scale(.94);filter:brightness(1.15)}
@@ -1385,6 +1385,10 @@ $$('.grp,.rg,.fold,.cal').forEach(b=>{
   [['-r-a',1],['-r-b',-1]].forEach(([r,d])=>{const c=$(id+r).querySelector('.ctl');
    c.animate([{transform:pc?`translateX(${d*36}px)`:`translateY(${d*48}px)`,opacity:.15},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.34,1.25,.64,1)'})})});
 })();
+/* toucher un champ sélectionne sa valeur : on tape directement la nouvelle */
+let selJust=null;BC.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('.val,.exp')){selJust=el;try{el.select()}catch(_){}setTimeout(()=>{if(selJust===el)selJust=null},400)}});
+BC.addEventListener('mouseup',e=>{if(selJust&&e.target===selJust){e.preventDefault();selJust=null}});
+BC.addEventListener('touchend',e=>{if(selJust&&e.target===selJust){const el=selJust;selJust=null;setTimeout(()=>{try{el.select()}catch(_){}},0)}});
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
