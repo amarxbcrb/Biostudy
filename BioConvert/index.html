@@ -865,6 +865,79 @@ html[data-theme=light] #bc .acts .ab:first-child{background:linear-gradient(180d
 #bc .fold.open .fx>div>*{animation:none}
 #bc .fx>div{overflow:visible!important}
 #bc .fh>.ic:last-child{transition:transform .45s cubic-bezier(.32,.72,0,1)!important}
+
+/* ==== v8 (nov. 2026, aperçu validé) : sobriété façon apps Apple (Musique, Siri, SOS) ====
+   Fond noir mat fixe, une seule couleur (bleu) pour le résultat et l'onglet actif, contenu sans cartes,
+   grands chiffres, Copier en capsule blanche + Enregistrer en rond gris, verre seulement sur ce qui flotte. */
+/* 1. couleur fixe, sans cycle ; fond noir mat */
+#bc,#bc[data-tab],html[data-theme] #bc[data-tab]{--o:#0a84ff!important;--o-tx:#4da3ff!important;--acc:#0a84ff!important;--acc-tx:#4da3ff!important;--brand:#fff!important}
+html[data-theme=light] #bc,html[data-theme=light] #bc[data-tab]{--o:#007aff!important;--o-tx:#007aff!important;--acc:#007aff!important;--acc-tx:#007aff!important;--brand:#000!important}
+#bc::before,[data-theme] #bc::before{display:none!important}
+html[data-theme=dark]{background:#000!important}html[data-theme=light]{background:#f2f2f7!important}
+#bc .logo i{color:inherit!important}
+:root{--hair8:rgba(255,255,255,.1)}html[data-theme=light]{--hair8:rgba(60,60,67,.14)}
+/* 2. plus de cartes : contenu posé sur le fond, filets fins */
+#bc :is(.fgrp,.grp),#bc:not(.cv) .rg{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+#bc :is(.fgrp,.grp,.rg)::after{display:none!important}
+#bc .fgrp{border-top:.5px solid var(--hair8)!important;border-bottom:.5px solid var(--hair8)!important}
+#bc .fgrp .fold+.fold::before{left:0!important;background:var(--hair8)!important}
+#bc .fh{padding:0 2px!important;min-height:52px!important;font-size:17px!important;font-weight:400!important}
+#bc .fh .fi{color:var(--tx2)!important}
+#bc .gh{text-transform:none!important;letter-spacing:0!important;font-size:15px!important;font-weight:600!important;color:var(--tx)!important;margin:36px 2px 4px!important}
+/* 3. Valeur / Résultat : grands chiffres sur le fond, lueur douce derrière le résultat */
+#bc .vr.big{padding:14px 2px 22px!important}
+#bc .vr.big[id$="-r-a"]{padding-bottom:34px!important}
+#bc .grp.cvg>.vr.big+.vr.big{padding-top:34px!important}
+#bc .grp.cvg>.vr.big+.vr.big::before{background:var(--hair8)!important}
+#bc .grp.cvg>.vr::before{background:var(--hair8)!important;left:0!important}
+#bc .vr.big :is(.ln,.ls){font-size:15px!important;font-weight:400!important;color:var(--tx2)!important}
+#bc .vr .val{background:transparent!important;border:1px solid var(--hair8)!important;box-shadow:none!important}
+#bc .vr.big .val{height:68px!important;font-size:48px!important;font-weight:600!important;letter-spacing:-.03em!important;padding:0 20px!important}
+#bc .vr.big[id$="-r-b"] .val{color:var(--o-tx)!important}
+#bc .vr.big[id$="-r-b"]{background:radial-gradient(70% 90% at 30% 70%,rgba(10,132,255,.16),transparent 70%)!important}
+html[data-theme=light] #bc .vr.big[id$="-r-b"]{background:radial-gradient(70% 90% at 30% 70%,rgba(0,122,255,.08),transparent 70%)!important}
+#bc .vr :is(.exp,.sel){background-color:rgba(118,118,128,.24)!important;border:0!important;box-shadow:none!important}
+html[data-theme=light] #bc .vr :is(.exp,.sel){background-color:rgba(118,118,128,.12)!important}
+#bc .vr .sel{height:44px!important;font-size:17px!important}
+/* ⇅ : seul rond de verre du contenu */
+#bc .swap{background:rgba(255,255,255,.08)!important;border:.5px solid rgba(255,255,255,.18)!important;color:#fff!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 8px #000!important;-webkit-backdrop-filter:blur(20px)!important;backdrop-filter:blur(20px)!important}
+html[data-theme=light] #bc .swap{background:#fff!important;color:#000!important;border-color:rgba(0,0,0,.08)!important;box-shadow:0 2px 8px rgba(0,0,0,.08),0 0 0 8px #f2f2f7!important}
+#bc .swap::after{display:none!important}
+/* 4. boutons façon « Play » : capsule blanche + rond gris icône seule */
+#bc .acts{display:flex!important;gap:12px!important;justify-content:center}
+#bc .acts .ab{height:52px!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#bc .acts .ab::after{display:none!important}
+#bc .acts .ab:first-child{flex:0 1 220px!important;background:#fff!important;color:#000!important;box-shadow:none!important;font-size:17px!important}
+#bc .acts .ab:first-child .ic{color:#000}
+html[data-theme=light] #bc .acts .ab:first-child{background:#000!important;color:#fff!important}
+html[data-theme=light] #bc .acts .ab:first-child .ic{color:#fff}
+#bc .acts .ab:not(:first-child){flex:0 0 52px!important;width:52px!important;padding:0!important;border-radius:50%!important;background:rgba(118,118,128,.24)!important;box-shadow:none!important}
+#bc .acts .ab:not(:first-child) span{display:none}
+#bc .acts .ab:not(:first-child) .ic{color:var(--tx)!important;font-size:20px}
+html[data-theme=light] #bc .acts .ab:not(:first-child){background:rgba(118,118,128,.12)!important}
+#bc .tip{text-align:center;margin-top:14px!important}#bc .tip{justify-content:center}
+/* barres : lentille neutre, seul l'onglet actif en couleur */
+#bc :is(.sl,.cal .th){background:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
+html[data-theme=light] #bc :is(.sl,.cal .th){background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.1)!important}
+#bc .tools,#bc .mb,#bc .nav-in{background:rgba(28,28,30,.6)!important}
+html[data-theme=light] #bc :is(.tools,.mb,.nav-in){background:rgba(255,255,255,.7)!important}
+#bc :is(.tools,.mb,.nav-in,.seg.cal)::after{opacity:.5!important}
+/* Quantité : résultat sur le fond, grand */
+#bc:not(.cv) .num{font-size:56px!important;letter-spacing:-.03em;color:var(--o-tx)!important}
+#bc .vr .lb .sym{box-shadow:none!important}
+@media (min-width:1024px){#bc .vr.big .val{font-size:52px!important;height:72px!important}#bc .grp.cvg>.vr.big[id$="-r-a"]{padding:20px 40px 24px 2px!important}#bc .grp.cvg>.vr.big+.vr.big{padding:20px 2px 24px 40px!important}}
+html body #bc :is(.fgrp,.grp,.rg,.acts .ab,.swap).x::after,html body #bc .fgrp::after,html body #bc .grp::after,html body #bc .rg::after,html body #bc .acts .ab::after,html body #bc .swap::after{display:none!important}
+#bc .rttl{font-size:clamp(22px,6.2vw,34px)!important}
+#bc .fgrp.fgrp.fgrp::after,#bc .grp.grp.grp::after,#bc .rg.rg.rg::after,#bc .acts .ab.ab.ab::after,#bc .swap.swap.swap::after{display:none!important}
+/* lueur ronde, jamais coupée par le bord */
+#bc .vr.big[id$="-r-b"]{background:radial-gradient(closest-side at 32% 62%,rgba(10,132,255,.2),transparent)!important}
+html[data-theme=light] #bc .vr.big[id$="-r-b"]{background:radial-gradient(closest-side at 32% 62%,rgba(0,122,255,.1),transparent)!important}
+/* Quantité : pastilles neutres, lignes posées sur le fond */
+#bc .vr .lb .sym{background:rgba(118,118,128,.24)!important;color:var(--tx)!important}
+#bc:not(.cv) .grp .vr::before{background:var(--hair8)!important}
+#bc:not(.cv) .grp>.vr{padding-left:2px!important;padding-right:2px!important}#bc:not(.cv) .grp>.vr::before{left:0!important}
+#bc .cal button b{color:var(--tx2)!important}#bc .cal button.on b{color:var(--o-tx)!important}
 </style>
 </head>
 <body>
@@ -1528,11 +1601,6 @@ BC.addEventListener('touchend',e=>{if(selJust&&e.target===selJust){const el=selJ
   const inner=fx.firstElementChild;if(inner)inner.animate(open?[{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:open?380:200,easing:EZ,delay:open?60:0,fill:'backwards'});
   a.onfinish=()=>{fx.style.height=''}});
 })();
-/* ---------- 15d. Teinte qui tourne : 8 mises à jour par seconde, en pause quand la page est cachée ---------- */
-(()=>{if(RM)return;const P=36000,t0=performance.now()-((+sto.g('bcv_hue')||0)/360)*P;let id=0;
- const tick=()=>{const h=250+((performance.now()-t0)%P)/P*360;BC.style.setProperty('--hue',h.toFixed(1))};
- const go=()=>{clearInterval(id);if(!document.hidden){tick();id=setInterval(tick,125)}};
- document.addEventListener('visibilitychange',go);addEventListener('pagehide',()=>{try{sto.s('bcv_hue',String(((performance.now()-t0)%P)/P*360))}catch(e){}});go()})();
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
