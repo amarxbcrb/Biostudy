@@ -603,7 +603,7 @@ html{transition:background-color .4s var(--ease)}
 #bc :is(.fgrp,.grp),#bc:not(.cv) .rg{background:var(--card)!important;border:.5px solid var(--hair)!important;border-radius:var(--r)!important;
  box-shadow:var(--hi),var(--card-sh)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  transition:background-color .4s var(--ease),border-color .4s,box-shadow .4s}
-#bc :is(.fgrp,.grp,.rg,.fold)::after{display:none!important}
+#bc .fold::after{display:none!important}
 
 /* Aide + formule : une seule carte, deux lignes, un filet inséré façon Réglages */
 #bc .fgrp{display:block;overflow:hidden}
@@ -736,6 +736,57 @@ html[data-theme=light] #bc .cal .th{background:rgba(0,0,0,.06)!important;box-sha
 @media (prefers-reduced-transparency:reduce){#bc :is(.tools,.mb,.nav-in){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--card)!important}}
 @media (prefers-contrast:more){html{--hair:rgba(255,255,255,.35);--line:rgba(255,255,255,.35)}html[data-theme=light]{--hair:rgba(0,0,0,.3);--line:rgba(0,0,0,.3)}}
 @media (prefers-reduced-motion:reduce){#bc *,#bc *::before,#bc *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* ---------- 12. Liquid Glass (nov. 2026) : de la lumière derrière, du verre devant ----------
+   Le verre ne se voit que s'il y a quelque chose derrière : lumière d'ambiance bleue et indigo qui dérive lentement.
+   Cartes = verre translucide flouté ; bord spéculaire (liseré lumineux en haut à gauche, plus sombre en bas)
+   dessiné par ::after avec un masque ; le reflet suit le doigt (classe .lit, --mx/--my). */
+html{--amb1:rgba(10,132,255,.55);--amb2:rgba(94,92,230,.42);--amb3:rgba(100,210,255,.22);--amb-o:.55;
+ --gcard:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 45%,rgba(255,255,255,.06));
+ --gcard-sh:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(0,0,0,.25),0 24px 48px -12px rgba(0,0,0,.6);
+ --rim:linear-gradient(150deg,rgba(255,255,255,.42),rgba(255,255,255,.08) 28%,rgba(255,255,255,.02) 55%,rgba(255,255,255,.16));
+ --well:rgba(0,0,0,.32);--chip:rgba(255,255,255,.09);--card-2:rgba(255,255,255,.1)}
+html[data-theme=light]{--amb1:rgba(0,122,255,.30);--amb2:rgba(175,82,222,.20);--amb3:rgba(90,200,250,.28);--amb-o:1;
+ --gcard:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.52) 50%,rgba(255,255,255,.66));
+ --gcard-sh:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.04),0 20px 40px -14px rgba(30,40,90,.18);
+ --rim:linear-gradient(150deg,#fff,rgba(255,255,255,.6) 30%,rgba(255,255,255,.25) 60%,rgba(255,255,255,.9));
+ --well:rgba(118,118,128,.1);--chip:rgba(118,118,128,.12);--card-2:rgba(255,255,255,.75)}
+#bc::before,[data-theme] #bc::before{display:block!important;opacity:var(--amb-o)!important;filter:blur(70px);
+ background:radial-gradient(circle at 18% 22%,var(--amb1),transparent 38%),radial-gradient(circle at 85% 55%,var(--amb2),transparent 40%),radial-gradient(circle at 35% 88%,var(--amb3),transparent 40%)!important;
+ animation:flow 26s ease-in-out infinite alternate}
+/* cartes en verre */
+#bc :is(.fgrp,.grp),#bc:not(.cv) .rg{position:relative;background:var(--gcard)!important;border:0!important;box-shadow:var(--gcard-sh)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(170%)!important;backdrop-filter:blur(30px) saturate(170%)!important}
+/* bord spéculaire + reflet qui suit le doigt */
+#bc :is(.fgrp,.grp,.seg.cal,.tools,.mb,.nav-in),#bc:not(.cv) .rg{isolation:isolate}
+#bc :is(.fgrp,.grp,.seg.cal,.tools,.mb,.nav-in,.swap,.acts .ab),#bc:not(.cv) .rg{--rimx:var(--rim)}
+#bc :is(.fgrp,.grp,.seg.cal,.tools,.mb,.nav-in,.swap,.acts .ab)::after,#bc:not(.cv) .rg::after{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+ background:radial-gradient(circle 120px at var(--mx,-200px) var(--my,-200px),rgba(255,255,255,.75),transparent 70%),var(--rimx)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ opacity:1!important;transition:none}
+#bc .fgrp{overflow:hidden}
+#bc .grp.cvg>.vr::before,#bc .fgrp .fold+.fold::before{z-index:2}
+/* champs creusés dans le verre, pastilles en verre */
+#bc .vr .val{background:var(--well)!important;border:1px solid rgba(255,255,255,.06)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.07)!important}
+html[data-theme=light] #bc .vr .val{border-color:rgba(0,0,0,.04)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.9)!important}
+#bc .vr :is(.exp,.sel){background-color:var(--chip)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 2px 6px rgba(0,0,0,.18)!important}
+html[data-theme=light] #bc .vr :is(.exp,.sel){box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.06)!important}
+/* bouton d'inversion : petite bulle de verre */
+#bc .swap{background:var(--card-2)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;
+ border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.3)!important}
+html[data-theme=light] #bc .swap{box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(30,40,90,.15)!important}
+/* Copier : verre teinté (prééminent) ; Enregistrer : verre clair */
+#bc .acts .ab{position:relative;isolation:isolate}
+#bc .acts .ab:first-child{background:linear-gradient(180deg,color-mix(in srgb,var(--o) 78%,#fff),var(--o) 55%,color-mix(in srgb,var(--o) 88%,#000))!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -2px 3px rgba(0,0,0,.18),0 10px 24px -6px color-mix(in srgb,var(--o) 60%,transparent)!important}
+#bc .acts .ab:not(:first-child){background:var(--gcard)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 10px 24px -8px rgba(0,0,0,.45)!important}
+html[data-theme=light] #bc .acts .ab:not(:first-child){box-shadow:inset 0 1px 0 #fff,0 10px 24px -10px rgba(30,40,90,.2)!important}
+/* lentille des barres : goutte de verre */
+#bc .sl,#bc .cal .th{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(0,0,0,.15),0 4px 12px rgba(0,0,0,.25)!important}
+html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#fff,rgba(255,255,255,.7))!important;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.05),0 4px 12px rgba(30,40,90,.14)!important}
+@media (prefers-reduced-motion:reduce){#bc::before{animation:none!important}}
+@media (prefers-reduced-transparency:reduce){#bc::before{display:none!important}#bc :is(.fgrp,.grp),#bc:not(.cv) .rg{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 </style>
 </head>
 <body>
@@ -1367,7 +1418,7 @@ BC.addEventListener('click',e=>{
  if(ex){const id=ex.dataset.ex;buzz();Object.entries(EX[id]).forEach(([k,v])=>{const el=$(`${id}-${k}`);el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))})}});
 /* reflet du verre qui suit le doigt / la souris, aussi sur les cartes */
 $$('.cal').forEach(c=>c.classList.add('glass'));
-$$('.grp,.rg,.fold,.cal').forEach(b=>{
+$$('.fgrp,.grp,.rg,.cal,.acts .ab,.swap').forEach(b=>{
   const aim=e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',e.clientX-r.left+'px');b.style.setProperty('--my',e.clientY-r.top+'px')};
   b.addEventListener('pointerenter',e=>{aim(e);b.classList.add('lit')});
   b.addEventListener('pointerdown',e=>{aim(e);b.classList.add('lit')});
