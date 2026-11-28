@@ -796,7 +796,7 @@ html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#
    Une seule teinte --hue tourne sans arrêt sur le cercle des couleurs ; l'ambiance, les boutons, le nom
    « Convert », les icônes et les chiffres du résultat la suivent en même temps (oklch : clarté constante). */
 @property --hue{syntax:'<number>';inherits:true;initial-value:250}
-#bc{animation:bcHue 36s linear infinite}
+/* --hue avancé en JS (15d) quelques fois par seconde : bien moins coûteux qu'une animation à chaque image */
 @keyframes bcHue{from{--hue:250}to{--hue:610}}
 #bc,#bc[data-tab],html[data-theme] #bc[data-tab]{
  --o:oklch(.64 .2 var(--hue));--o-tx:oklch(.78 .15 var(--hue));--o-sh:oklch(.64 .2 var(--hue) / .3);
@@ -822,6 +822,49 @@ html{--amb-o:.9}html[data-theme=light]{--amb-o:1}
 html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#fff,oklch(.95 .03 var(--hue) / .8))!important}
 #bc .swap{background:oklch(.6 .14 var(--hue) / .16)!important}
 html[data-theme=light] #bc .swap{background:rgba(255,255,255,.75)!important}
+
+/* ---------- 15. Finitions pro (nov. 2026) ----------
+   Rythme sur une grille de 4/8 px ; typographie : titres serrés, corps neutre (le suivi négatif façon SF
+   seulement sur les appareils Apple) ; pas de lueur colorée sous les boutons (cliché « IA ») ; barre de
+   défilement masquée ; aide qui se déplie en hauteur réelle (JS 15c). */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+#bc{letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"kern","tnum" 0}
+#bc .rttl{font-size:clamp(26px,7.2vw,34px)!important;font-weight:700;letter-spacing:-.022em!important}
+#bc .rttl.roll,#bc .rttl span{height:40px!important;line-height:40px!important}
+#bc .thead{margin:4px 4px 20px!important}
+#bc .gh{margin:32px 16px 8px!important;font-size:12.5px!important;font-weight:500!important;letter-spacing:.04em!important;color:var(--tx2)}
+#bc .fh{min-height:48px!important;font-size:16px!important;font-weight:500!important;letter-spacing:-.01em!important;padding:0 16px!important}
+#bc .fgrp .fold+.fold::before{left:52px!important}
+#bc .fh .fi{width:24px;height:24px}#bc .fh .fi svg{width:20px;height:20px}
+#bc .vr.big :is(.ln,.ls){font-size:13px!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none;color:var(--tx2)}
+#bc .vr.big{gap:10px!important;padding:16px 16px 20px!important}
+#bc .vr.big[id$="-r-a"]{padding-bottom:32px!important}
+#bc .grp.cvg>.vr.big+.vr.big{padding-top:32px!important}
+#bc .vr.big .val{height:56px!important;font-size:32px!important;font-weight:600!important;letter-spacing:-.02em!important;padding:0 18px!important}
+#bc .vr.big .sel{height:44px!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em!important}
+#bc .vr .lb{font-size:15px;font-weight:500;letter-spacing:-.01em}
+#bc .acts .ab{height:52px!important;font-size:16px!important;font-weight:600!important;letter-spacing:-.01em!important}
+#bc .acts .ab:first-child{box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 2px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.3)!important}
+html[data-theme=light] #bc .acts .ab:first-child{background:linear-gradient(180deg,oklch(.64 .19 var(--hue) / .95),oklch(.55 .2 var(--hue) / .95))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.1)!important}
+#bc.cv .rg{margin-top:24px!important}
+#bc .acts{gap:12px!important}
+#bc .tip{margin:12px 16px 0!important;font-size:13px!important;letter-spacing:0!important}
+#bc .nb{font-size:11px!important;font-weight:500!important;letter-spacing:0!important}
+#bc .cal button small{font-size:11px!important;letter-spacing:0!important}
+@media (min-width:1024px){
+ #bc .grp.cvg>.vr.big[id$="-r-a"]{padding:20px 40px 24px 24px!important}
+ #bc .grp.cvg>.vr.big+.vr.big{padding:20px 24px 24px 40px!important}
+ #bc .vr.big .val{height:64px!important;font-size:38px!important}
+ #bc.cv .rg{margin-top:0!important}}
+/* suivi façon SF seulement là où SF existe */
+@supports (font:-apple-system-body){#bc .fh,#bc .acts .ab{letter-spacing:-.025em!important}#bc .rttl{letter-spacing:.01em!important}}
+/* aide et formule : hauteur animée en JS, pas de grille */
+#bc .fold .fx{display:block!important;transition:none!important;overflow:hidden;opacity:1!important}
+#bc .fold:not(.open) .fx{height:0}
+#bc .fold.open .fx>div>*{animation:none}
+#bc .fx>div{overflow:visible!important}
+#bc .fh>.ic:last-child{transition:transform .45s cubic-bezier(.32,.72,0,1)!important}
 </style>
 </head>
 <body>
@@ -1475,6 +1518,21 @@ $$('.fgrp,.grp,.rg,.cal,.acts .ab,.swap').forEach(b=>{
 let selJust=null;BC.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('.val,.exp')){selJust=el;try{el.select()}catch(_){}setTimeout(()=>{if(selJust===el)selJust=null},400)}});
 BC.addEventListener('mouseup',e=>{if(selJust&&e.target===selJust){e.preventDefault();selJust=null}});
 BC.addEventListener('touchend',e=>{if(selJust&&e.target===selJust){const el=selJust;selJust=null;setTimeout(()=>{try{el.select()}catch(_){}},0)}});
+/* ---------- 15c. Aide et formule : dépliage en hauteur réelle, courbe d'Apple ---------- */
+(()=>{const H=new Map(),EZ='cubic-bezier(.32,.72,0,1)';
+ BC.addEventListener('click',e=>{const fh=e.target.closest('.fh');if(!fh)return;const fx=fh.parentNode.querySelector('.fx');if(fx)H.set(fx,fx.getBoundingClientRect().height)},true);
+ BC.addEventListener('click',e=>{const fh=e.target.closest('.fh');if(!fh)return;const f=fh.parentNode,fx=f.querySelector('.fx');if(!fx)return;
+  const h0=H.get(fx)||0,open=f.classList.contains('open'),h1=open?fx.scrollHeight:0;fx.getAnimations().forEach(a=>a.cancel());
+  if(RM){fx.style.height='';return}
+  const a=fx.animate([{height:h0+'px'},{height:h1+'px'}],{duration:open?460:360,easing:EZ});
+  const inner=fx.firstElementChild;if(inner)inner.animate(open?[{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:open?380:200,easing:EZ,delay:open?60:0,fill:'backwards'});
+  a.onfinish=()=>{fx.style.height=''}});
+})();
+/* ---------- 15d. Teinte qui tourne : 8 mises à jour par seconde, en pause quand la page est cachée ---------- */
+(()=>{if(RM)return;const P=36000,t0=performance.now()-((+sto.g('bcv_hue')||0)/360)*P;let id=0;
+ const tick=()=>{const h=250+((performance.now()-t0)%P)/P*360;BC.style.setProperty('--hue',h.toFixed(1))};
+ const go=()=>{clearInterval(id);if(!document.hidden){tick();id=setInterval(tick,125)}};
+ document.addEventListener('visibilitychange',go);addEventListener('pagehide',()=>{try{sto.s('bcv_hue',String(((performance.now()-t0)%P)/P*360))}catch(e){}});go()})();
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
