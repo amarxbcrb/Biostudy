@@ -688,6 +688,21 @@ html[data-theme=light] #bc .sl{background:rgba(0,0,0,.06)!important;box-shadow:i
 #bc .tools .tb{min-width:44px;min-height:44px}
 #bc .shell{padding-bottom:calc(var(--navh) + 48px + env(safe-area-inset-bottom))!important}
 
+/* « Grandeur recherchée » = même verre, même lentille et mêmes couleurs que la barre d'onglets */
+#bc .seg.cal{padding:5px!important;border-radius:999px!important;background:var(--glass)!important;border:.5px solid var(--glass-b)!important;box-shadow:var(--glass-sh)!important;
+ -webkit-backdrop-filter:var(--gblur)!important;backdrop-filter:var(--gblur)!important}
+#bc .cal .th{top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/var(--n));background:rgba(255,255,255,.12)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important;
+ will-change:transform;transition:transform .6s cubic-bezier(.3,1.35,.5,1),scale .35s cubic-bezier(.34,1.4,.64,1)!important}
+html[data-theme=light] #bc .cal .th{background:rgba(0,0,0,.06)!important;box-shadow:inset 0 1px 0 #fff!important}
+#bc .cal button{height:54px;gap:3px;transition:transform .4s cubic-bezier(.34,1.4,.64,1)}
+#bc .cal button b{color:var(--tx2)!important;font-size:19px;transition:color .3s,transform .45s cubic-bezier(.34,1.4,.64,1)}
+#bc .cal button small{color:var(--tx2);font-size:.66rem;font-weight:500;transition:color .3s}
+#bc .cal button.on b,#bc .cal button.on small{color:var(--o-tx)!important;font-weight:600}
+#bc .cal button.on b{transform:scale(1.08)}
+#bc .cal button:active{transform:scale(.92)}
+/* pied de page un peu plus bas */
+#bc .shell>footer{margin-top:72px!important}
+@media (min-width:1024px){#bc .shell>footer{margin-top:96px!important}}
 /* ---------- 8. Retour au toucher (commandes interactives) ---------- */
 #bc :is(.tools .tb,.mb,.nb,.vr .sel){transition:transform .4s var(--spring),filter .2s,background-color .4s}
 #bc :is(.tools .tb,.mb,.acts .ab,.vr .sel,.how .ex):active{transform:scale(.94);filter:brightness(1.15)}
