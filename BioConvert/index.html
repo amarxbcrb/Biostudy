@@ -561,189 +561,166 @@ transition:transform .6s var(--spring),scale .3s var(--spring)}
 #bc .cal button{z-index:2;border-radius:999px;height:52px}
 #bc .cal button.on small{color:var(--acc-tx);font-weight:600}
 
-/* ==== Convertir v3 (nov. 2026) : Liquid Glass d'Apple ====
-   Contenu = surfaces pleines groupées (liste « inset grouped », rayon 26) ; verre réservé aux commandes qui flottent
-   (barre, boutons ronds, bouton d'inversion). Grille de 8 pt, marges 16/20, cibles >= 44 pt, coins concentriques.
-   Typo HIG : Large Title 34/41 bold, Body 17, Subheadline 15, Footnote 13. Une seule couleur : l'accent de l'onglet. */
-#bc{--brand:var(--acc-tx);--card:#fff;--rc:26px;--pad:16px;--rnd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
- --gl:rgba(255,255,255,.72);--gl-b:rgba(255,255,255,.85);--gl-sh:0 2px 6px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.08)}
-[data-theme=dark] #bc{--card:#1c1c1e;--gl:rgba(58,58,60,.62);--gl-b:rgba(255,255,255,.14);--gl-sh:0 8px 24px rgba(0,0,0,.5)}
-#bc[data-tab="0"]{--acc-tx:#c93400}#bc[data-tab="1"]{--acc-tx:#0071a4}#bc[data-tab="2"]{--acc-tx:#0062cc}#bc[data-tab="3"]{--acc-tx:#8944ab}
-[data-theme=dark] #bc[data-tab="0"]{--acc-tx:#ffb340}[data-theme=dark] #bc[data-tab="1"]{--acc-tx:#70d7ff}[data-theme=dark] #bc[data-tab="2"]{--acc-tx:#409cff}[data-theme=dark] #bc[data-tab="3"]{--acc-tx:#da8fff}
-#bc .logo i{color:var(--acc-tx);transition:color .4s}
-/* titre */
-#bc .thead{margin:8px 4px 24px;gap:12px;align-self:stretch}
+/* ############################################################################
+   BioConvert v7 (nov. 2026) : un seul bloc, remplace les couches v3 à v6.
+   Principes (HIG / Liquid Glass) : contenu sur surfaces pleines groupées, verre réservé
+   à ce qui flotte (en-tête, barre d'onglets, bouton d'inversion) ; un seul accent, l'orange
+   système d'Apple ; grille de 8 pt ; coins concentriques ; animations à ressort.
+   ############################################################################ */
+
+/* ---------- 1. Jetons ---------- */
+html{
+ --o:#ff9f0a;--o-tx:#ff9f0a;--o-sh:rgba(255,159,10,.16);
+ --bg:#000;--card:#1c1c1e;--card-2:#2c2c2e;--hair:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);
+ --hi:inset 0 1px 0 rgba(255,255,255,.06);--card-sh:0 1px 0 rgba(255,255,255,.03);
+ --well:rgba(0,0,0,.38);--well-b:rgba(255,255,255,.07);--well-sh:inset 0 1px 3px rgba(0,0,0,.45);
+ --chip:#2c2c2e;--chip-b:rgba(255,255,255,.06);
+ --glass:rgba(30,30,32,.62);--glass-b:rgba(255,255,255,.12);--glass-sh:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.55);
+ --blur:blur(24px) saturate(180%);
+ --r:26px;--pad:16px;--rnd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
+ --spring:cubic-bezier(.34,1.4,.64,1);--ease:cubic-bezier(.22,1,.36,1);
+ background:var(--bg)}
+html[data-theme=light]{
+ --o:#ff9500;--o-tx:#d46a00;--o-sh:rgba(255,149,0,.3);
+ --bg:#f2f2f7;--card:#fff;--card-2:#f2f2f7;--hair:rgba(0,0,0,.05);--line:rgba(60,60,67,.12);
+ --hi:inset 0 1px 0 rgba(255,255,255,1);--card-sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);
+ --well:rgba(118,118,128,.08);--well-b:rgba(0,0,0,.05);--well-sh:inset 0 1px 2px rgba(0,0,0,.06);
+ --chip:rgba(118,118,128,.12);--chip-b:transparent;
+ --glass:rgba(255,255,255,.72);--glass-b:rgba(255,255,255,.9);--glass-sh:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
+html body,#bc{background:transparent!important}
+html{transition:background-color .4s var(--ease)}
+#bc,#bc[data-tab]{--acc:var(--o);--acc-tx:var(--o-tx);--brand:var(--o-tx)}
+#bc .logo i{color:var(--o-tx);transition:color .4s}
+
+/* ---------- 2. Titre et en-têtes ---------- */
+#bc .rnb{display:none!important}
+#bc .thead{grid-column:1/-1;align-self:stretch;margin:8px 4px 24px;gap:12px}
 #bc .rttl.roll,#bc .rttl span{height:41px}
 #bc .rttl{font-size:clamp(20px,6vw,34px);line-height:41px;font-weight:700;letter-spacing:0}
-#bc .rnb{display:none}
-/* surfaces de contenu : pleines, sans verre ni ombre (le verre est pour les commandes) */
-#bc :is(.fold,.grp,.rg){background:var(--card)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:var(--rc)}
-#bc :is(.fold,.grp,.rg)::after{display:none!important}
-#bc .gh{margin:24px 20px 8px;font-size:13px;line-height:18px;font-weight:400;letter-spacing:-.08px;text-transform:uppercase;color:var(--tx2)}
-/* « Comment ça marche ? » + « Afficher la formule » = une seule liste groupée */
-#bc .fold{margin:0;border-radius:0}
-#bc .fold.how-w{border-radius:var(--rc) var(--rc) 0 0}
-#bc .fold.how-w+.fold{border-radius:0 0 var(--rc) var(--rc);position:relative}
-#bc .fold.how-w+.fold::before{content:"";position:absolute;top:0;left:56px;right:0;height:.5px;background:var(--sep);z-index:1}
-#bc .fh{min-height:52px;padding:0 16px;gap:12px;font-size:17px;line-height:22px;font-weight:400;letter-spacing:-.43px;color:var(--tx)}
-#bc .fh>span{flex:1}
-#bc .fh .fi{width:28px;height:28px;flex:none;display:grid;place-items:center;color:var(--acc-tx)}
-#bc .fh .fi svg{width:22px;height:22px}
-#bc .fh>.ic:last-child{font-size:14px;color:var(--tx3);stroke-width:2.6}
-/* cartes Valeur / Résultat : une seule surface, deux rangées séparées par un filet */
-.grp.cvg{overflow:visible;display:block}
-.vr.big{flex-direction:column;align-items:stretch;gap:8px;padding:12px var(--pad) 16px;min-height:0}
-.vr.big+.vr.big{padding-top:20px}
-.vr.big .lb{flex:none}.vr.big .sym{display:none}
-.vr.big :is(.ln,.ls){font-size:15px;line-height:20px;font-weight:400;letter-spacing:-.23px;color:var(--tx2)}
-.vr.big .ctl{flex:none;width:100%;min-width:0;justify-content:space-between;gap:8px}
-.vr.big .val{flex:1 1 auto;min-width:0;width:auto;height:56px;padding:0 16px;font-family:var(--rnd);font-size:34px;line-height:41px;font-weight:500;letter-spacing:.2px;text-align:left;font-variant-numeric:tabular-nums;border:1px solid var(--fb);background:transparent!important}
-.vr.big .val:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
-.vr.big[id$="-r-b"] .val{color:var(--acc-tx)}
-.vr.big .exp{height:44px;font-size:17px}
-.vr.big .sel{flex:0 0 auto;width:auto;min-width:72px;height:44px;padding:0 30px 0 16px;font-size:17px;font-weight:600;letter-spacing:-.43px}
-#bc .vr.big:focus-within{background:transparent}
-/* bouton d'inversion : commande en verre posée sur le filet, à droite comme dans les convertisseurs d'Apple */
-.swap{position:absolute;right:var(--pad);bottom:-22px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;padding:0;
- color:var(--acc-tx);background:var(--gl);border:.5px solid var(--gl-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),var(--gl-sh);
- -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);cursor:pointer;transition:transform .35s var(--spring)}
-.swap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--spring)}
-.swap:active{transform:scale(.88)}.swap.spin svg{transform:rotate(180deg)}
-.vr.big .ctl .sel{margin-right:0}
-.vr.big[id$="-r-a"] .ctl{padding-right:0}
-/* le filet entre les deux rangées s'arrête avant le bouton */
-.grp.cvg>.vr.big+.vr.big::before{display:block!important;left:var(--pad);right:calc(var(--pad) + 52px)}
-/* actions : bouton principal plein, secondaire gris (styles d'Apple) */
-#bc.cv #rt,#bc.cv .rv,#bc.cv #mini{display:none!important}
-#bc.cv .rg{background:none!important;overflow:visible;margin-top:16px}
-#bc .acts{border:0;gap:12px}
-#bc .acts .ab{height:50px;border-radius:999px;border:0!important;font-size:17px;font-weight:600;letter-spacing:-.43px;background:var(--fill);color:var(--acc-tx)}
-#bc .acts .ab:first-child{background:var(--acc);color:#fff}
-#bc .tip{margin:12px 20px 0;font-size:13px;line-height:18px;letter-spacing:-.08px;color:var(--tx2)}
-@media (min-width:900px){#bc.cv .stage{display:block}#bc.cv .stage>*{width:100%;max-width:600px;margin-inline:auto}#bc.cv .inputs{display:flex}#bc.cv .results{margin-top:0;padding-inline:0}#bc.cv .thead{margin-left:20px}}
+#bc .gh{margin:28px 20px 8px;font-size:13px;line-height:18px;font-weight:400;letter-spacing:-.08px;text-transform:uppercase;color:var(--tx2)}
 
-/* ==== Verre v4 (nov. 2026, image de référence de l'utilisateur) : verre factorisé, fond noir + halo chaud, orange seul accent ==== */
-html{--gl-bg:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));--gl-bd:1px solid rgba(255,255,255,.12);
- --gl-sh:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.6);--gl-blur:blur(30px) saturate(160%);
- --in-bg:rgba(0,0,0,.45);--in-bd:1px solid rgba(255,255,255,.10);--in-sh:inset 0 2px 8px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.06);--sepw:rgba(255,255,255,.10)}
-html[data-theme=light]{--gl-bg:rgba(255,255,255,.55);--gl-bd:1px solid rgba(0,0,0,.06);
- --gl-sh:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.03),0 12px 30px rgba(0,0,0,.08);
- --in-bg:rgba(0,0,0,.035);--in-bd:1px solid rgba(0,0,0,.08);--in-sh:inset 0 2px 6px rgba(0,0,0,.08),0 1px 0 rgba(255,255,255,.8);--sepw:rgba(0,0,0,.08)}
-html[data-theme=dark]{background:radial-gradient(circle at 10% 8%,rgba(255,170,80,.10),transparent 35%) fixed,#000}
-html[data-theme=light]{background:radial-gradient(circle at 10% 8%,rgba(255,170,80,.12),transparent 35%) fixed,#f2f2f7}
-html body,#bc{background:transparent!important}
-/* un seul accent : l'orange, sur tous les onglets */
-#bc,#bc[data-tab]{--acc:var(--c-orange)}
-html[data-theme=dark] #bc[data-tab]{--acc-tx:#ffb340}html:not([data-theme=dark]) #bc[data-tab]{--acc-tx:#c25e00}
-/* classe de verre réutilisable */
-.lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc .acts .ab:not(:first-child){
- background:var(--gl-bg)!important;border:var(--gl-bd)!important;box-shadow:var(--gl-sh)!important;
- -webkit-backdrop-filter:var(--gl-blur)!important;backdrop-filter:var(--gl-blur)!important}
-#bc .vr .exp,#bc .vr .sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)!important}
-html[data-theme=light] #bc .vr :is(.exp,.sel){box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 10px rgba(0,0,0,.06)!important}
-#bc .vr .sel{color:var(--tx)}
-#bc .fold.how-w+.fold{border-top:0!important}
-#bc .fold.how-w{border-bottom:0!important}
-#bc .fold.how-w+.fold::before{background:var(--sepw)}
-/* champs creusés */
-#bc .vr .val{background:var(--in-bg)!important;border:var(--in-bd)!important;box-shadow:var(--in-sh)!important}
-#bc .vr .val:focus{border-color:var(--acc)!important;box-shadow:var(--in-sh),0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)!important}
-/* bouton d'inversion centré sur le filet, filet pleine largeur, espace autour */
-.vr.big[id$="-r-a"]{padding-bottom:34px}
-.grp.cvg>.vr.big+.vr.big{padding-top:34px}
-.grp.cvg>.vr.big+.vr.big::before{display:block!important;left:0!important;right:0!important;background:var(--sepw)!important;height:1px!important}
-#bc .swap{left:50%;right:auto;top:auto;bottom:0;transform:translate(-50%,50%);background:var(--gl-bg),rgba(28,28,30,.7);border:var(--gl-bd);box-shadow:var(--gl-sh);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);color:var(--acc-tx)}
-html[data-theme=light] #bc .swap{background:rgba(255,255,255,.85)}
-#bc .swap:active{transform:translate(-50%,50%) scale(.88)}
-/* Copier en relief */
-#bc .acts .ab:first-child{background:linear-gradient(180deg,#F7B456,#EE9A2C)!important;color:#fff!important;border:0!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.12),0 8px 22px rgba(242,163,58,.25)!important}
-/* barre d'onglets : une pilule de verre, onglet actif clair + orange */
+/* ---------- 3. Surfaces de contenu : pleines, sans flou ---------- */
+#bc :is(.fgrp,.grp),#bc:not(.cv) .rg{background:var(--card)!important;border:.5px solid var(--hair)!important;border-radius:var(--r)!important;
+ box-shadow:var(--hi),var(--card-sh)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ transition:background-color .4s var(--ease),border-color .4s,box-shadow .4s}
+#bc :is(.fgrp,.grp,.rg,.fold)::after{display:none!important}
+
+/* Aide + formule : une seule carte, deux lignes, un filet inséré façon Réglages */
+#bc .fgrp{display:block;overflow:hidden}
+#bc .fgrp .fold{margin:0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative}
+#bc .fgrp .fold+.fold::before{content:"";position:absolute;top:0;left:56px;right:0;height:.5px;background:var(--line);z-index:1}
+#bc .fl.fold.hit{animation:none}
+#bc .fh{min-height:52px;padding:0 16px;gap:12px;font-size:17px;line-height:22px;font-weight:400;letter-spacing:-.43px;color:var(--tx);transition:background-color .2s}
+#bc .fh>span{flex:1}
+#bc .fh .fi{width:28px;height:28px;flex:none;display:grid;place-items:center;color:var(--o-tx)}
+#bc .fh .fi svg{width:22px;height:22px}
+#bc .fh>.ic:last-child{font-size:14px;color:var(--tx3);transition:transform .5s var(--spring)}
+#bc .fh:active{background:var(--line)}
+#bc .fx{transition:grid-template-rows .55s var(--ease),opacity .4s var(--ease)}
+#bc .fold.open .fx>div>*{animation:foldIn .5s var(--ease) backwards .05s}
+@keyframes foldIn{from{opacity:0;transform:translateY(-6px)}}
+#bc .how li::before,#bc .how .ex{background:var(--o)}
+#bc .how .ex{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .35s var(--spring)}
+
+/* ---------- 4. Champs, exposants, unités ---------- */
+#bc .vr .val{background:var(--well)!important;border:1px solid var(--well-b)!important;box-shadow:var(--well-sh)!important;
+ transition:border-color .25s,box-shadow .25s,background-color .4s}
+#bc .vr .val:focus{border-color:var(--o)!important;box-shadow:var(--well-sh),0 0 0 4px color-mix(in srgb,var(--o) 20%,transparent)!important}
+#bc .vr :is(.exp,.sel){background-color:var(--chip)!important;border:1px solid var(--chip-b)!important;box-shadow:none!important;color:var(--tx);
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#bc .vr .sel.ucap:not(.one):not(.u1){background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238e8e93' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e")!important;
+ background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px!important;padding-right:32px!important}
+#bc #ru .sel{color:var(--tx)}
+
+/* ---------- 5. Cartes Valeur / Résultat (onglets de conversion) ---------- */
+#bc.cv #rt,#bc.cv .rv,#bc.cv #mini{display:none!important}
+#bc .grp.cvg{overflow:visible;display:block}
+#bc .vr.big{flex-direction:column;align-items:stretch;gap:8px;padding:14px var(--pad) 18px;min-height:0}
+#bc .vr.big[id$="-r-a"]{padding-bottom:34px}
+#bc .grp.cvg>.vr.big+.vr.big{padding-top:34px}
+#bc .vr.big .lb{flex:none}#bc .vr.big .sym{display:none}
+#bc .vr.big :is(.ln,.ls){font-size:15px;line-height:20px;font-weight:400;letter-spacing:-.23px;color:var(--tx2)}
+#bc .vr.big .ctl{flex:none;width:100%;min-width:0;justify-content:space-between;gap:8px}
+#bc .vr.big .val{flex:1 1 auto;min-width:0;width:auto;height:56px;padding:0 18px;font-family:var(--rnd);font-size:34px;line-height:41px;font-weight:500;letter-spacing:.2px;text-align:left;font-variant-numeric:tabular-nums}
+#bc .vr.big[id$="-r-b"] .val{color:var(--o-tx)}
+#bc .vr.big .exp{height:44px;font-size:17px}
+#bc .vr.big .sel{flex:0 0 auto;width:auto;min-width:76px;height:44px;padding-left:16px;font-size:17px;font-weight:600;letter-spacing:-.43px}
+#bc .vr:focus-within{background:transparent!important}
+#bc .grp.cvg>.vr::before{background:var(--line)!important}
+#bc .grp.cvg>.vr.big+.vr.big::before{display:block!important;left:0!important;right:0!important;height:.5px!important}
+/* bouton d'inversion : pastille opaque posée sur le filet (le filet ne la traverse pas) */
+#bc .swap{position:absolute;left:50%;right:auto;top:auto;bottom:0;transform:translate(-50%,50%);z-index:5;width:44px;height:44px;border-radius:50%;padding:0;
+ display:grid;place-items:center;color:var(--o-tx);background:var(--card-2);border:.5px solid var(--glass-b);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 6px var(--card),0 6px 16px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none;
+ cursor:pointer;transition:transform .45s var(--spring),background-color .4s,box-shadow .4s}
+html[data-theme=light] #bc .swap{background:#fff;border-color:rgba(0,0,0,.06);box-shadow:0 0 0 6px var(--card),0 4px 14px rgba(0,0,0,.08)}
+#bc .swap svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s var(--spring)}
+#bc .swap:active{transform:translate(-50%,50%) scale(.86)}
+#bc .swap.spin svg{transform:rotate(180deg)}
+
+/* ---------- 6. Actions et note ---------- */
+#bc.cv .rg{background:none!important;border:0!important;box-shadow:none!important;overflow:visible;margin-top:20px}
+#bc:not(.cv) .acts{padding:4px 16px 16px}
+#bc .acts{border:0;gap:12px}
+#bc .acts .ab{height:50px;border-radius:999px;border:0!important;font-size:17px;font-weight:600;letter-spacing:-.43px;
+ transition:transform .4s var(--spring),filter .2s,background-color .4s,box-shadow .3s}
+#bc .acts .ab+.ab{border-left:0!important}
+#bc .acts .ab:first-child{background:var(--o)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px var(--o-sh)!important}
+#bc .acts .ab:not(:first-child){background:var(--card-2)!important;color:var(--tx)!important;box-shadow:var(--hi)!important}
+html[data-theme=light] #bc .acts .ab:not(:first-child){background:#fff!important;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05)!important}
+#bc .acts .ab:not(:first-child) .ic{color:var(--o-tx)}
+#bc .acts .ab.ok{color:inherit}
+#bc .acts .ab:first-child.ok{color:#fff!important}
+#bc .acts .ab.ok{animation:okPop .55s var(--spring)}
+@keyframes okPop{40%{transform:scale(1.04)}}
+#bc .tip{margin:14px 20px 0;font-size:13px;line-height:18px;letter-spacing:-.08px;color:var(--tx2)}
+
+/* ---------- 7. Couche flottante : en-tête et barre d'onglets en verre ---------- */
+#bc :is(.tools,.mb,.nav-in){background:var(--glass)!important;border:.5px solid var(--glass-b)!important;box-shadow:var(--glass-sh)!important;
+ -webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important;transition:background-color .4s,box-shadow .4s}
 #bc .nav{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #bc .nav-in{border-radius:999px!important}
 #bc .nav-in::after{display:none}
-#bc .sl{background:rgba(255,255,255,.12)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
-html[data-theme=light] #bc .sl{background:rgba(0,0,0,.06)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9)!important}
-#bc .nb{color:var(--tx2)}#bc .nb .ic{color:var(--tx2);opacity:1}
-#bc .nb.on,#bc .nb.on .ic{color:var(--acc-tx)}
-/* rien sous la barre : marge du bas suffisante */
-#bc .shell{padding-bottom:calc(var(--navh) + 48px + env(safe-area-inset-bottom))!important}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .lgx,#bc :is(.fold,.grp,.tools,.mb,.nav-in,.vr .exp,.vr .sel,.swap),#bc .acts .ab:not(:first-child){background:rgba(30,30,30,.9)!important}
- html[data-theme=light] :is(.lgx,#bc .fold,#bc .grp,#bc .tools,#bc .mb,#bc .nav-in,#bc .vr .exp,#bc .vr .sel,#bc .swap){background:rgba(255,255,255,.95)!important}}
-
-/* ==== v5 (nov. 2026, skill design iOS 27 de l'utilisateur) ====
-   Performance : le flou (backdrop-filter) seulement sur la couche qui flotte (pilule historique/thème, menu, barre d'onglets, ⇅) ;
-   le contenu garde l'aspect verre (dégradé, liseré, reflet) sans flou, et sans verre imbriqué dans du verre.
-   Hiérarchie : ombre forte pour ce qui flotte, légère pour le contenu ; teinte = prééminence (Copier teinté, Enregistrer verre normal).
-   Interactif : les commandes en verre s'éclairent et rebondissent au toucher. Accessibilité : transparence et animations réduites, contraste accru. */
-#bc :is(.fold,.grp,.vr .exp,.vr .sel),#bc:not(.cv) .rg,#bc .acts .ab:not(:first-child){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html{--gl-sh-c:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.03),0 4px 14px rgba(0,0,0,.35)}
-html[data-theme=light]{--gl-sh-c:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05)}
-#bc :is(.fold,.grp),#bc:not(.cv) .rg{box-shadow:var(--gl-sh-c)!important}
-#bc .vr :is(.exp,.sel){background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
-html[data-theme=light] #bc .vr :is(.exp,.sel){background:rgba(0,0,0,.05)!important;border:1px solid rgba(0,0,0,.04)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
-/* commandes en verre interactives (équivalent de .glassEffect(.regular.interactive())) */
-#bc :is(.tools .tb,.mb,.swap,.acts .ab,.nb,.fh,.vr .sel){transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .2s,background-color .2s}
-#bc :is(.tools .tb,.mb,.acts .ab,.vr .sel):active{transform:scale(.94);filter:brightness(1.25)}
-#bc .swap:active{filter:brightness(1.3)}
-#bc .fh:active{background:rgba(255,255,255,.06)}
-html[data-theme=light] #bc .fh:active{background:rgba(0,0,0,.04)}
-/* cibles d'au moins 44 px */
+#bc .sl{background:rgba(255,255,255,.12)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
+html[data-theme=light] #bc .sl{background:rgba(0,0,0,.06)!important;box-shadow:inset 0 1px 0 #fff!important}
+#bc .nb,#bc .nb .ic{color:var(--tx2);opacity:1}
+#bc .nb.on,#bc .nb.on .ic{color:var(--o-tx)}
 #bc .tools .tb{min-width:44px;min-height:44px}
-/* Enregistrer = verre normal, texte neutre ; l'orange reste pour l'action principale */
-#bc .acts .ab:not(:first-child){color:var(--tx)!important}
-#bc .acts .ab:not(:first-child) .ic{color:var(--acc-tx)}
-/* accessibilité */
-@media (prefers-reduced-transparency:reduce){
- #bc :is(.tools,.mb,.nav-in,.swap){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#1c1c1e!important}
- html[data-theme=light] #bc :is(.tools,.mb,.nav-in,.swap){background:#fff!important}}
-@media (prefers-contrast:more){
- html{--gl-bd:1px solid rgba(255,255,255,.4)}html[data-theme=light]{--gl-bd:1px solid rgba(0,0,0,.35)}
- #bc :is(.fold,.grp,.vr .val,.vr .sel,.vr .exp){border-color:currentColor!important}}
-@media (prefers-reduced-motion:reduce){#bc *,#bc *::before,#bc *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-/* Copier / Enregistrer identiques partout : capsules, aussi dans la carte de résultat de Quantité */
-#bc:not(.cv) .acts{padding:4px 16px 16px}
-#bc .acts .ab+.ab{border-left:var(--gl-bd)!important}
-/* Comment ça marche + Afficher la formule : un seul bloc qui bouge d'un seul tenant */
-.fgrp{display:block}
-#bc .fl.fold.hit{animation:none}
+#bc .shell{padding-bottom:calc(var(--navh) + 48px + env(safe-area-inset-bottom))!important}
 
-/* ==== v6 (nov. 2026) : finitions, couleurs, grand écran ==== */
-/* chevron des capsules d'unité (perdu sous le verre) */
-html[data-theme] #bc .vr .sel.ucap:not(.one):not(.u1){background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8f9b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e")!important;
- background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:12px!important;padding-right:32px!important}
-/* unité du résultat (onglet Quantité) : même capsule neutre */
-#bc #ru .sel{color:var(--tx)}
-/* titre : aligné sur les cartes, jamais coupé */
-#bc .rnb{display:none!important}
-#bc .thead{grid-column:1/-1}
-/* orange plus doux pour le texte en clair (moins rouge), lisible */
-html:not([data-theme=dark]) #bc .ab:first-child{text-shadow:0 1px 1px rgba(150,70,0,.35)}
-/* pied de page : capsule Contact sans violet, accordée à l'orange */
-#bc .shell>footer .primary-btn{background:var(--gl-bg)!important;color:var(--tx)!important;box-shadow:var(--gl-sh-c)!important;border:var(--gl-bd)!important}
-#bc .shell>footer .primary-btn svg{color:var(--acc-tx)!important;stroke:currentColor}
+/* ---------- 8. Retour au toucher (commandes interactives) ---------- */
+#bc :is(.tools .tb,.mb,.nb,.vr .sel){transition:transform .4s var(--spring),filter .2s,background-color .4s}
+#bc :is(.tools .tb,.mb,.acts .ab,.vr .sel,.how .ex):active{transform:scale(.94);filter:brightness(1.15)}
+@media (hover:hover){#bc :is(.acts .ab,.swap,.vr .sel,.how .ex):hover{filter:brightness(1.08)}#bc .fh:hover{background:color-mix(in srgb,var(--line) 50%,transparent)}}
+
+/* ---------- 9. Pied de page accordé ---------- */
+#bc .shell>footer .primary-btn{background:var(--card-2)!important;color:var(--tx)!important;box-shadow:var(--hi)!important;border:.5px solid var(--hair)!important}
+#bc .shell>footer .primary-btn svg{color:var(--o-tx)!important;stroke:currentColor}
 #bc .shell>footer *{text-shadow:none}
 #bc .shell>footer .pro-name{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--tx)!important}
-/* grand écran : Valeur et Résultat côte à côte, ⇄ sur le filet vertical */
+
+/* ---------- 10. Grand écran : Valeur et Résultat côte à côte ---------- */
+@media (min-width:900px){#bc.cv .stage{display:block}#bc.cv .stage>*{width:100%;max-width:640px;margin-inline:auto;min-width:0}#bc.cv .inputs{display:flex}#bc.cv .results{margin-top:0;padding-inline:0}}
 @media (min-width:1024px){
  #bc.cv .stage>*{max-width:1040px}
- #bc.cv .thead{margin-left:4px}
- #bc .grp.cvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-width:0}
- #bc.cv .inputs,#bc.cv .results{min-width:0;width:100%}
- #bc .grp.cvg>.vr.big{padding:22px 40px 26px 28px}
+ #bc .grp.cvg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #bc .grp.cvg>.vr.big[id$="-r-a"]{padding:22px 40px 26px 28px}
  #bc .grp.cvg>.vr.big+.vr.big{padding:22px 28px 26px 40px}
- #bc .grp.cvg>.vr.big+.vr.big::before{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:1px!important;height:auto!important}
+ #bc .grp.cvg>.vr.big+.vr.big::before{top:0!important;bottom:0!important;left:0!important;right:auto!important;width:.5px!important;height:auto!important}
  #bc .grp.cvg>.vr:not(.big){grid-column:1/-1}
  #bc .swap{left:auto;right:0;top:calc(50% + 14px);bottom:auto;transform:translate(50%,-50%)}
- #bc .swap:active{transform:translate(50%,-50%) scale(.88)}
+ #bc .swap:active{transform:translate(50%,-50%) scale(.86)}
  #bc .swap svg{transform:rotate(90deg)}#bc .swap.spin svg{transform:rotate(270deg)}
  #bc .vr.big .val{height:64px;font-size:40px}
  #bc.cv .results{display:grid;grid-template-columns:minmax(0,1fr) 520px;align-items:center;column-gap:20px;margin-top:20px!important}
  #bc.cv .results .rg{margin-top:0;grid-column:2;grid-row:1}
+ #bc.cv .results .tip{grid-row:1;grid-column:1;margin:0 0 0 20px}}
 
- #bc.cv .results .tip{grid-row:1;grid-column:1;margin:0 0 0 20px}
-}
+/* ---------- 11. Accessibilité ---------- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#bc :is(.tools,.mb,.nav-in){background:var(--card)!important}}
+@media (prefers-reduced-transparency:reduce){#bc :is(.tools,.mb,.nav-in){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--card)!important}}
+@media (prefers-contrast:more){html{--hair:rgba(255,255,255,.35);--line:rgba(255,255,255,.35)}html[data-theme=light]{--hair:rgba(0,0,0,.3);--line:rgba(0,0,0,.3)}}
+@media (prefers-reduced-motion:reduce){#bc *,#bc *::before,#bc *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -1382,6 +1359,17 @@ $$('.grp,.rg,.fold,.cal').forEach(b=>{
   b.addEventListener('pointermove',aim);
   b.addEventListener('pointerleave',()=>b.classList.remove('lit'));
   ['pointerup','pointercancel'].forEach(n=>b.addEventListener(n,e=>e.pointerType!=='mouse'&&b.classList.remove('lit')))});
+/* ---------- 15b. Animations (v7) : résultat qui se pose, valeurs qui s'échangent ---------- */
+(()=>{if(RM)return;
+ const _show=show,last={},EZ='cubic-bezier(.22,1,.36,1)';
+ show=function(v,o){_show(v,o);const tb=cur();if(!tb.conv||v==null)return;
+  const k=tb.id+'-'+S.tgt[tb.id],el=$(k);if(!el||last[k]===el.value){return}last[k]=el.value;if(document.activeElement===el)return;
+  el.animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:340,easing:EZ})};
+ BC.addEventListener('click',e=>{const sw=e.target.closest('[data-swap]');if(!sw)return;
+  const id=sw.dataset.swap,pc=matchMedia('(min-width:1024px)').matches;
+  [['-r-a',1],['-r-b',-1]].forEach(([r,d])=>{const c=$(id+r).querySelector('.ctl');
+   c.animate([{transform:pc?`translateX(${d*36}px)`:`translateY(${d*48}px)`,opacity:.15},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.34,1.25,.64,1)'})})});
+})();
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
