@@ -570,23 +570,23 @@ transition:transform .6s var(--spring),scale .3s var(--spring)}
 
 /* ---------- 1. Jetons ---------- */
 html{
- --o:#ff9f0a;--o-tx:#ff9f0a;--o-sh:rgba(255,159,10,.16);
+ --o:#0a84ff;--o-tx:#4da3ff;--o-sh:rgba(10,132,255,.2);
  --bg:#000;--card:#1c1c1e;--card-2:#2c2c2e;--hair:rgba(255,255,255,.07);--line:rgba(255,255,255,.09);
  --hi:inset 0 1px 0 rgba(255,255,255,.06);--card-sh:0 1px 0 rgba(255,255,255,.03);
  --well:rgba(0,0,0,.38);--well-b:rgba(255,255,255,.07);--well-sh:inset 0 1px 3px rgba(0,0,0,.45);
  --chip:#2c2c2e;--chip-b:rgba(255,255,255,.06);
- --glass:rgba(30,30,32,.62);--glass-b:rgba(255,255,255,.12);--glass-sh:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.55);
- --blur:blur(24px) saturate(180%);
+ --glass:rgba(30,30,32,.55);--glass-b:rgba(255,255,255,.12);--glass-sh:inset 0 1px 0 rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.55);
+ --gblur:blur(24px) saturate(180%);
  --r:26px;--pad:16px;--rnd:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;
  --spring:cubic-bezier(.34,1.4,.64,1);--ease:cubic-bezier(.22,1,.36,1);
  background:var(--bg)}
 html[data-theme=light]{
- --o:#ff9500;--o-tx:#d46a00;--o-sh:rgba(255,149,0,.3);
+ --o:#007aff;--o-tx:#007aff;--o-sh:rgba(0,122,255,.22);
  --bg:#f2f2f7;--card:#fff;--card-2:#f2f2f7;--hair:rgba(0,0,0,.05);--line:rgba(60,60,67,.12);
  --hi:inset 0 1px 0 rgba(255,255,255,1);--card-sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.04);
  --well:rgba(118,118,128,.08);--well-b:rgba(0,0,0,.05);--well-sh:inset 0 1px 2px rgba(0,0,0,.06);
  --chip:rgba(118,118,128,.12);--chip-b:transparent;
- --glass:rgba(255,255,255,.72);--glass-b:rgba(255,255,255,.9);--glass-sh:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
+ --glass:rgba(255,255,255,.6);--glass-b:rgba(255,255,255,.9);--glass-sh:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.08)}
 html body,#bc{background:transparent!important}
 html{transition:background-color .4s var(--ease)}
 #bc,#bc[data-tab]{--acc:var(--o);--acc-tx:var(--o-tx);--brand:var(--o-tx)}
@@ -677,7 +677,7 @@ html[data-theme=light] #bc .acts .ab:not(:first-child){background:#fff!important
 
 /* ---------- 7. Couche flottante : en-tête et barre d'onglets en verre ---------- */
 #bc :is(.tools,.mb,.nav-in){background:var(--glass)!important;border:.5px solid var(--glass-b)!important;box-shadow:var(--glass-sh)!important;
- -webkit-backdrop-filter:var(--blur)!important;backdrop-filter:var(--blur)!important;transition:background-color .4s,box-shadow .4s}
+ -webkit-backdrop-filter:var(--gblur)!important;backdrop-filter:var(--gblur)!important;transition:background-color .4s,box-shadow .4s}
 #bc .nav{background:none!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #bc .nav-in{border-radius:999px!important}
 #bc .nav-in::after{display:none}
