@@ -801,11 +801,27 @@ html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#
 #bc,#bc[data-tab],html[data-theme] #bc[data-tab]{
  --o:oklch(.64 .2 var(--hue));--o-tx:oklch(.78 .15 var(--hue));--o-sh:oklch(.64 .2 var(--hue) / .3);
  --acc:var(--o);--acc-tx:var(--o-tx);--brand:var(--o-tx);
- --amb1:oklch(.62 .22 var(--hue) / .55);--amb2:oklch(.55 .2 calc(var(--hue) + 55) / .42);--amb3:oklch(.75 .14 calc(var(--hue) - 45) / .25)}
+ --amb1:oklch(.62 .2 var(--hue) / .36);--amb2:oklch(.5 .18 var(--hue) / .24);--amb3:oklch(.72 .13 var(--hue) / .12)}
 html[data-theme=light] #bc,html[data-theme=light] #bc[data-tab]{
  --o:oklch(.6 .21 var(--hue));--o-tx:oklch(.52 .2 var(--hue));
- --amb1:oklch(.7 .18 var(--hue) / .32);--amb2:oklch(.7 .16 calc(var(--hue) + 55) / .22);--amb3:oklch(.8 .12 calc(var(--hue) - 45) / .26)}
+ --amb1:oklch(.7 .18 var(--hue) / .3);--amb2:oklch(.72 .15 var(--hue) / .2);--amb3:oklch(.82 .1 var(--hue) / .18)}
 @media (prefers-reduced-motion:reduce){#bc{animation:none}}
+
+/* ---------- 14. Noir AMOLED dominant, lumière secondaire de la même teinte, reflétée par le verre ----------
+   Les taches restent petites et sombres (le noir occupe l'essentiel de l'écran) et sont toutes de la même teinte
+   que l'accent : aucun décalage entre la couleur du fond et celle des boutons.
+   Copier et les pastilles actives sont du verre teinté translucide : la lumière qui passe derrière s'y reflète. */
+#bc::before,[data-theme] #bc::before{
+ background:radial-gradient(circle at 18% 20%,var(--amb1),transparent 30%),radial-gradient(circle at 82% 58%,var(--amb2),transparent 30%),radial-gradient(circle at 40% 92%,var(--amb3),transparent 28%)!important}
+@keyframes bcAmoled{0%,100%{opacity:var(--amb-o)}50%{opacity:calc(var(--amb-o) * .25)}}
+html{--amb-o:.9}html[data-theme=light]{--amb-o:1}
+#bc .acts .ab:first-child{background:linear-gradient(180deg,oklch(.72 .17 var(--hue) / .62),oklch(.58 .2 var(--hue) / .5))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(200%) brightness(1.15)!important;backdrop-filter:blur(18px) saturate(200%) brightness(1.15)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.2),0 10px 26px -8px oklch(.6 .2 var(--hue) / .55)!important}
+#bc :is(.sl,.cal .th){background:linear-gradient(180deg,oklch(.75 .12 var(--hue) / .22),oklch(.6 .14 var(--hue) / .1))!important}
+html[data-theme=light] #bc :is(.sl,.cal .th){background:linear-gradient(180deg,#fff,oklch(.95 .03 var(--hue) / .8))!important}
+#bc .swap{background:oklch(.6 .14 var(--hue) / .16)!important}
+html[data-theme=light] #bc .swap{background:rgba(255,255,255,.75)!important}
 </style>
 </head>
 <body>
