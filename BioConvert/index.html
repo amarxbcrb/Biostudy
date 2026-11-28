@@ -938,6 +938,33 @@ html[data-theme=light] #bc .vr.big[id$="-r-b"]{background:radial-gradient(closes
 #bc:not(.cv) .grp .vr::before{background:var(--hair8)!important}
 #bc:not(.cv) .grp>.vr{padding-left:2px!important;padding-right:2px!important}#bc:not(.cv) .grp>.vr::before{left:0!important}
 #bc .cal button b{color:var(--tx2)!important}#bc .cal button.on b{color:var(--o-tx)!important}
+
+/* ---------- v8.1 (retours de l'utilisateur) ---------- */
+/* barres de défilement masquées partout */
+html,body,#bc,#bc *{scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#bc ::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;background:transparent!important}
+/* en-tête : un seul nom, aligné sur le contenu ; le contenu s'efface sous les pilules au lieu de passer dessous */
+#bc .sub{display:none!important}
+#bc header::before{content:"";position:absolute;inset:0 0 -28px 0;z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,#000 0%,#000 62%,rgba(0,0,0,0) 100%)}
+html[data-theme=light] #bc header::before{background:linear-gradient(to bottom,#f2f2f7 0%,#f2f2f7 62%,rgba(242,242,247,0) 100%)}
+#bc .thead{margin-left:0!important}
+/* pilule historique / thème : boutons centrés, pas de halo qui reste après le toucher */
+#bc .tools{padding:0 2px!important;gap:0!important;height:48px!important}
+#bc .tools .tb{width:44px!important;height:44px!important;min-width:0!important;min-height:0!important;background:transparent!important}
+#bc .tools .tb:active{background:rgba(255,255,255,.12)!important}
+html[data-theme=light] #bc .tools .tb:active{background:rgba(0,0,0,.06)!important}
+#bc :is(.tools,.mb,.nav-in,.seg.cal).tools::after,#bc .tools.tools.tools::after,#bc .mb.mb.mb::after,#bc .nav-in.nav-in.nav-in::after,#bc .seg.cal.cal.cal::after{background:var(--rim)!important;opacity:.6!important}
+/* lueur du résultat : ronde, discrète, seulement quand il y a un résultat, en fondu */
+#bc .vr.big[id$="-r-b"],html[data-theme=light] #bc .vr.big[id$="-r-b"]{background:none!important}
+#bc .vr.big[id$="-r-b"]>*{position:relative;z-index:1}
+#bc .vr.big[id$="-r-b"]::after{content:"";position:absolute;left:4%;top:18%;width:62%;height:90%;border-radius:50%;pointer-events:none;z-index:0;
+ background:radial-gradient(closest-side,rgba(10,132,255,.13),rgba(10,132,255,0));opacity:0;transform:scale(.85);
+ transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+html[data-theme=light] #bc .vr.big[id$="-r-b"]::after{background:radial-gradient(closest-side,rgba(0,122,255,.08),rgba(0,122,255,0))}
+#bc.hasres .vr.big[id$="-r-b"]::after{opacity:1;transform:none}
+/* changement de thème en fondu */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -1601,6 +1628,10 @@ BC.addEventListener('touchend',e=>{if(selJust&&e.target===selJust){const el=selJ
   const inner=fx.firstElementChild;if(inner)inner.animate(open?[{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}]:[{opacity:1},{opacity:0}],{duration:open?380:200,easing:EZ,delay:open?60:0,fill:'backwards'});
   a.onfinish=()=>{fx.style.height=''}});
 })();
+/* ---------- 15e. Lueur du résultat et thème en fondu ---------- */
+(()=>{const _s=show;show=function(v,o){_s(v,o);BC.classList.toggle('hasres',v!=null)};
+ let vt=false;BC.addEventListener('click',e=>{if(vt||RM||!document.startViewTransition||!e.target.closest('#themeBtn'))return;
+  e.stopImmediatePropagation();e.preventDefault();document.startViewTransition(()=>{vt=true;$('themeBtn').click();vt=false})},true)})();
 /* ---------- 16. Démarrage ---------- */
 applyTheme();
 try{S.hist=JSON.parse(sto.g('bioConvertHistory'))||[]}catch(e){S.hist=[]}
