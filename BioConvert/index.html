@@ -495,12 +495,12 @@ html:not([data-theme=light]) .mesh i:nth-child(5){opacity:.3}
 .ill svg *{transform-box:view-box}
 .shd{fill:#000;opacity:.35}html[data-theme=light] .shd{opacity:.12}
 .ln-w{stroke:#fff;stroke-opacity:.5;stroke-width:2.5;stroke-linecap:round;fill:none}
-/* balance */
-.m-beam{transform-origin:60px 40px;animation:mBeam 3.6s ease-in-out infinite}
-.m-pl{animation:mPl 3.6s ease-in-out infinite}.m-pr{animation:mPr 3.6s ease-in-out infinite}
-@keyframes mBeam{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-@keyframes mPl{0%,100%{transform:translateY(3.8px)}50%{transform:translateY(-3.8px)}}
-@keyframes mPr{0%,100%{transform:translateY(-3.8px)}50%{transform:translateY(3.8px)}}
+/* balance : le fléau bascule, les plateaux restent verticaux avec un léger retard (balancement) */
+.m-bm{transform-origin:60px 32px;animation:mBm 4.2s cubic-bezier(.45,0,.55,1) infinite}
+.m-pa{transform-origin:24px 32px;animation:mPa 4.2s cubic-bezier(.45,0,.55,1) -3.9s infinite}
+.m-pb{transform-origin:96px 32px;animation:mPa 4.2s cubic-bezier(.45,0,.55,1) -3.9s infinite}
+@keyframes mBm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes mPa{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
 /* bécher : vagues + bulles */
 .v-w1{animation:vW 3.2s linear infinite}.v-w2{animation:vW 4.6s linear infinite reverse}
 @keyframes vW{to{transform:translateX(-60px)}}
@@ -509,14 +509,10 @@ html:not([data-theme=light]) .mesh i:nth-child(5){opacity:.3}
 .bub{animation:bub 3s ease-in infinite;opacity:0}
 .bub:nth-of-type(2){animation-delay:1s}.bub:nth-of-type(3){animation-delay:2s}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-36px);opacity:0}}
-/* erlenmeyer : goutte qui tombe, onde */
-.c-drop{animation:cDrop 2.4s cubic-bezier(.55,0,1,.45) infinite}
-@keyframes cDrop{0%,12%{transform:translateY(0) scale(.4);opacity:0}22%{transform:translateY(0) scale(1);opacity:1}62%{transform:translateY(44px) scale(1,1.15);opacity:1}64%,100%{transform:translateY(44px);opacity:0}}
-.c-rip{transform-origin:60px 74px;animation:cRip 2.4s ease-out infinite}
-@keyframes cRip{0%,62%{transform:scale(.2);opacity:0}66%{opacity:.9}100%{transform:scale(1.4);opacity:0}}
+/* solution : liquide qui ondule, particules qui tournent */
 .c-lq{animation:vW 3.8s linear infinite}
-.c-bulb{transform-origin:60px 10px;animation:cBulb 2.4s ease-in-out infinite}
-@keyframes cBulb{0%,10%{transform:scale(1)}18%{transform:scale(.86,1.08)}30%,100%{transform:scale(1)}}
+.c-p{transform-origin:60px 60px;animation:cP var(--d) linear infinite}.c-p.r{animation-direction:reverse}
+@keyframes cP{to{transform:rotate(360deg)}}
 /* molécule : flotte, électron en orbite */
 .q-mol{animation:qMol 4s ease-in-out infinite alternate}
 @keyframes qMol{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
@@ -761,26 +757,32 @@ const EX={mass:{a:'2'},vol:{a:'1,5'},conc:{a:'50',M:'58,44'},qty:{n:'1',M:'58,44
 const FI={q:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',s:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>'};
 const foldHead=(k,lab)=>`<button type="button" class="fh" aria-expanded="false"><i class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FI[k]}</svg></i><span>${lab}</span>${IC.chev}</button>`;
 const ILL=[
-/* balance */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".5" stop-color="#ffa630"/><stop offset="1" stop-color="#c96400"/></linearGradient><radialGradient id="gm2" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffc061"/><stop offset="1" stop-color="#b85500"/></radialGradient><linearGradient id="gm3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
-<ellipse class="shd" cx="60" cy="109" rx="34" ry="4.5"/><rect x="57" y="40" width="6" height="64" rx="3" fill="url(#gm1)"/><rect x="40" y="100" width="40" height="8" rx="4" fill="url(#gm1)"/>
-<g class="m-pl"><path d="M24 40 14 68M24 40l10 28" stroke="#ffcf87" stroke-opacity=".7" stroke-width="1.5"/><path d="M8 68h32a16 9 0 0 1-32 0z" fill="url(#gm3)" stroke="#ffd79b" stroke-opacity=".8"/><rect x="16" y="53" width="16" height="15" rx="3.5" fill="url(#gm2)"/><path class="ln-w" d="M19 57h6"/></g>
-<g class="m-pr"><path d="M96 40 86 68M96 40l10 28" stroke="#ffcf87" stroke-opacity=".7" stroke-width="1.5"/><path d="M80 68h32a16 9 0 0 1-32 0z" fill="url(#gm3)" stroke="#ffd79b" stroke-opacity=".8"/><circle cx="91" cy="63" r="5" fill="url(#gm2)"/><circle cx="101" cy="64" r="4" fill="url(#gm2)"/></g>
-<g class="m-beam"><rect x="20" y="37.5" width="80" height="5" rx="2.5" fill="url(#gm1)"/></g><circle cx="60" cy="40" r="6.5" fill="url(#gm2)"/></svg>`,
-/* bécher */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0ff"/><stop offset="1" stop-color="#0784c4"/></linearGradient><linearGradient id="gv2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient><clipPath id="cv1"><path d="M37 24v68a9 9 0 0 0 9 9h28a9 9 0 0 0 9-9V24z"/></clipPath></defs>
-<ellipse class="shd" cx="60" cy="110" rx="30" ry="4.5"/><path d="M33 20v72a13 13 0 0 0 13 13h28a13 13 0 0 0 13-13V20z" fill="url(#gv2)"/>
-<g clip-path="url(#cv1)"><g class="v-lq"><path class="v-w2" d="M0 58q15-6 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="#64d2ff" fill-opacity=".45"/><path class="v-w1" d="M0 62q15-7 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#gv1)"/>
-<circle class="bub" cx="50" cy="96" r="2.6" fill="#fff" fill-opacity=".8"/><circle class="bub" cx="64" cy="98" r="1.8" fill="#fff" fill-opacity=".8"/><circle class="bub" cx="72" cy="95" r="2.2" fill="#fff" fill-opacity=".8"/></g></g>
-<path d="M28 20h64M33 20v72a13 13 0 0 0 13 13h28a13 13 0 0 0 13-13V20" fill="none" stroke="#c9f4ff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/><path d="M74 38h7M76 50h5M74 62h7M76 74h5" stroke="#c9f4ff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><path class="ln-w" d="M40 30v52"/></svg>`,
-/* erlenmeyer + compte-gouttes */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="gc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc2ff"/><stop offset="1" stop-color="#3a3ad8"/></linearGradient><radialGradient id="gc2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#6cb6ff"/><stop offset="1" stop-color="#0a5fd6"/></radialGradient><linearGradient id="gc3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient><clipPath id="cc1"><path d="M53 32v22L33 92a6 6 0 0 0 5 9h44a6 6 0 0 0 5-9L67 54V32z"/></clipPath></defs>
-<ellipse class="shd" cx="60" cy="110" rx="32" ry="4.5"/><path d="M50 30v23L29 91a9 9 0 0 0 8 13h46a9 9 0 0 0 8-13L70 53V30z" fill="url(#gc3)"/>
-<g clip-path="url(#cc1)"><path class="c-lq" d="M0 74q15-5 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#gc1)"/></g>
-<ellipse class="c-rip" cx="60" cy="74" rx="9" ry="2.4" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>
-<path d="M46 30h28M50 30v23L29 91a9 9 0 0 0 8 13h46a9 9 0 0 0 8-13L70 53V30" fill="none" stroke="#cfe4ff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="ln-w" d="M47 60 36 84"/>
-<path class="c-drop" d="M60 22c-2.6 3.6-3.8 5.6-3.8 7.4a3.8 3.8 0 0 0 7.6 0c0-1.8-1.2-3.8-3.8-7.4z" fill="url(#gc2)"/>
-<g class="c-bulb"><rect x="54" y="-4" width="12" height="16" rx="6" fill="url(#gc2)"/></g><path d="M57 12h6l-1.5 9h-3z" fill="#cfe4ff" fill-opacity=".85"/></svg>`,
+/* balance : sphères brillantes, fléau qui bascule, plateaux qui restent droits */
+`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nm1" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffc061"/><stop offset="1" stop-color="#b85500"/></radialGradient><radialGradient id="nm2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08f"/><stop offset="1" stop-color="#c78a00"/></radialGradient><radialGradient id="nm3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff9f7a"/><stop offset="1" stop-color="#c0402a"/></radialGradient></defs>
+<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#ffd29a" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g class="q-mol"><path d="M60 34v46" stroke="#ffe0b3" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="16" ry="6" fill="url(#nm1)"/>
+<g class="m-bm"><path d="M24 32h72" stroke="#ffe0b3" stroke-opacity=".85" stroke-width="4.5" stroke-linecap="round"/>
+<g class="m-pa"><path d="M24 32v15" stroke="#ffe0b3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="58" r="11" fill="url(#nm1)"/></g>
+<g class="m-pb"><path d="M96 32v18" stroke="#ffe0b3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="91" cy="56" r="6.5" fill="url(#nm3)"/><circle cx="101" cy="57" r="5.5" fill="url(#nm2)"/><circle cx="96" cy="64" r="6" fill="url(#nm1)"/></g></g>
+<circle cx="60" cy="32" r="8" fill="url(#nm2)"/></g>
+<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#ffd29a" fill-opacity=".3"/></g></svg>`,
+/* ballon : sphère de verre, liquide qui ondule, bulles brillantes */
+`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nv1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#9fe9ff" stop-opacity=".12"/><stop offset="1" stop-color="#0a84c4" stop-opacity=".3"/></radialGradient><linearGradient id="nv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0ff"/><stop offset="1" stop-color="#0784c4"/></linearGradient><radialGradient id="nv3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9ff0ff"/><stop offset="1" stop-color="#0a7fc4"/></radialGradient><clipPath id="nvc"><circle cx="60" cy="68" r="23"/></clipPath></defs>
+<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#9fe9ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g class="q-mol"><rect x="52" y="22" width="16" height="26" rx="4" fill="url(#nv1)" stroke="#c9f4ff" stroke-opacity=".7" stroke-width="2"/><rect x="48" y="18" width="24" height="6" rx="3" fill="url(#nv3)"/>
+<g clip-path="url(#nvc)"><g class="v-lq"><path class="v-w2" d="M0 66q15-6 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="#64d2ff" fill-opacity=".45"/><path class="v-w1" d="M0 70q15-7 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#nv2)"/>
+<circle class="bub" cx="52" cy="88" r="3" fill="url(#nv3)"/><circle class="bub" cx="63" cy="90" r="2.2" fill="url(#nv3)"/><circle class="bub" cx="70" cy="86" r="2.6" fill="url(#nv3)"/></g></g>
+<circle cx="60" cy="68" r="24" fill="url(#nv1)" stroke="#c9f4ff" stroke-opacity=".75" stroke-width="2"/><path class="ln-w" d="M45 60a17 17 0 0 1 9-11"/></g>
+<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#9fe9ff" fill-opacity=".3"/></g></svg>`,
+/* solution : sphère de verre, particules de soluté qui tournent */
+`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nc1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#8fb8ff" stop-opacity=".12"/><stop offset="1" stop-color="#3a3ad8" stop-opacity=".3"/></radialGradient><radialGradient id="nc2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#6cb6ff"/><stop offset="1" stop-color="#0a5fd6"/></radialGradient><radialGradient id="nc3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8f8dff"/><stop offset="1" stop-color="#3532b0"/></radialGradient><radialGradient id="nc4" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff8fc0"/><stop offset="1" stop-color="#c0245e"/></radialGradient><linearGradient id="nc5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc2ff"/><stop offset="1" stop-color="#3a3ad8"/></linearGradient><clipPath id="ncc"><circle cx="60" cy="60" r="27"/></clipPath></defs>
+<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#a8c8ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<g class="q-mol"><g clip-path="url(#ncc)"><path class="c-lq" d="M0 64q15-5 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#nc5)" fill-opacity=".55"/></g>
+<g class="c-p" style="--d:6s"><circle cx="60" cy="44" r="5" fill="url(#nc2)"/></g><g class="c-p r" style="--d:9s"><circle cx="74" cy="66" r="6" fill="url(#nc4)"/></g>
+<g class="c-p" style="--d:11s"><circle cx="48" cy="70" r="4.5" fill="url(#nc3)"/></g><g class="c-p r" style="--d:7s"><circle cx="66" cy="54" r="3.5" fill="url(#nc2)"/></g>
+<g class="c-p" style="--d:13s"><circle cx="52" cy="54" r="4" fill="url(#nc4)"/></g>
+<circle cx="60" cy="60" r="28" fill="url(#nc1)" stroke="#cfe4ff" stroke-opacity=".75" stroke-width="2"/><path class="ln-w" d="M40 52a21 21 0 0 1 10-14"/></g>
+<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#a8c8ff" fill-opacity=".3"/></g></svg>`,
 /* molécule */
 `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gq1" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d98bff"/><stop offset="1" stop-color="#7a1fb8"/></radialGradient><radialGradient id="gq2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8f8dff"/><stop offset="1" stop-color="#3532b0"/></radialGradient><radialGradient id="gq3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff8fc0"/><stop offset="1" stop-color="#c0245e"/></radialGradient></defs>
 <ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#d6a6ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
