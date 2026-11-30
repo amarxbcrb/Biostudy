@@ -433,10 +433,59 @@ html[data-theme=light] .sel.ucap{box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(2
 html[data-theme=light] .sl,html[data-theme=light] .seg>.th{box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(20,30,70,.08),0 4px 12px -4px rgba(30,40,90,.2)}
 .nb{color:var(--tx)}
 @media(prefers-reduced-transparency:reduce){.card{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}#bc::before{display:none}}
+
+/* ---------- 21. v11.4 : AMOLED plus profond, dégradé qui bouge en continu, ⇅ dégagé, animations ---------- */
+html{--bg:#000;--bg-rgb:0,0,0;--mo:.85;
+  --m1:#1f3a9e;--m2:#4a1f86;--m3:#0a5a6e;--m4:#1a2c7a;--m5:#5a1f6e;
+  --gc-fill:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 55%,rgba(255,255,255,.04));
+  --gc-sh:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(255,255,255,.03),0 24px 48px -24px #000}
+html[data-theme=light]{--bg:#eef1f8;--bg-rgb:238,241,248;--mo:1;--m1:#c4d8ff;--m2:#e6d6ff;--m3:#cdeee9;--m4:#ffe2d2;--m5:#f3d9ff}
+#bc::before{content:none;display:none}
+/* fond : taches de lumière sur noir pur ; chaque tache suit une courbe (deux mouvements de périodes différentes) */
+.mesh{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg);contain:strict}
+.mesh i{position:absolute;width:var(--w);height:var(--w);left:var(--x);top:var(--y);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);
+  will-change:translate;animation:var(--a1) ease-in-out infinite alternate}
+.mesh i::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:var(--mo);will-change:translate,scale;
+  background:radial-gradient(closest-side,var(--c),color-mix(in srgb,var(--c) 45%,transparent) 45%,transparent);
+  animation:var(--a2) ease-in-out infinite alternate}
+.mesh i:nth-child(1){--w:min(95vw,820px);--x:12%;--y:4%;--c:color-mix(in srgb,var(--tc) 45%,var(--m1));--a1:mA 23s;--a2:mB 17s}
+.mesh i:nth-child(2){--w:min(85vw,760px);--x:92%;--y:24%;--c:var(--m2);--a1:mC 27s;--a2:mD 19s;animation-delay:-9s}
+.mesh i:nth-child(3){--w:min(100vw,880px);--x:18%;--y:82%;--c:var(--m3);--a1:mE 31s;--a2:mB 21s;animation-delay:-14s}
+.mesh i:nth-child(4){--w:min(90vw,780px);--x:90%;--y:96%;--c:var(--m4);--a1:mA 29s;--a2:mD 16s;animation-delay:-5s}
+.mesh i:nth-child(5){--w:min(70vw,600px);--x:55%;--y:50%;--c:color-mix(in srgb,var(--tc) 30%,var(--m5));--a1:mC 35s;--a2:mB 24s;animation-delay:-20s}
+html:not([data-theme=light]) .mesh i:nth-child(5){opacity:.55}
+.mesh i:nth-child(2)::before{animation-delay:-7s}.mesh i:nth-child(3)::before{animation-delay:-11s}.mesh i:nth-child(4)::before{animation-delay:-3s}
+@keyframes mA{from{translate:-8vw -6vh}to{translate:14vw 10vh}}
+@keyframes mC{from{translate:10vw -8vh}to{translate:-16vw 12vh}}
+@keyframes mE{from{translate:-6vw 10vh}to{translate:16vw -14vh}}
+@keyframes mB{from{translate:6vw -4vh;scale:.85}to{translate:-8vw 8vh;scale:1.18}}
+@keyframes mD{from{translate:-6vw 6vh;scale:1.12}to{translate:8vw -6vh;scale:.82}}
+/* noir AMOLED : un voile noir au centre pour que les lumières restent sur les bords */
+html:not([data-theme=light]) .mesh::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 50%,rgba(0,0,0,.6),transparent 80%)}
+header::before{background:linear-gradient(rgba(var(--bg-rgb),.7),rgba(var(--bg-rgb),0))}
+html:not([data-theme=light]) .gl{background:rgba(18,18,20,.62)}
+html:not([data-theme=light]) .swap,html:not([data-theme=light]) .upop.gl,html:not([data-theme=light]) .sheet.gl{background:rgba(12,12,14,.94)}
+/* ⇅ : de l'air au-dessus et en dessous (ne touche plus les champs) */
+.swl{margin:16px 18px}
+.swap{transition:transform .35s var(--ez),box-shadow .3s}
+.swap svg{transition:transform .35s var(--ez)}
+@media(hover:hover){.swap:hover{transform:scale(1.08)}.swap:hover svg{transform:rotate(12deg)}.ab:not(:disabled):hover .o{transform:translateY(-2px)}}
+.cvc.hasres .swap{animation:swPulse 3.2s ease-in-out infinite}
+@keyframes swPulse{50%{box-shadow:var(--knob-sh),0 0 20px -2px color-mix(in srgb,var(--acc) 50%,transparent)}}
+/* micro-animations */
+.ab .o{transition:transform .3s var(--ez),background-color .25s}
+.ab:not(:disabled):active .o{transform:scale(.86)}
+.seg>button{transition:color .25s,transform .25s var(--ez)}
+.seg>button:active{transform:scale(.93)}
+.fh .fi{transition:transform .4s var(--ez)}
+.fh[aria-expanded=true] .fi{transform:rotate(-8deg) scale(1.08)}
+.val,.exp{transition:border-color .25s,box-shadow .3s var(--ez)}
+@media(prefers-reduced-transparency:reduce){.mesh i{display:none}}
 </style>
 </head>
 <body>
 <div id="bc">
+<div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header><div class="hin">
   <div class="logo-c"><div class="logo">Bio<i>Convert</i></div></div>
@@ -722,7 +771,8 @@ function recalc(){const tb=cur(),id=tb.id,k=S.tgt[id],kv=tb.vars.find(v=>v.k===k
   if(err){writeVal(id,k,null);lastV[id]='';return show(null,{tip:t(err)+' : '+t('tip_'+err).replace(/^./,m=>m.toLowerCase()),err:1})}
   x[k]=res;writeVal(id,k,val,4);c.x=x;
   /* conversion : le champ résultat se pose quand sa valeur change (pas pendant qu'on y tape) */
-  if(tb.conv){const el=$(`${id}-${k}`);if(lastV[id]!==el.value&&document.activeElement!==el&&!S.inTab)anim(el,[{opacity:.35,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:300,easing:EZO});lastV[id]=el.value}
+  if(tb.conv){const el=$(`${id}-${k}`);if(lastV[id]!==el.value&&document.activeElement!==el&&!S.inTab){anim(el,[{opacity:.35,transform:'translateY(6px) scale(.97)'},{opacity:1,transform:'scale(1.015)',offset:.6},{opacity:1,transform:'none'}],{duration:420,easing:EZO});
+    anim(el,[{boxShadow:'0 0 0 0 rgba(10,132,255,.45)'},{boxShadow:'0 0 0 10px rgba(10,132,255,0)'}],{duration:650,easing:'ease-out'},'glow')}lastV[id]=el.value}
   const from=parts.join(' • '),to=`${kv.s} = ${fmt(val)}${un?' '+un:''}`;
   show(val,{u:un,rec:{from,to,eq:`${from} → ${to}`},ctx:c})}
 
@@ -736,9 +786,10 @@ function setTab(i){
   $('tt').textContent=t('tabs')[i];
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
-  if(!dir)return;
+  if(!dir){if(old<0&&!RM){const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+    els.forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:620,delay:60+k*70,easing:EZO,fill:'backwards'},'tab'))}return}
   const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
-  els.forEach((e,k)=>anim(e,[{opacity:0,transform:`translateX(${dir*22}px)`},{opacity:1,transform:'none'}],{duration:380,delay:Math.min(k,6)*28,easing:EZO,fill:'backwards'},'tab'))}
+  els.forEach((e,k)=>anim(e,[{opacity:0,transform:`translateX(${dir*34}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(k,6)*40,easing:EZO,fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
 if(!window.LiquidGlass){nbs.forEach((b,i)=>b.addEventListener('click',()=>setTab(i)));addEventListener('resize',()=>navCtl.select(S.tab))}
@@ -749,7 +800,8 @@ BC.addEventListener('input',e=>{const el=e.target;if(!el.matches('.val,.exp'))re
   const re=el.matches('.exp')?/[^0-9+\-−]/g:/[^0-9.,eE+\-−×x^*\/:]/g;if(re.test(el.value))el.value=el.value.replace(re,'');
   const tb=cur(),m=tb.conv&&el.id.match(/^\w+-(a|b)(-e)?$/);if(m&&S.tgt[tb.id]===m[1])setTarget(tb,m[1]==='a'?'b':'a',false);
   recalc();save()});
-BC.addEventListener('change',e=>{if(e.target.matches('.sel')){buzz();recalc();save()}});
+BC.addEventListener('change',e=>{if(e.target.matches('.sel')){buzz();recalc();save();
+  anim(e.target,[{transform:'scale(.9)'},{transform:'scale(1.06)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out'},'pop')}});
 BC.addEventListener('keydown',e=>{const el=e.target;if(!el.matches('.val,.exp'))return;
   if(e.key==='Enter')el.blur();
   if(el.matches('.exp')&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();el.value=(parseInt(el.value,10)||0)+(e.key==='ArrowUp'?1:-1);el.dispatchEvent(new Event('input',{bubbles:true}))}});
@@ -761,6 +813,7 @@ function swap(id,btn){const tb=TABS.find(x=>x.id===id),q=k=>$(id+k),ua=q('-a-u')
   const svg=btn.querySelector('svg');btn._r=(btn._r||0)+180;
   if(RM)return;
   anim(svg,[{transform:`rotate(${btn._r-180}deg)`},{transform:`rotate(${btn._r}deg)`}],{duration:420,easing:EZ,fill:'forwards'});
+  anim(btn,[{transform:'scale(1)'},{transform:'scale(.82)',offset:.25},{transform:'scale(1.12)',offset:.65},{transform:'none'}],{duration:520,easing:'ease-out'},'pop');
   [['-r-a',1],['-r-b',-1]].forEach(([r,d])=>anim(q(r).querySelector('.ctl'),[{transform:`translateY(${d*34}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:420,easing:EZO}))}
 function clearTab(){const tb=cur();tb.vars.forEach(v=>{$(`${tb.id}-${v.k}`).value='';$(`${tb.id}-${v.k}-e`).value=''});buzz();
   if(tb.conv)setTarget(tb,'b',false);recalc();save();
