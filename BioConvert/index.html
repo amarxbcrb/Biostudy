@@ -561,6 +561,20 @@ html:not([data-theme=light]) .gl{background:rgba(10,10,12,.72)}
 .rl{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
 .num{font-size:3rem}.num.ok{color:var(--acc-tx)}
 @media(max-width:389px){.num{font-size:2.5rem}.ttl h1{font-size:1.75rem}}
+/* ---------- 24. v11.8 : bandeau résultat en vrai verre, fond clair sans tache verte, contrastes ---------- */
+html[data-theme=light]{--m1:#c9dcff;--m2:#dcd9ff;--m3:#d3e3ff;--m4:#e4dcff;--m5:#d6e6ff;--mo:.7}
+html[data-theme=light] #bc .mesh i:nth-child(1){--c:#c3d8ff}
+.eqln.gl{border:0;color:var(--tx);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 20%,rgba(255,255,255,.10)),color-mix(in srgb,var(--acc) 6%,rgba(255,255,255,.03)) 60%,color-mix(in srgb,var(--acc) 12%,rgba(255,255,255,.05)));
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -1px 1px rgba(255,255,255,.08),0 18px 36px -18px color-mix(in srgb,var(--acc) 45%,rgba(0,0,0,.6))}
+html[data-theme=light] .eqln.gl{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.62));
+  box-shadow:inset 0 1px 1px #fff,0 14px 30px -16px rgba(0,60,160,.35),0 0 0 1px rgba(0,60,160,.10)}
+.eqln.gl b,.eqln.gl i{position:relative;z-index:3}
+html[data-theme=light] .eqln b:last-of-type,html[data-theme=light] .num.ok,html[data-theme=light] .cvc .vr.res .val{color:#0060d0}
+html[data-theme=light] .eqln{color:#3c3c43}
+html[data-theme=light] .rl{color:#6a6a70}
+html[data-theme=light] .rg,html[data-theme=light] .cvc{border-color:rgba(0,40,120,.10)}
 </style>
 </head>
 <body>
@@ -587,7 +601,7 @@ html:not([data-theme=light]) .gl{background:rgba(10,10,12,.72)}
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div></div>
       </div>
-      <p class="eqln" id="eqln" aria-live="polite"></p>
+      <p class="eqln gl" id="eqln" aria-live="polite"></p>
       <div id="tip" class="tip" role="status"></div>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
