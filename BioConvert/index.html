@@ -529,6 +529,38 @@ html:not([data-theme=light]) .mesh i:nth-child(5){opacity:.3}
 .eqln b{font-weight:600;color:var(--tx)}
 .eqln i{font-style:normal;color:var(--acc-tx);margin:0 .35em;font-weight:700}
 .eqln small{display:block;font-size:.8rem;font-weight:500;color:var(--tx3);margin-top:2px}
+/* ---------- 23. v11.7 : ⇅ sans halo, en-tête et titre alignés, plus de noir, résultat mis en avant ---------- */
+/* ⇅ : bouton plein, aucune lueur ni respiration */
+.swap,.swap.gl,.cvc.hasres .swap{box-shadow:none!important;animation:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card-sw,#1c1c1f);border:1px solid var(--fb)}
+html[data-theme=light] .swap{--card-sw:#fff}
+.swap::before,.swap::after{display:none!important}
+.swap{width:44px;height:44px;margin:-22px 0 0 -22px}
+.swap svg{width:19px;height:19px}
+/* alignement : logo, titre, cartes sur la même marge de 16 px ; tailles en échelle (logo 24 / titre 32 / valeur 40) */
+.hin{padding:0 16px}
+.logo{font-size:1.5rem;line-height:1;letter-spacing:-.03em}
+.tools{height:48px;padding:0 4px}.tb{width:42px;height:42px}
+.ttl{margin:0 0 4px;padding:0;min-height:88px}
+.ttl h1{font-size:2rem;line-height:1.1;letter-spacing:-.03em;margin:0;padding:0}
+@media(min-width:1024px) and (min-height:600px){.logo{font-size:1.75rem}.ttl h1{font-size:2.5rem}.hin{padding:0 32px}}
+/* plus de noir : fond et cartes quasi noirs, lumières très discrètes */
+html:not([data-theme=light]){--mo:.22;--card-hi:#0e0e10;--card:#080809;--card-bd:rgba(255,255,255,.09);--gc-fill:linear-gradient(180deg,#101012,#090909);--gc-sh:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px -24px #000}
+html:not([data-theme=light]) .mesh::after{background:radial-gradient(95% 80% at 50% 48%,rgba(0,0,0,.92),rgba(0,0,0,.6) 75%,rgba(0,0,0,.25))}
+html:not([data-theme=light]) #bc .card{background:linear-gradient(180deg,#101012,#080809)}
+html:not([data-theme=light]) .gl{background:rgba(10,10,12,.72)}
+/* résultat : ligne « entrée = résultat » en bandeau bien visible */
+.eqln{margin:6px 0 2px;min-height:0;padding:14px 20px;border-radius:24px;font-size:1.15rem;font-weight:600;line-height:1.35;color:var(--tx2);
+  background:color-mix(in srgb,var(--acc) 9%,transparent);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--fb))}
+.eqln:empty{display:none}
+.eqln b{font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+.eqln i{margin:0 .5em;font-size:1.2rem}
+.eqln b:last-of-type{color:var(--acc-tx)}
+.eqln small{font-size:.85rem}
+/* résultat des onglets de calcul : chiffre plus grand, carte soulignée par l'accent */
+.rg{padding:20px 22px 22px;border-color:color-mix(in srgb,var(--acc) 30%,var(--card-bd))}
+.rl{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.num{font-size:3rem}.num.ok{color:var(--acc-tx)}
+@media(max-width:389px){.num{font-size:2.5rem}.ttl h1{font-size:1.75rem}}
 </style>
 </head>
 <body>
