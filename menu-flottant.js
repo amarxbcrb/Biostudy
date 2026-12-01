@@ -553,11 +553,11 @@ font:500 13.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",R
   async function mf_syncSite() {
     mf_renderTools(mf_toolsData);
     const site = await window.bsSite;
-    if (!site) return;
+    if (!site) { mf_consent(GA_ID); return; }   // réglages indisponibles : on demande quand même l'accord
     const o = site.outils || {};
     mf_guard(site);
     mf_feedback(site.avis !== false);
-    mf_consent(site.gaOn !== false ? site.ga || '' : '');
+    mf_consent(site.gaOn !== false ? (site.ga || GA_ID) : '');
     if (!Object.keys(o).length) return;
     mf_renderTools(mf_toolsData.filter(t => (o[firstSeg(t.url)] || {}).etat !== 'cache').map(t => {
       const r = o[firstSeg(t.url)] || {};
@@ -609,6 +609,7 @@ font:500 13.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",R
      Identifiant réglé dans le studio (onglet Site, champ « Google Analytics »). Choix mémorisé 6 mois (bs_consent),
      valable pour tout le site ; « Cookies et mesure d'audience » en bas du menu permet de changer d'avis. */
   const CK_KEY = 'bs_consent', CK_AGE = 182 * 864e5;
+  const GA_ID = 'G-HLV0DQKG3G';   // identifiant par defaut si le studio n'en donne pas
   const ckGet = () => { try { const c = JSON.parse(localStorage.getItem(CK_KEY) || 'null'); return c && Date.now() - c.t < CK_AGE ? c.v : ''; } catch (e) { return ''; } };
   const ckSet = v => { try { localStorage.setItem(CK_KEY, JSON.stringify({ v, t: Date.now() })); } catch (e) {} };
   function gaLoad(id) {
