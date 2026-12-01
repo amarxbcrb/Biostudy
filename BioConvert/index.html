@@ -585,6 +585,12 @@ html[data-theme=light] .fgrp{background:transparent}
 html[data-theme=light] #bc .mesh i:nth-child(n){--c:#b4d0ff}
 html[data-theme=light] #bc .mesh i:nth-child(2){--c:#c2d8ff}
 html[data-theme=light] #bc .mesh i:nth-child(4){--c:#a9c8ff}
+/* ---------- 26. v11.10 : fond uniquement bleu dans les deux thèmes et sur tous les onglets ---------- */
+html:not([data-theme=light]){--m1:#12307a;--m2:#0d2a6e;--m3:#10357f;--m4:#0b2560;--m5:#123a8a}
+html:not([data-theme=light]) #bc .mesh i:nth-child(n){--c:#12307a}
+html:not([data-theme=light]) #bc .mesh i:nth-child(2){--c:#0d2a6e}
+html:not([data-theme=light]) #bc .mesh i:nth-child(4){--c:#0b2560}
+#bc::before,#bc::after{background-image:none}
 </style>
 </head>
 <body>
