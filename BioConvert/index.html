@@ -659,6 +659,28 @@ html:is([data-theme=light],:not([data-theme=light])) .eqln.gl::before,html:is([d
 html:is([data-theme=light],:not([data-theme=light])) #bc .vr.res .val,html:is([data-theme=light],:not([data-theme=light])) #bc .cvc.hasres .vr.res .val{box-shadow:none!important;background:transparent}
 html:is([data-theme=light],:not([data-theme=light])) .num.ok,html:is([data-theme=light],:not([data-theme=light])) .num{text-shadow:none}
 html:is([data-theme=light],:not([data-theme=light])) .ill::before{display:none}
+/* ---------- 30. v12.1 : onglets homogènes, tailles ajustées, fluidité ---------- */
+#bc:not(.cv) .eqln{display:none}
+htmlhtml:is([data-theme=light],:not([data-theme=light])) .eqln,htmlhtml:is([data-theme=light],:not([data-theme=light])) .eqln.gl{border-color:var(--grp-bd)}
+htmlhtml:is([data-theme=light],:not([data-theme=light])) #bc .rg{border-color:var(--grp-bd)}
+.rl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-tx)}
+.ab .o::after{display:none!important}
+header::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask:none!important;mask:none!important;background:linear-gradient(rgba(var(--bg-rgb),1) 45%,rgba(var(--bg-rgb),0))!important}
+/* tailles : champs 56 px, unités 56 px, boutons ronds 52 px */
+.cvc .val{height:56px;font-size:1.6rem}
+.cvc .exp{height:56px;width:64px;font-size:1.15rem}
+.cvc .sel.ucap{height:56px;min-width:84px;font-size:1rem;padding:0 12px 0 16px}
+.ab .o{width:52px;height:52px}
+.ab{font-size:.75rem;gap:6px}
+.eqln b:last-of-type{font-size:1.7rem}
+.num{font-size:2.6rem}
+@media(max-width:599px){#bc:not(.cv) .val{width:96px}#bc:not(.cv) .ctl.sci .val{width:72px}}
+/* fluidité : thème, focus, appui */
+.card,.rg,.cvc,.eqln,.gl,.val,.exp,.sel.ucap,.ab .o,.swap{transition:background-color .35s ease,border-color .35s ease,color .35s ease,transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease}
+.val:focus{transform:scale(1.015)}
+.sel.ucap:active,.swap:active,.tb:active,.mb:active{transform:scale(.9)}
+.ab:active:not(:disabled) .o{transform:scale(.86)}
+@media(prefers-reduced-motion:reduce){.card,.rg,.cvc,.eqln,.gl,.val,.exp,.sel.ucap,.ab .o,.swap{transition:none}.val:focus{transform:none}}
 </style>
 </head>
 <body>
