@@ -681,6 +681,13 @@ header::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!impor
 .sel.ucap:active,.swap:active,.tb:active,.mb:active{transform:scale(.9)}
 .ab:active:not(:disabled) .o{transform:scale(.86)}
 @media(prefers-reduced-motion:reduce){.card,.rg,.cvc,.eqln,.gl,.val,.exp,.sel.ucap,.ab .o,.swap{transition:none}.val:focus{transform:none}}
+/* ---------- 31. v12.2 : résultat en carte dans les 2 thèmes, mêmes tailles de commandes sur tous les onglets ---------- */
+#bc .eqln:not(:empty){border:1px solid var(--grp-bd)!important;background:var(--grp-bg)!important}
+#bc .val,#bc .cvc .val{height:52px}
+#bc .exp,#bc .cvc .exp{height:52px}
+#bc .sel.ucap,#bc .cvc .sel.ucap{height:52px;min-width:84px;font-size:1rem;padding:0 12px 0 16px}
+#bc .cvc .val{font-size:1.5rem}
+#bc .ab .o{width:52px;height:52px}
 </style>
 </head>
 <body>
