@@ -591,6 +591,15 @@ html:not([data-theme=light]) #bc .mesh i:nth-child(n){--c:#12307a}
 html:not([data-theme=light]) #bc .mesh i:nth-child(2){--c:#0d2a6e}
 html:not([data-theme=light]) #bc .mesh i:nth-child(4){--c:#0b2560}
 #bc::before,#bc::after{background-image:none}
+/* ---------- 27. v11.11 : mode clair façon Apple, fond uni gris clair, sans dégradé ---------- */
+html[data-theme=light]{--bg:#f2f2f7;--bg-rgb:242,242,247}
+html[data-theme=light] .mesh{display:none}
+html[data-theme=light] body,html[data-theme=light] #bc{background:#f2f2f7}
+html[data-theme=light] #bc::before,html[data-theme=light] #bc::after{display:none}
+html[data-theme=light] .ill::before{display:none}
+html[data-theme=light] .eqln.gl{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 .5px rgba(60,60,67,.12),0 1px 2px rgba(0,0,0,.04)}
+html[data-theme=light] .gl{background:rgba(255,255,255,.78)}
+html[data-theme=light] .swl{background:rgba(60,60,67,.18)}
 </style>
 </head>
 <body>
