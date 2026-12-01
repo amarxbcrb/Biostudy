@@ -610,6 +610,18 @@ font:500 13.5px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",R
      valable pour tout le site ; « Cookies et mesure d'audience » en bas du menu permet de changer d'avis. */
   const CK_KEY = 'bs_consent', CK_AGE = 182 * 864e5;
   const GA_ID = 'G-HLV0DQKG3G';   // identifiant par defaut si le studio n'en donne pas
+
+  /* Cloudflare Web Analytics : compte tous les visiteurs, sans cookie ni consentement (pas de donnee personnelle). */
+  const CF_TOKEN = '7de0782e1d15475587be14d572158d3e';
+  function cfBeacon() {
+    if (window.__cfBeacon || location.hostname === 'localhost' || /^\/studio\//.test(location.pathname)) return;
+    window.__cfBeacon = 1;
+    const s = document.createElement('script');
+    s.type = 'module'; s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.head.appendChild(s);
+  }
   const ckGet = () => { try { const c = JSON.parse(localStorage.getItem(CK_KEY) || 'null'); return c && Date.now() - c.t < CK_AGE ? c.v : ''; } catch (e) { return ''; } };
   const ckSet = v => { try { localStorage.setItem(CK_KEY, JSON.stringify({ v, t: Date.now() })); } catch (e) {} };
   function gaLoad(id) {
@@ -860,6 +872,7 @@ body.theme-light .bsp,html[data-theme=light] .bsp{--bg:rgba(255,255,255,.88);--t
     document.head.appendChild(st);
     document.body.insertAdjacentHTML('beforeend', HTML);
     mf_bind(); mf_applyTexts(); mf_syncSite();
+    cfBeacon();
     pushInit();
     $id('mfBell').addEventListener('click', () => { if (window.bsBuzz) window.bsBuzz(10); window.closeCapsuleMenu && window.closeCapsuleMenu(); setTimeout(notifPanel, 250); }); mf_logoScroll();
     /* contenus mis en avant (gérés dans /studio/) */
