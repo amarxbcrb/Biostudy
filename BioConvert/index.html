@@ -146,7 +146,7 @@ html[data-theme=light] .seg>.th{background:#fff}
 .num{flex:1;min-width:0;font-size:34px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--tx3)}
 .num.ok{color:var(--acc-tx)}
 .num .dd{opacity:.6}
-#bc.cv .rg{display:none}
+
 
 /* ligne « entrée = résultat » (conversions) */
 .eqln{margin:0;padding:14px 16px 16px;background:var(--grp);border-radius:26px;font-size:17px;color:var(--tx2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -325,7 +325,7 @@ html #bc .cvc .vr{flex-direction:column;align-items:stretch;gap:8px;padding:16px
 #bc .cvc .val{flex:1 1 0;min-width:0;width:auto;height:52px;border-radius:16px;padding:0 16px;font-size:24px;font-weight:600;text-align:left}
 #bc .cvc .exp{height:52px;width:64px;border-radius:16px;font-size:18px}
 #bc .cvc .sel.ucap{height:52px;min-width:88px;border-radius:26px;font-size:17px;padding:0 14px 0 18px}
-#bc .cvc .vr.res .val{color:var(--acc-tx)}
+
 #bc .cvc .swl{margin:4px 16px}
 #bc .cvc .swap{width:36px;height:36px;margin:-18px 0 0 -18px}
 /* lignes des autres onglets : mêmes hauteurs */
@@ -429,7 +429,7 @@ background:var(--g-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linea
 #bc .rg::before,#bc .acts::before{display:none}
 #bc .acts{margin:0 calc(var(--pad) + 6px);padding:12px 0 var(--pad);border-top:.5px solid rgba(255,255,255,.14)}
 html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
-#bc.cv .acts{border-top:0;padding-top:4px}
+
 #bc #resBox .eqln{margin:0}
 #bc .tip{margin:0 calc(var(--pad) + 6px)}
 /* petits écrans : libellé sur une seule ligne (plus de texte qui se chevauche) */
@@ -440,6 +440,9 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
  #bc .sel.ucap{min-width:60px;padding:0 10px 0 13px;font-size:14px}
  #bc .sym{min-width:22px;font-size:16px}}
 @media(max-width:359px){#bc .val{width:80px}#bc .sel.ucap{min-width:54px}}
+#bc #swapBtn{position:static;width:40px;height:40px;margin:0 0 0 8px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--g-ctl);color:var(--acc-tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.18)}
+#bc #swapBtn[hidden]{display:none!important}
+#bc .rv{gap:0}
 </style>
 </head>
 <body>
@@ -465,7 +468,7 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
     <section class="results card" id="resBox">
       <div class="rg" id="rg">
         <p class="rl" id="rt"></p>
-        <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div></div>
+        <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div><button type="button" class="swap gl" id="swapBtn" data-tk="t_swap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5"/><path d="m5 8.5 3.5-3.5 3.5 3.5"/><path d="M15.5 5v14"/><path d="m12 15.5 3.5 3.5 3.5-3.5"/></svg></button></div>
       </div>
       <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
@@ -646,8 +649,8 @@ const row=(tb,v,cls='')=>`<div class="vr${cls}" id="${tb.id}-r-${v.k}"><div clas
 const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5"/><path d="m5 8.5 3.5-3.5 3.5 3.5"/><path d="M15.5 5v14"/><path d="m12 15.5 3.5 3.5 3.5-3.5"/></svg>';
 $('views').innerHTML=TABS.map((tb,i)=>{const vv=k=>tb.vars.find(v=>v.k===k);
   if(tb.conv)return`<section class="view" id="view${i}">
-<div class="card cvc grp" id="${tb.id}-cvc">${row(tb,vv('a'))}<div class="swl"><button type="button" class="swap gl" data-swap="${tb.id}" data-tk="t_swap">${SWAP}</button></div>${row(tb,vv('b'),' res')}</div>
-${vv('M')?`<div class="card grp">${row({...tb,conv:0},vv('M'))}</div>`:''}
+<p class="gh" data-key="known"></p>
+<div class="card grp">${tb.vars.map(v=>row({...tb,conv:0},v)).join('')}</div>
 <div class="seg cal" id="${tb.id}-cal" hidden style="--n:${tb.vars.length}">${tb.vars.map(v=>`<button type="button" data-k="${v.k}"></button>`).join('')}</div>
 </section>`;
   return`<section class="view" id="view${i}">
@@ -678,17 +681,22 @@ $('helps').innerHTML=TABS.map((tb,i)=>`<div class="fgrp hp" data-i="${i}" hidden
 /* ---------- 8. Grandeur recherchée ---------- */
 const segSet=(seg,i)=>{seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
 const home=u=>$(u.id.replace(/^(\w+)-(\w+)-u$/,'$1-r-$2')).lastElementChild;
-function dockUnit(){const ru=$('ru'),o=ru.firstElementChild;if(cur().conv){if(o)home(o).appendChild(o);return}
+function dockUnit(){const ru=$('ru'),o=ru.firstElementChild;
   const tb=cur(),u=$(`${tb.id}-${S.tgt[tb.id]}-u`);if(o===u)return;if(o)home(o).appendChild(o);ru.appendChild(u)}
 function setTarget(tb,k,user){
   S.tgt[tb.id]=k;segSet($(tb.id+'-cal'),tb.vars.findIndex(v=>v.k===k));
-  tb.vars.forEach(v=>{const r=$(`${tb.id}-r-${v.k}`),hide=v.k===k&&!tb.conv;
+  tb.vars.forEach(v=>{const r=$(`${tb.id}-r-${v.k}`),hide=v.k===k;
     if(user&&r.hidden&&!hide)anim(r,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZO});
     r.hidden=hide});
   $(tb.id+'-fml').innerHTML=tb.f[k];
   $(tb.id+'-cvc')&&$(tb.id+'-cvc').querySelectorAll('.vr').forEach(r=>r.classList.toggle('res',r.id===`${tb.id}-r-${k}`));
   if(user){buzz();dockUnit();recalc();save()}}
 
+/* le titre se réduit s'il est trop long pour la largeur (jamais coupé) */
+function fitTitle(i){const w=$('rtt').parentElement,sp=$('rtt').children[i];if(!sp)return;
+  sp.style.fontSize='';const max=w.clientWidth;if(!max)return;
+  const base=parseFloat(getComputedStyle(sp.parentElement).fontSize)||32,need=sp.scrollWidth;
+  if(need>max)sp.style.fontSize=Math.max(17,base*max/need*.98)+'px'}
 /* ---------- 9. Calcul et affichage ---------- */
 let shown=null,raf=0;
 /* chiffres après la virgule en gris (façon apps de finance) */
@@ -706,7 +714,7 @@ function setBtn(b,icon,key,ok){clearTimeout(btnTimers.get(b));b.classList.toggle
 const resetBtns=()=>{setBtn($('bCopy'),'copy','btn_copy');setBtn($('bSave'),'bookmark','btn_save')};
 function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:null;S.ctx=ok?o.ctx:null;
   setNum(v);
-  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl?'<span class="eh">Résultat</span>'+nl:'';if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
+  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl;if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
@@ -751,7 +759,8 @@ function setTab(i){
   $$('.view').forEach((v,k)=>v.classList.toggle('on',k===i));
   $$('.hp').forEach(h=>h.hidden=+h.dataset.i!==i);
   $('rn').style.transform=$('rtt').style.transform=`translateY(${-i*100/TABS.length}%)`;
-  $('rsgh').textContent=TABS[i].conv?'Actions':t('result');
+  fitTitle(i);
+  const sw=$('swapBtn');sw.hidden=!TABS[i].conv;if(TABS[i].conv)sw.dataset.swap=TABS[i].id;
   anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
@@ -858,7 +867,7 @@ document.addEventListener('click',e=>{const el=e.target;
   const item=el.closest('.up-it');if(item){toItem(item.parentElement,item,'smooth');return}
   if(!el.closest('#upop'))upClose()});
 let lastW=innerWidth;
-addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;upClose()}else upPlace();fit()});
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;upClose()}else upPlace();fit();if(S.tab>=0)fitTitle(S.tab)});
 if(VV)['resize','scroll'].forEach(ev=>VV.addEventListener(ev,upPlace));
 addEventListener('scroll',upPlace,{passive:true});
 addEventListener('keydown',e=>{if(e.key==='Escape'){upClose();hist(false)}});
@@ -900,6 +909,7 @@ function texts(){
   $$('[data-ph]').forEach(e=>e.placeholder=dec(e.dataset.ph));
   nbs.forEach((b,i)=>b.lastElementChild.textContent=t('nav')[i]);
   $('rtt').innerHTML=t('tabs').map(x=>`<span>${esc(x)}</span>`).join('');
+  if(S.tab>=0)requestAnimationFrame(()=>fitTitle(S.tab));
   renderHist()}
 $('mb').addEventListener('click',()=>{buzz();let n=0;const go=()=>typeof window.openCapsuleMenu==='function'?window.openCapsuleMenu():++n<40&&setTimeout(go,100);go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
