@@ -447,9 +447,18 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
 #bc #swapBtn[hidden]{display:none!important}
 #bc .rv{gap:0}
 #bc.cv .rg{display:none}
-#bc.cv .acts{border-top:0;padding-top:4px}
 #bc .cvc .vr.res .val{color:var(--acc-tx)}
 @media(max-width:599px){#bc .cvc .lb .ln{display:block}#bc .cvc .lb .ls{display:none}}
+/* v17 : capsule Résultat des conversions = « départ = final », puis les boutons */
+#bc #resBox .eqln{display:none;margin:0;padding:calc(var(--pad) + 2px) calc(var(--pad) + 6px) 14px;font-size:17px;color:var(--tx2);line-height:1.3}
+#bc.cv #resBox .eqln:not(:empty){display:block}
+#bc #resBox .eqln b{font-weight:600;color:var(--tx);font-size:inherit;letter-spacing:0}
+#bc #resBox .eqln b:last-of-type{display:block;margin-top:2px;font-size:30px;font-weight:700;letter-spacing:-.02em;color:var(--acc-tx)}
+#bc #resBox .eqln i{font-style:normal;margin:0 .35em;color:var(--tx3)}
+#bc .acts{padding-top:14px}
+#bc .rg{padding:calc(var(--pad) + 2px) calc(var(--pad) + 6px) 12px}
+.stage,.view{gap:24px}
+#bc .gh{margin:8px 22px -14px}
 </style>
 </head>
 <body>
@@ -477,6 +486,7 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div><button type="button" class="swap gl" id="swapBtn" data-tk="t_swap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5"/><path d="m5 8.5 3.5-3.5 3.5 3.5"/><path d="M15.5 5v14"/><path d="m12 15.5 3.5 3.5 3.5-3.5"/></svg></button></div>
       </div>
+      <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
         <button class="ab" id="bSave" type="button"></button>
@@ -574,9 +584,9 @@ ovf:"Résultat hors limites",tip_ovf:"Le résultat est trop grand ou trop petit 
 fam:"Masse molaire non calculable",tip_fam:"Pour calculer M, une concentration doit être molaire (M, mM…) et l'autre massique (g/L, mg/mL, %…).",
 nav:["Masse","Volume","Concentration","Quantité"],
 tabs:["Convertir une masse","Convertir un volume","Convertir une concentration","Quantité de matière et masse"],
-v_ma:"Valeur",s_ma:"Masse",v_mb:"Résultat",s_mb:"Convertie",
-v_va:"Valeur",s_va:"Volume",v_vb:"Résultat",s_vb:"Converti",
-v_ca:"Valeur",s_ca:"Départ",v_cb:"Résultat",s_cb:"Convertie",v_M:"Masse molaire",s_M:"Masse molaire",
+v_ma:"Valeur de départ",s_ma:"Masse",v_mb:"Valeur finale",s_mb:"Convertie",
+v_va:"Valeur de départ",s_va:"Volume",v_vb:"Valeur finale",s_vb:"Converti",
+v_ca:"Valeur de départ",s_ca:"Départ",v_cb:"Valeur finale",s_cb:"Convertie",v_M:"Masse molaire",s_M:"Masse molaire",
 v_n:"Quantité de matière",s_n:"Quantité",v_m:"Masse",s_m:"Masse"}};
 const S={dark:root.dataset.theme==='dark',tab:-1,tgt:{},ok:false,last:null,hist:[],ctx:null,rdim:''};
 const t=k=>T.fr[k]!=null?T.fr[k]:k;
@@ -768,13 +778,13 @@ function setTab(i){
   $$('.hp').forEach(h=>h.hidden=+h.dataset.i!==i);
   $('rn').style.transform=$('rtt').style.transform=`translateY(${-i*100/TABS.length}%)`;
   fitTitle(i);
-  $('swapBtn').hidden=true;$('rsgh').textContent=TABS[i].conv?t('acts'):t('result');
+  $('swapBtn').hidden=true;
   anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
-  if(!dir){if(old<0&&!RM){const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  if(!dir){if(old<0&&!RM){const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
     els.forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:620,delay:60+k*70,easing:EZO,fill:'backwards'},'tab'))}return}
-  const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
   els.forEach((e,k)=>anim(e,[{opacity:0,transform:`translateX(${dir*34}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(k,6)*40,easing:EZO,fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
