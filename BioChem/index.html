@@ -283,8 +283,103 @@ padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bot
 .upf .seg{flex:0 0 172px}.upf .seg button{height:32px;font-size:13.5px;text-transform:none;letter-spacing:0}
 .ucap.u0{min-width:0}
 #upop .up-n:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+
+/* ===== 9. Design de BioConvert v14 (demande de l'utilisateur) : fond en dégradé doux,
+   groupes en verre, formes en pilule, verre sur les commandes. Remplace verre.css
+   (verre.js reste chargé : replis « Afficher la formule » / « Comment ça marche ? »,
+   ressort de la fenêtre d'unités, et les animations d'onglets propres à BioChem). ===== */
+#bc{--pad:16px;--r-in:26px;--r-out:42px;
+--wp1:#0a2a66;--wp2:#063f45;--wp3:#22125c;--wp-base:#000;
+--g-fill:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(255,255,255,.05));
+--g-rim:linear-gradient(150deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.22));
+--g-sh:inset 0 1px 1px rgba(255,255,255,.18),0 10px 30px rgba(0,0,0,.35);
+--g-ctl:rgba(255,255,255,.12);--blob:0}
+[data-theme=light] #bc{--wp1:#dde5f3;--wp2:#e3ecee;--wp3:#e8e3f3;--wp-base:#f2f2f7;
+--g-fill:linear-gradient(160deg,rgba(255,255,255,.9),rgba(255,255,255,.72) 50%,rgba(255,255,255,.82));
+--g-rim:linear-gradient(150deg,#fff,rgba(255,255,255,.4) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.9));
+--g-sh:inset 0 1px 1px #fff,0 0 0 .5px rgba(0,0,0,.05),0 10px 30px rgba(30,40,90,.12);
+--g-ctl:rgba(255,255,255,.6)}
+html,body,html[data-theme=dark]{background:var(--wp-base,#000)}
+html[data-theme=light],html[data-theme=light] body{background:#f2f2f7}
+/* fond d'écran : formes douces pour que le verre ait quelque chose à réfracter */
+#bc::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;opacity:1;filter:saturate(1.1);animation:none;
+background:radial-gradient(38% 26% at 90% 4%,var(--wp1),transparent 70%),radial-gradient(40% 28% at 0% 40%,var(--wp2),transparent 70%),radial-gradient(45% 30% at 100% 85%,var(--wp3),transparent 70%),var(--wp-base)}
+#bc::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,.2))}
+[data-theme=light] #bc::after{background:none}
+/* groupes en verre, avec liseré de lumière et reflet qui suit le doigt */
+#bc :is(.grp,.rg,.fold){position:relative;isolation:isolate;border-radius:var(--r-out);overflow:hidden;background:var(--g-fill);
+-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--g-sh)}
+#bc :is(.grp,.rg,.fold,.glass)::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+background:var(--g-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#bc :is(.grp,.rg,.fold,.seg.cal)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(circle 110px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 70%)}
+#bc :is(.grp,.rg,.fold,.seg.cal).lit::after{opacity:1}
+#bc .glass{background:var(--g-fill);box-shadow:var(--g-sh)}
+@media(prefers-reduced-transparency:reduce){#bc :is(.grp,.rg,.fold,.glass){background:var(--grp);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* lignes de données : un filet net, symbole sans pastille, champs en pilule de verre */
+#bc .vr{min-height:60px;padding:8px var(--pad) 8px calc(var(--pad) + 4px)}
+#bc .vr:not([hidden])~.vr::before{left:var(--pad);background:rgba(255,255,255,.14)}
+[data-theme=light] #bc .vr:not([hidden])~.vr::before{background:rgba(60,60,67,.18)}
+#bc .vr:focus-within{background:rgba(255,255,255,.04)}
+[data-theme=light] #bc .vr:focus-within{background:rgba(255,255,255,.5)}
+#bc .sym{background:none;box-shadow:none;color:var(--sc);font-size:17px;min-width:26px;padding:0}
+#bc :is(.val,.exp){border:.5px solid rgba(255,255,255,.18);background:rgba(120,120,128,.16);box-shadow:inset 0 1px 2px rgba(0,0,0,.18);border-radius:999px;height:44px}
+[data-theme=light] #bc :is(.val,.exp){border-color:rgba(0,0,0,.08);background:rgba(255,255,255,.55);box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+#bc :is(.val,.exp):focus{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+#bc .sel{height:44px;border-radius:999px;background-color:var(--g-ctl);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.18)}
+[data-theme=light] #bc .sel{box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.08)}
+/* « Grandeur recherchée » : contrôle segmenté en verre */
+#bc .seg{background:rgba(120,120,128,.2);border-radius:999px}
+#bc .seg .th{background:var(--g-ctl);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 8px rgba(0,0,0,.2)}
+[data-theme=light] #bc .seg .th{background:#fff}
+#bc .seg.cal{padding:4px}
+#bc .cal .th{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/var(--n));z-index:1}
+#bc .cal button{z-index:2;height:52px}
+#bc .cal button.on small{color:var(--acc-tx);font-weight:600}
+/* résultat : grand chiffre, Copier en capsule pleine, Enregistrer en texte */
+#bc .rg{text-align:center}
+#bc .eq{padding:0 var(--pad) var(--pad);color:var(--tx2)}
+#bc .acts{flex-direction:column;gap:4px;padding:0 var(--pad) 12px;border-top:0}
+#bc .ab{height:50px;border-radius:var(--r-in);font-size:17px;font-weight:600}
+#bc .ab+.ab{border-left:0}
+#bc #bCopy{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));color:#fff;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px -6px var(--acc)}
+#bc #bCopy.ok{background:var(--ok);color:#fff}
+#bc #bCopy:disabled{background:var(--g-ctl);color:var(--tx2);box-shadow:none;opacity:.6}
+/* formule et aide : lignes repliables façon Réglages */
+#bc .fold{display:block;margin:12px 0 0;padding:0;border:0;font:inherit;font-size:15px;font-style:normal;color:var(--tx)}
+#bc .fh{width:100%;min-height:52px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;
+font:600 16px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--tx);transition:opacity .2s}
+#bc .fh:active{opacity:.55}
+#bc .fh svg{width:16px;height:16px;flex:none;color:var(--tx3);transition:transform .45s var(--spring)}
+#bc .fold.open .fh svg{transform:rotate(90deg)}
+#bc .fx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s}
+#bc .fold.open .fx{grid-template-rows:1fr;opacity:1}
+#bc .fx>div{overflow:hidden;min-height:0}
+#bc .fl .fx span{display:block;padding:2px var(--pad) var(--pad);font-family:inherit;font-style:normal;font-weight:600;white-space:pre-line;text-align:left;color:var(--acc-tx);line-height:1.45}
+#bc .how{padding:4px var(--pad) var(--pad);display:flex;flex-direction:column;gap:16px;font-size:15px;line-height:1.45;color:var(--tx2)}
+#bc .how ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+#bc .how li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+#bc .how li::before{content:counter(s);flex:0 0 22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+#bc .how .ex{width:100%;height:42px;border-radius:999px;background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc-tx);
+font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+#bc .how .ex:active{transform:scale(.97)}
+/* fenêtre d'unités : grille régulière de capsules */
+#bc .upop{width:min(316px,calc(100vw - 16px));padding:14px;border-radius:32px}
+#bc .up-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#bc .up-n button{min-height:40px;height:40px;padding:0 4px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14.5px;
+background:var(--g-ctl);white-space:nowrap;transition:transform .3s var(--spring),background .2s,color .2s}
+#bc .up-n button:active{transform:scale(.92)}
+#bc .up-n button.on{background:var(--acc);color:#fff}
+#bc .up-n button[data-u*=" "]{grid-column:span 2}
+#bc .up-lens{border-radius:999px}
+/* feuille de l'historique et barres : même verre */
+#bc .sheet{border-radius:40px 0 0 40px}
+#bc .hl .hi{border-bottom-color:rgba(255,255,255,.12)}
+[data-theme=light] #bc .hl .hi{border-bottom-color:rgba(60,60,67,.16)}
+#bc .sl{background:var(--g-ctl);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+#bc .gh{margin:22px 20px 8px;font-weight:400;letter-spacing:.02em}
 </style>
-<link rel="stylesheet" href="/verre.css">
 </head>
 <body>
 <div id="bc" data-fmt="std">
