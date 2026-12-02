@@ -446,6 +446,10 @@ background:var(--grp2);color:var(--acc-tx);-webkit-backdrop-filter:none;backdrop
 html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.08)}
 #bc #swapBtn[hidden]{display:none!important}
 #bc .rv{gap:0}
+#bc.cv .rg{display:none}
+#bc.cv .acts{border-top:0;padding-top:4px}
+#bc .cvc .vr.res .val{color:var(--acc-tx)}
+@media(max-width:599px){#bc .cvc .lb .ln{display:block}#bc .cvc .lb .ls{display:none}}
 </style>
 </head>
 <body>
@@ -558,7 +562,7 @@ IC.eraser=lu('<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.8
 IC.bookmark=lu('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>');
 
 /* ---------- 3. Textes ---------- */
-const T={fr:{calc:"Grandeur recherchée",known:"Données",result:"Résultat",help:"Aide",
+const T={fr:{calc:"Grandeur recherchée",known:"Données",result:"Résultat",help:"Aide",conv:"Conversion",acts:"Actions",
 u_mass:"Masse",u_vol:"Volume",a_exp:"Exposant (puissance de 10)",a_unit:"Unité",
 btn_copy:"Copier",btn_copied:"Copié",btn_save:"Enregistrer",btn_saved:"Enregistré",btn_clr:"Effacer",
 hist_title:"Historique",hist_empty:"Aucune conversion enregistrée.",hist_clear:"Effacer l'historique",
@@ -570,9 +574,9 @@ ovf:"Résultat hors limites",tip_ovf:"Le résultat est trop grand ou trop petit 
 fam:"Masse molaire non calculable",tip_fam:"Pour calculer M, une concentration doit être molaire (M, mM…) et l'autre massique (g/L, mg/mL, %…).",
 nav:["Masse","Volume","Concentration","Quantité"],
 tabs:["Convertir une masse","Convertir un volume","Convertir une concentration","Quantité de matière et masse"],
-v_ma:"Masse de départ",s_ma:"Départ",v_mb:"Masse convertie",s_mb:"Convertie",
-v_va:"Volume de départ",s_va:"Départ",v_vb:"Volume converti",s_vb:"Converti",
-v_ca:"Concentration de départ",s_ca:"Départ",v_cb:"Concentration convertie",s_cb:"Convertie",v_M:"Masse molaire",s_M:"Masse molaire",
+v_ma:"Valeur",s_ma:"Masse",v_mb:"Résultat",s_mb:"Convertie",
+v_va:"Valeur",s_va:"Volume",v_vb:"Résultat",s_vb:"Converti",
+v_ca:"Valeur",s_ca:"Départ",v_cb:"Résultat",s_cb:"Convertie",v_M:"Masse molaire",s_M:"Masse molaire",
 v_n:"Quantité de matière",s_n:"Quantité",v_m:"Masse",s_m:"Masse"}};
 const S={dark:root.dataset.theme==='dark',tab:-1,tgt:{},ok:false,last:null,hist:[],ctx:null,rdim:''};
 const t=k=>T.fr[k]!=null?T.fr[k]:k;
@@ -647,13 +651,14 @@ function writeVal(id,k,v,sig){const A=$(`${id}-${k}`),E=$(`${id}-${k}-e`);
 /* ---------- 7. Construction ---------- */
 const unitCtl=(id,dim,u)=>{const k=Object.keys(D[dim].u);return`<button type="button" id="${id}" class="sel ucap${D[dim].r||k.length>1?'':' u1'}" data-dim="${dim}" value="${u}" data-al="a_unit" aria-haspopup="dialog">${u}</button>`};
 const field=(id,cls,al,mode,ph='')=>`<input id="${id}" class="${cls}" type="text" inputmode="${mode}" autocomplete="off" spellcheck="false" data-al="${al}" data-ph="${ph}">`;
-const row=(tb,v,cls='')=>`<div class="vr${cls}" id="${tb.id}-r-${v.k}"><div class="lb">${tb.conv?'':`<span class="sym" style="--sc:var(--c-${DC[v.dim]})">${v.sh}</span>`}<span class="ln" data-key="${tb.conv?'s':'v'}_${v.n}"></span>${tb.conv?'':`<span class="ls" data-key="s_${v.n}"></span>`}</div>
+const row=(tb,v,cls='')=>`<div class="vr${cls}" id="${tb.id}-r-${v.k}"><div class="lb">${tb.conv?'':`<span class="sym" style="--sc:var(--c-${DC[v.dim]})">${v.sh}</span>`}<span class="ln" data-key="v_${v.n}"></span>${tb.conv?'':`<span class="ls" data-key="s_${v.n}"></span>`}</div>
 <div class="ctl">${field(`${tb.id}-${v.k}`,'val','v_'+v.n,'decimal',v.ph)}<span class="x10">×10</span>${field(`${tb.id}-${v.k}-e`,'exp','a_exp','text','0')}${unitCtl(`${tb.id}-${v.k}-u`,v.dim,v.u)}</div></div>`;
 const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5"/><path d="m5 8.5 3.5-3.5 3.5 3.5"/><path d="M15.5 5v14"/><path d="m12 15.5 3.5 3.5 3.5-3.5"/></svg>';
 $('views').innerHTML=TABS.map((tb,i)=>{const vv=k=>tb.vars.find(v=>v.k===k);
   if(tb.conv)return`<section class="view" id="view${i}">
-<p class="gh" data-key="known"></p>
-<div class="card grp">${tb.vars.map(v=>row({...tb,conv:0},v)).join('')}</div>
+<p class="gh" data-key="conv"></p>
+<div class="card cvc grp" id="${tb.id}-cvc">${row(tb,vv('a'))}<div class="swl"><button type="button" class="swap gl" data-swap="${tb.id}" data-tk="t_swap">${SWAP}</button></div>${row(tb,vv('b'),' res')}</div>
+${vv('M')?`<p class="gh" data-key="known"></p><div class="card grp">${row({...tb,conv:0},vv('M'))}</div>`:''}
 <div class="seg cal" id="${tb.id}-cal" hidden style="--n:${tb.vars.length}">${tb.vars.map(v=>`<button type="button" data-k="${v.k}"></button>`).join('')}</div>
 </section>`;
   return`<section class="view" id="view${i}">
@@ -684,11 +689,11 @@ $('helps').innerHTML=TABS.map((tb,i)=>`<div class="fgrp hp" data-i="${i}" hidden
 /* ---------- 8. Grandeur recherchée ---------- */
 const segSet=(seg,i)=>{seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
 const home=u=>$(u.id.replace(/^(\w+)-(\w+)-u$/,'$1-r-$2')).lastElementChild;
-function dockUnit(){const ru=$('ru'),o=ru.firstElementChild;
+function dockUnit(){const ru=$('ru'),o=ru.firstElementChild;if(cur().conv){if(o)home(o).appendChild(o);return}
   const tb=cur(),u=$(`${tb.id}-${S.tgt[tb.id]}-u`);if(o===u)return;if(o)home(o).appendChild(o);ru.appendChild(u)}
 function setTarget(tb,k,user){
   S.tgt[tb.id]=k;segSet($(tb.id+'-cal'),tb.vars.findIndex(v=>v.k===k));
-  tb.vars.forEach(v=>{const r=$(`${tb.id}-r-${v.k}`),hide=v.k===k;
+  tb.vars.forEach(v=>{const r=$(`${tb.id}-r-${v.k}`),hide=v.k===k&&!tb.conv;
     if(user&&r.hidden&&!hide)anim(r,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:320,easing:EZO});
     r.hidden=hide});
   $(tb.id+'-fml').innerHTML=tb.f[k];
@@ -763,7 +768,7 @@ function setTab(i){
   $$('.hp').forEach(h=>h.hidden=+h.dataset.i!==i);
   $('rn').style.transform=$('rtt').style.transform=`translateY(${-i*100/TABS.length}%)`;
   fitTitle(i);
-  const sw=$('swapBtn');sw.hidden=!TABS[i].conv;if(TABS[i].conv)sw.dataset.swap=TABS[i].id;
+  $('swapBtn').hidden=true;$('rsgh').textContent=TABS[i].conv?t('acts'):t('result');
   anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
