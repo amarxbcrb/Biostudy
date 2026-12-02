@@ -284,9 +284,9 @@ html[data-theme=light]{--wp1:#9cc4ff;--wp2:#9fe3dc;--wp3:#c9b8ff;--wp-base:#eef2
   --g-ctl:rgba(255,255,255,.6)}
 /* fond d'écran : formes douces pour que le verre ait quelque chose à réfracter */
 #bc::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;background:
-  radial-gradient(45% 35% at 85% 8%,var(--wp1),transparent 70%),
-  radial-gradient(50% 40% at 5% 35%,var(--wp2),transparent 70%),
-  radial-gradient(55% 45% at 90% 75%,var(--wp3),transparent 70%),var(--wp-base);filter:saturate(1.1)}
+  radial-gradient(80% 60% at 90% 0%,var(--wp1),transparent 100%),
+  radial-gradient(85% 65% at 0% 35%,var(--wp2),transparent 100%),
+  radial-gradient(90% 70% at 100% 90%,var(--wp3),transparent 100%),var(--wp-base);filter:saturate(1.1)}
 html:not([data-theme=light]) #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.12)}
 .shell{position:relative;z-index:1}
 html,body{background:var(--wp-base)}
@@ -347,8 +347,8 @@ body,.tb,.mb,.nb,.val,.exp,.sel.ucap,.ab,.fh,.ttl h1,.eqln{transition:color .4s 
 
 /* ---------- v14.3 : noir absolu, formes en pilule, compartiments séparés ---------- */
 html:not([data-theme=light]){--wp1:#0a2a66;--wp2:#063f45;--wp3:#22125c;--wp-base:#000}
-html:not([data-theme=light]) #bc::before{background:radial-gradient(38% 26% at 90% 4%,var(--wp1),transparent 70%),radial-gradient(40% 28% at 0% 40%,var(--wp2),transparent 70%),radial-gradient(45% 30% at 100% 85%,var(--wp3),transparent 70%),#000}
-html:not([data-theme=light]) #bc::after{background:radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,.35))}
+html:not([data-theme=light]) #bc::before{background:radial-gradient(70% 50% at 95% -5%,var(--wp1),transparent 100%),radial-gradient(75% 55% at -10% 40%,var(--wp2),transparent 100%),radial-gradient(80% 55% at 105% 95%,var(--wp3),transparent 100%),#000}
+html:not([data-theme=light]) #bc::after{background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,.5) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.72) 100%)}
 html:not([data-theme=light]){--g-fill:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(255,255,255,.05))}
 /* pilules */
 .card,.fgrp,.acts,.eqln,.hl{border-radius:36px}
@@ -440,7 +440,10 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
  #bc .sel.ucap{min-width:60px;padding:0 10px 0 13px;font-size:14px}
  #bc .sym{min-width:22px;font-size:16px}}
 @media(max-width:359px){#bc .val{width:80px}#bc .sel.ucap{min-width:54px}}
-#bc #swapBtn{position:static;width:40px;height:40px;margin:0 0 0 8px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--g-ctl);color:var(--acc-tx);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.18)}
+/* ⇅ : pas de flou imbriqué dans une carte déjà floutée (il dessinait des arcs) */
+#bc #swapBtn{position:relative;left:auto;top:auto;width:40px;height:40px;margin:0 0 0 8px;flex:none;border-radius:50%;display:grid;place-items:center;
+background:var(--grp2);color:var(--acc-tx);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 8px rgba(0,0,0,.25)}
+html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.08)}
 #bc #swapBtn[hidden]{display:none!important}
 #bc .rv{gap:0}
 </style>
@@ -470,7 +473,6 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div><button type="button" class="swap gl" id="swapBtn" data-tk="t_swap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 19V5"/><path d="m5 8.5 3.5-3.5 3.5 3.5"/><path d="M15.5 5v14"/><path d="m12 15.5 3.5 3.5 3.5-3.5"/></svg></button></div>
       </div>
-      <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
         <button class="ab" id="bSave" type="button"></button>
@@ -568,8 +570,9 @@ ovf:"Résultat hors limites",tip_ovf:"Le résultat est trop grand ou trop petit 
 fam:"Masse molaire non calculable",tip_fam:"Pour calculer M, une concentration doit être molaire (M, mM…) et l'autre massique (g/L, mg/mL, %…).",
 nav:["Masse","Volume","Concentration","Quantité"],
 tabs:["Convertir une masse","Convertir un volume","Convertir une concentration","Quantité de matière et masse"],
-v_a:"Valeur",s_a:"Valeur",v_b:"Résultat",s_b:"Résultat",
-v_ca:"Concentration de départ",s_ca:"Départ",v_cb:"Concentration convertie",s_cb:"Résultat",v_M:"Masse molaire",s_M:"Masse molaire",
+v_ma:"Masse de départ",s_ma:"Départ",v_mb:"Masse convertie",s_mb:"Convertie",
+v_va:"Volume de départ",s_va:"Départ",v_vb:"Volume converti",s_vb:"Converti",
+v_ca:"Concentration de départ",s_ca:"Départ",v_cb:"Concentration convertie",s_cb:"Convertie",v_M:"Masse molaire",s_M:"Masse molaire",
 v_n:"Quantité de matière",s_n:"Quantité",v_m:"Masse",s_m:"Masse"}};
 const S={dark:root.dataset.theme==='dark',tab:-1,tgt:{},ok:false,last:null,hist:[],ctx:null,rdim:''};
 const t=k=>T.fr[k]!=null?T.fr[k]:k;
@@ -590,12 +593,12 @@ const DC={mass:'orange',vol:'cyan',conc:'blue',mm:'indigo',mol:'purple'};
 const sb=(a,b)=>`${a}<sub>${b}</sub>`;
 function facTip(dim,ua,ub){const f=fu(dim,ua)/fu(dim,ub);if(!(f>0))return'';if(Math.abs(f-1)<1e-12)return'Unités équivalentes : la valeur ne change pas.';
   return f>1?`Multiplier par ${fmt(f)}`:`Diviser par ${fmt(1/f)}`}
-const conv=(id,ic,dim,ua,ub,ph)=>({id,ic,tgt:'b',conv:1,
-  vars:[V('a',sb('x','1'),dim,ua,'a',ph,sb('x','1')),V('b',sb('x','2'),dim,ub,'b','',sb('x','2'))],
+const conv=(id,ic,dim,ua,ub,ph,na,nb)=>({id,ic,tgt:'b',conv:1,
+  vars:[V('a',sb('x','1'),dim,ua,na,ph,sb('x','1')),V('b',sb('x','2'),dim,ub,nb,'',sb('x','2'))],
   f:{b:'Valeur convertie = valeur de départ × facteur',a:'Valeur de départ = valeur convertie ÷ facteur'},
   solve:{b:x=>x.a,a:x=>x.b},
   more(c){return`${fmt(c.x.a/fu(dim,c.U.a))} ${c.U.a} = <b>${fmt(c.x.b/fu(dim,c.U.b))} ${c.U.b}</b>\n${facTip(dim,c.U.a,c.U.b)}`}});
-const TABS=[conv('mass','scale','mass','g','mg','1'),conv('vol','beaker','vol','L','mL','1'),
+const TABS=[conv('mass','scale','mass','g','mg','1','ma','mb'),conv('vol','beaker','vol','L','mL','1','va','vb'),
 {id:'conc',ic:'drop',tgt:'b',conv:1,
  vars:[V('a','C₁','conc','g/L','ca','50',sb('C','1')),V('M','M','mm','g/mol','M','58,44'),V('b','C₂','conc','mM','cb','',sb('C','2'))],
  f:{b:'g/L = mol/L × masse molaire (M)\nmol/L = g/L ÷ masse molaire (M)',a:'g/L = mol/L × masse molaire (M)\nmol/L = g/L ÷ masse molaire (M)',M:'Masse molaire = concentration en g/L ÷ concentration en mol/L'},
@@ -714,7 +717,7 @@ function setBtn(b,icon,key,ok){clearTimeout(btnTimers.get(b));b.classList.toggle
 const resetBtns=()=>{setBtn($('bCopy'),'copy','btn_copy');setBtn($('bSave'),'bookmark','btn_save')};
 function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:null;S.ctx=ok?o.ctx:null;
   setNum(v);
-  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl;if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
+  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el&&el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl;if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';

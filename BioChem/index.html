@@ -286,9 +286,9 @@ html[data-theme=light]{--wp1:#9cc4ff;--wp2:#9fe3dc;--wp3:#c9b8ff;--wp-base:#eef2
   --g-ctl:rgba(255,255,255,.6)}
 /* fond d'écran : formes douces pour que le verre ait quelque chose à réfracter */
 #bc::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;background:
-  radial-gradient(45% 35% at 85% 8%,var(--wp1),transparent 70%),
-  radial-gradient(50% 40% at 5% 35%,var(--wp2),transparent 70%),
-  radial-gradient(55% 45% at 90% 75%,var(--wp3),transparent 70%),var(--wp-base);filter:saturate(1.1)}
+  radial-gradient(80% 60% at 90% 0%,var(--wp1),transparent 100%),
+  radial-gradient(85% 65% at 0% 35%,var(--wp2),transparent 100%),
+  radial-gradient(90% 70% at 100% 90%,var(--wp3),transparent 100%),var(--wp-base);filter:saturate(1.1)}
 html:not([data-theme=light]) #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:rgba(0,0,0,.12)}
 .shell{position:relative;z-index:1}
 html,body{background:var(--wp-base)}
@@ -349,8 +349,8 @@ body,.tb,.mb,.nb,.val,.exp,.sel.ucap,.ab,.fh,.ttl h1,.eqln{transition:color .4s 
 
 /* ---------- v14.3 : noir absolu, formes en pilule, compartiments séparés ---------- */
 html:not([data-theme=light]){--wp1:#0a2a66;--wp2:#063f45;--wp3:#22125c;--wp-base:#000}
-html:not([data-theme=light]) #bc::before{background:radial-gradient(38% 26% at 90% 4%,var(--wp1),transparent 70%),radial-gradient(40% 28% at 0% 40%,var(--wp2),transparent 70%),radial-gradient(45% 30% at 100% 85%,var(--wp3),transparent 70%),#000}
-html:not([data-theme=light]) #bc::after{background:radial-gradient(90% 70% at 50% 50%,rgba(0,0,0,.75),rgba(0,0,0,.35))}
+html:not([data-theme=light]) #bc::before{background:radial-gradient(70% 50% at 95% -5%,var(--wp1),transparent 100%),radial-gradient(75% 55% at -10% 40%,var(--wp2),transparent 100%),radial-gradient(80% 55% at 105% 95%,var(--wp3),transparent 100%),#000}
+html:not([data-theme=light]) #bc::after{background:radial-gradient(140% 110% at 50% 45%,rgba(0,0,0,.5) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,.72) 100%)}
 html:not([data-theme=light]){--g-fill:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 45%,rgba(255,255,255,.05))}
 /* pilules */
 .card,.fgrp,.acts,.eqln,.hl{border-radius:36px}
@@ -469,7 +469,6 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div></div>
       </div>
-      <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
         <button class="ab" id="bSave" type="button"></button>
@@ -729,7 +728,7 @@ function setBtn(b,icon,key,ok){clearTimeout(btnTimers.get(b));b.classList.toggle
 const resetBtns=()=>{setBtn($('bCopy'),'copy','btn_copy');setBtn($('bSave'),'bookmark','btn_save')};
 function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:null;S.ctx=ok?o.ctx:null;
   setNum(v);
-  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl?'<span class="eh">Résultat</span>'+nl:'';if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
+  const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el&&el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl?'<span class="eh">Résultat</span>'+nl:'';if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
