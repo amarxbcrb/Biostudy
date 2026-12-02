@@ -410,6 +410,36 @@ html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:#fff;box-s
 /* Enregistrer et Effacer : texte seul sous Copier */
 #bSave,#bClr,html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:none!important;box-shadow:none!important;min-height:44px}
 .acts{row-gap:4px;padding-bottom:6px}
+
+/* ---------- v15 : titre qui défile avec son icône (comme BioMicro), un titre par capsule ---------- */
+.thead{display:flex;align-items:center;gap:12px;margin:0 4px 4px}
+.roll{height:44px;overflow:hidden}
+.roll>div{transition:transform .8s cubic-bezier(.34,1.45,.64,1)}
+.roll span{height:44px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnb{width:38px;flex:none;font-size:30px;color:var(--acc-tx)}
+.rnb span{justify-content:center}
+.rttl{flex:1;min-width:0;margin:0;font-size:clamp(21px,6.1vw,32px);font-weight:700;letter-spacing:-.022em}
+@media(max-width:389px){.roll,.roll span{height:40px}.rnb{width:32px;font-size:25px}}
+/* une seule capsule pour le résultat et ses boutons */
+#bc #resBox{position:relative;isolation:isolate;border-radius:var(--r-out);background:var(--g-fill);
+-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--g-sh)}
+#bc #resBox::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+background:var(--g-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#bc .rg,#bc .acts,html[data-theme] #bc .acts{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+#bc .rg::before,#bc .acts::before{display:none}
+#bc .acts{margin:0 calc(var(--pad) + 6px);padding:12px 0 var(--pad);border-top:.5px solid rgba(255,255,255,.14)}
+html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
+#bc.cv .acts{border-top:0;padding-top:4px}
+#bc #resBox .eqln{margin:0}
+#bc .tip{margin:0 calc(var(--pad) + 6px)}
+/* petits écrans : libellé sur une seule ligne (plus de texte qui se chevauche) */
+@media(max-width:409px){
+ #bc .vr{gap:8px;padding-left:var(--pad)}
+ #bc .lb .ln,#bc .lb .ls{font-size:15.5px}
+ #bc .val{width:92px}#bc .ctl.sci .val{width:68px}#bc .exp{width:46px}
+ #bc .sel.ucap{min-width:60px;padding:0 10px 0 13px;font-size:14px}
+ #bc .sym{min-width:22px;font-size:16px}}
+@media(max-width:359px){#bc .val{width:80px}#bc .sel.ucap{min-width:54px}}
 </style>
 </head>
 <body>
@@ -429,21 +459,23 @@ html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:#fff;box-s
 
 <div class="shell" id="shell">
   <main class="stage" id="card">
-    <div class="ttl"><h1 id="tt"></h1><div class="ill" id="ill" aria-hidden="true"></div></div>
+    <div class="thead"><div class="roll rnb" aria-hidden="true"><div id="rn"></div></div><h1 class="roll rttl" aria-live="polite"><div id="rtt"></div></h1></div>
     <div id="views" style="display:contents"></div>
-    <section class="results" id="resBox" style="display:contents">
-      <div class="rg card" id="rg">
+    <p class="gh" id="rsgh" data-key="result"></p>
+    <section class="results card" id="resBox">
+      <div class="rg" id="rg">
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div></div>
       </div>
-      <p class="eqln gl" id="eqln" aria-live="polite"></p>
-      <div id="tip" class="tip" role="status"></div>
+      <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
         <button class="ab" id="bSave" type="button"></button>
         <button class="ab" id="bClr" type="button"></button>
       </div>
     </section>
+    <div id="tip" class="tip" role="status"></div>
+    <p class="gh" data-key="help"></p>
     <div id="helps" style="display:contents"></div>
   </main>
   <script src="/footer-global.js"></script>
@@ -521,7 +553,7 @@ IC.eraser=lu('<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.8
 IC.bookmark=lu('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>');
 
 /* ---------- 3. Textes ---------- */
-const T={fr:{calc:"Grandeur recherchée",known:"Données",
+const T={fr:{calc:"Grandeur recherchée",known:"Données",result:"Résultat",help:"Aide",
 u_mass:"Masse",u_vol:"Volume",a_exp:"Exposant (puissance de 10)",a_unit:"Unité",
 btn_copy:"Copier",btn_copied:"Copié",btn_save:"Enregistrer",btn_saved:"Enregistré",btn_clr:"Effacer",
 hist_title:"Historique",hist_empty:"Aucune conversion enregistrée.",hist_clear:"Effacer l'historique",
@@ -625,6 +657,7 @@ ${vv('M')?`<div class="card grp">${row({...tb,conv:0},vv('M'))}</div>`:''}
 <div class="card grp">${tb.vars.map(v=>row(tb,v)).join('')}</div>
 </section>`}).join('');
 $('nav').insertAdjacentHTML('beforeend',TABS.map((tb,i)=>`<button class="nb" type="button" data-tab="${i}">${IC[tb.ic]}<span></span></button>`).join(''));
+$('rn').innerHTML=TABS.map(tb=>`<span>${IC[tb.ic]}</span>`).join('');
 $$('[data-ic]').forEach(e=>{e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]);e.removeAttribute('data-ic')});
 const nbs=$$('.nb');
 
@@ -637,40 +670,6 @@ const HINT={
 const EX={mass:{a:'2'},vol:{a:'1,5'},conc:{a:'50',M:'58,44'},qty:{n:'1',M:'58,44'}};
 const FI={q:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',s:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>'};
 const foldHead=(k,lab)=>`<button type="button" class="fh" aria-expanded="false"><i class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FI[k]}</svg></i><span>${lab}</span>${IC.chev}</button>`;
-const ILL=[
-/* balance : sphères brillantes, fléau qui bascule, plateaux qui restent droits */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nm1" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffc061"/><stop offset="1" stop-color="#b85500"/></radialGradient><radialGradient id="nm2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffe08f"/><stop offset="1" stop-color="#c78a00"/></radialGradient><radialGradient id="nm3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff9f7a"/><stop offset="1" stop-color="#c0402a"/></radialGradient></defs>
-<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#ffd29a" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
-<g class="q-mol"><path d="M60 34v46" stroke="#ffe0b3" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="88" rx="16" ry="6" fill="url(#nm1)"/>
-<g class="m-bm"><path d="M24 32h72" stroke="#ffe0b3" stroke-opacity=".85" stroke-width="4.5" stroke-linecap="round"/>
-<g class="m-pa"><path d="M24 32v15" stroke="#ffe0b3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="58" r="11" fill="url(#nm1)"/></g>
-<g class="m-pb"><path d="M96 32v18" stroke="#ffe0b3" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/><circle cx="91" cy="56" r="6.5" fill="url(#nm3)"/><circle cx="101" cy="57" r="5.5" fill="url(#nm2)"/><circle cx="96" cy="64" r="6" fill="url(#nm1)"/></g></g>
-<circle cx="60" cy="32" r="8" fill="url(#nm2)"/></g>
-<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#ffd29a" fill-opacity=".3"/></g></svg>`,
-/* ballon : sphère de verre, liquide qui ondule, bulles brillantes */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nv1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#9fe9ff" stop-opacity=".12"/><stop offset="1" stop-color="#0a84c4" stop-opacity=".3"/></radialGradient><linearGradient id="nv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff0ff"/><stop offset="1" stop-color="#0784c4"/></linearGradient><radialGradient id="nv3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#9ff0ff"/><stop offset="1" stop-color="#0a7fc4"/></radialGradient><clipPath id="nvc"><circle cx="60" cy="68" r="23"/></clipPath></defs>
-<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#9fe9ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
-<g class="q-mol"><rect x="52" y="22" width="16" height="26" rx="4" fill="url(#nv1)" stroke="#c9f4ff" stroke-opacity=".7" stroke-width="2"/><rect x="48" y="18" width="24" height="6" rx="3" fill="url(#nv3)"/>
-<g clip-path="url(#nvc)"><g class="v-lq"><path class="v-w2" d="M0 66q15-6 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="#64d2ff" fill-opacity=".45"/><path class="v-w1" d="M0 70q15-7 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#nv2)"/>
-<circle class="bub" cx="52" cy="88" r="3" fill="url(#nv3)"/><circle class="bub" cx="63" cy="90" r="2.2" fill="url(#nv3)"/><circle class="bub" cx="70" cy="86" r="2.6" fill="url(#nv3)"/></g></g>
-<circle cx="60" cy="68" r="24" fill="url(#nv1)" stroke="#c9f4ff" stroke-opacity=".75" stroke-width="2"/><path class="ln-w" d="M45 60a17 17 0 0 1 9-11"/></g>
-<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#9fe9ff" fill-opacity=".3"/></g></svg>`,
-/* solution : sphère de verre, particules de soluté qui tournent */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="nc1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#8fb8ff" stop-opacity=".12"/><stop offset="1" stop-color="#3a3ad8" stop-opacity=".3"/></radialGradient><radialGradient id="nc2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#6cb6ff"/><stop offset="1" stop-color="#0a5fd6"/></radialGradient><radialGradient id="nc3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8f8dff"/><stop offset="1" stop-color="#3532b0"/></radialGradient><radialGradient id="nc4" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff8fc0"/><stop offset="1" stop-color="#c0245e"/></radialGradient><linearGradient id="nc5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc2ff"/><stop offset="1" stop-color="#3a3ad8"/></linearGradient><clipPath id="ncc"><circle cx="60" cy="60" r="27"/></clipPath></defs>
-<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#a8c8ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
-<g class="q-mol"><g clip-path="url(#ncc)"><path class="c-lq" d="M0 64q15-5 30 0t30 0t30 0t30 0t30 0t30 0V130H0z" fill="url(#nc5)" fill-opacity=".55"/></g>
-<g class="c-p" style="--d:6s"><circle cx="60" cy="44" r="5" fill="url(#nc2)"/></g><g class="c-p r" style="--d:9s"><circle cx="74" cy="66" r="6" fill="url(#nc4)"/></g>
-<g class="c-p" style="--d:11s"><circle cx="48" cy="70" r="4.5" fill="url(#nc3)"/></g><g class="c-p r" style="--d:7s"><circle cx="66" cy="54" r="3.5" fill="url(#nc2)"/></g>
-<g class="c-p" style="--d:13s"><circle cx="52" cy="54" r="4" fill="url(#nc4)"/></g>
-<circle cx="60" cy="60" r="28" fill="url(#nc1)" stroke="#cfe4ff" stroke-opacity=".75" stroke-width="2"/><path class="ln-w" d="M40 52a21 21 0 0 1 10-14"/></g>
-<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#a8c8ff" fill-opacity=".3"/></g></svg>`,
-/* molécule */
-`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gq1" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#d98bff"/><stop offset="1" stop-color="#7a1fb8"/></radialGradient><radialGradient id="gq2" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#8f8dff"/><stop offset="1" stop-color="#3532b0"/></radialGradient><radialGradient id="gq3" cx=".33" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ff8fc0"/><stop offset="1" stop-color="#c0245e"/></radialGradient></defs>
-<ellipse class="shd" cx="60" cy="110" rx="28" ry="4.5"/><circle cx="60" cy="58" r="47" fill="none" stroke="#d6a6ff" stroke-opacity=".3" stroke-dasharray="2 6" stroke-linecap="round"/>
-<g class="q-mol"><path d="M60 58 31 38M60 58l32 6M60 58l-5 32" stroke="#e2c4ff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
-<circle cx="60" cy="58" r="16" fill="url(#gq1)"/><circle class="q-at" style="--o:31px 38px" cx="31" cy="38" r="10" fill="url(#gq2)"/><circle class="q-at" style="--o:92px 64px" cx="92" cy="64" r="10" fill="url(#gq3)"/><circle class="q-at" style="--o:55px 90px" cx="55" cy="90" r="9" fill="url(#gq2)"/></g>
-<g class="q-orb"><circle cx="107" cy="58" r="4" fill="#fff"/><circle cx="107" cy="58" r="8" fill="#e6c8ff" fill-opacity=".3"/></g></svg>`];
-$('ill').innerHTML=ILL.join('');
 $('helps').innerHTML=TABS.map((tb,i)=>`<div class="fgrp hp" data-i="${i}" hidden>
 <div class="fold" data-f="how">${foldHead('q','Comment ça marche ?')}<div class="fx"><div class="how"><ol>${HINT[tb.id].map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${tb.id}">Essayer un exemple</button></div></div></div>
 <div class="fold" data-f="fml">${foldHead('s','Formule et calcul')}<div class="fx"><div><div class="fml" id="${tb.id}-fml"></div><div class="det" id="${tb.id}-det"></div></div></div></div>
@@ -708,7 +707,7 @@ const resetBtns=()=>{setBtn($('bCopy'),'copy','btn_copy');setBtn($('bSave'),'boo
 function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:null;S.ctx=ok?o.ctx:null;
   setNum(v);
   const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl?'<span class="eh">Résultat</span>'+nl:'';if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
-  const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('#ill svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
+  const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
   $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();
@@ -751,14 +750,14 @@ function setTab(i){
   navCtl.select(i);nbs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'page':'false')});
   $$('.view').forEach((v,k)=>v.classList.toggle('on',k===i));
   $$('.hp').forEach(h=>h.hidden=+h.dataset.i!==i);
-  $('tt').textContent=t('tabs')[i];
-  $$('#ill svg').forEach((v,k)=>v.classList.toggle('on',k===i));
-  anim($$('#ill svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
+  $('rn').style.transform=$('rtt').style.transform=`translateY(${-i*100/TABS.length}%)`;
+  $('rsgh').textContent=TABS[i].conv?'Actions':t('result');
+  anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
-  if(!dir){if(old<0&&!RM){const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  if(!dir){if(old<0&&!RM){const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
     els.forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:620,delay:60+k*70,easing:EZO,fill:'backwards'},'tab'))}return}
-  const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
   els.forEach((e,k)=>anim(e,[{opacity:0,transform:`translateX(${dir*34}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(k,6)*40,easing:EZO,fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
@@ -900,6 +899,7 @@ function texts(){
   $$('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
   $$('[data-ph]').forEach(e=>e.placeholder=dec(e.dataset.ph));
   nbs.forEach((b,i)=>b.lastElementChild.textContent=t('nav')[i]);
+  $('rtt').innerHTML=t('tabs').map(x=>`<span>${esc(x)}</span>`).join('');
   renderHist()}
 $('mb').addEventListener('click',()=>{buzz();let n=0;const go=()=>typeof window.openCapsuleMenu==='function'?window.openCapsuleMenu():++n<40&&setTimeout(go,100);go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));

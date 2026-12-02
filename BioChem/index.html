@@ -412,6 +412,36 @@ html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:#fff;box-s
 /* Enregistrer et Effacer : texte seul sous Copier */
 #bSave,#bClr,html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:none!important;box-shadow:none!important;min-height:44px}
 .acts{row-gap:4px;padding-bottom:6px}
+
+/* ---------- v15 : titre qui défile avec son icône (comme BioMicro), un titre par capsule ---------- */
+.thead{display:flex;align-items:center;gap:12px;margin:0 4px 4px}
+.roll{height:44px;overflow:hidden}
+.roll>div{transition:transform .8s cubic-bezier(.34,1.45,.64,1)}
+.roll span{height:44px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rnb{width:38px;flex:none;font-size:30px;color:var(--acc-tx)}
+.rnb span{justify-content:center}
+.rttl{flex:1;min-width:0;margin:0;font-size:clamp(21px,6.1vw,32px);font-weight:700;letter-spacing:-.022em}
+@media(max-width:389px){.roll,.roll span{height:40px}.rnb{width:32px;font-size:25px}}
+/* une seule capsule pour le résultat et ses boutons */
+#bc #resBox{position:relative;isolation:isolate;border-radius:var(--r-out);background:var(--g-fill);
+-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:var(--g-sh)}
+#bc #resBox::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+background:var(--g-rim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#bc .rg,#bc .acts,html[data-theme] #bc .acts{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0}
+#bc .rg::before,#bc .acts::before{display:none}
+#bc .acts{margin:0 calc(var(--pad) + 6px);padding:12px 0 var(--pad);border-top:.5px solid rgba(255,255,255,.14)}
+html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
+#bc.cv .acts{border-top:0;padding-top:4px}
+#bc #resBox .eqln{margin:0}
+#bc .tip{margin:0 calc(var(--pad) + 6px)}
+/* petits écrans : libellé sur une seule ligne (plus de texte qui se chevauche) */
+@media(max-width:409px){
+ #bc .vr{gap:8px;padding-left:var(--pad)}
+ #bc .lb .ln,#bc .lb .ls{font-size:15.5px}
+ #bc .val{width:92px}#bc .ctl.sci .val{width:68px}#bc .exp{width:46px}
+ #bc .sel.ucap{min-width:60px;padding:0 10px 0 13px;font-size:14px}
+ #bc .sym{min-width:22px;font-size:16px}}
+@media(max-width:359px){#bc .val{width:80px}#bc .sel.ucap{min-width:54px}}
 </style>
 </head>
 <body>
@@ -431,21 +461,23 @@ html[data-theme=light] #bSave,html[data-theme=light] #bClr{background:#fff;box-s
 
 <div class="shell" id="shell">
   <main class="stage" id="card">
-    <div class="ttl"><h1 id="tt"></h1><div class="ill" id="ill" aria-hidden="true"></div></div>
+    <div class="thead"><div class="roll rnb" aria-hidden="true"><div id="rn"></div></div><h1 class="roll rttl" aria-live="polite"><div id="rtt"></div></h1></div>
     <div id="views" style="display:contents"></div>
-    <section class="results" id="resBox" style="display:contents">
-      <div class="rg card" id="rg">
+    <p class="gh" id="rsgh" data-key="result"></p>
+    <section class="results card" id="resBox">
+      <div class="rg" id="rg">
         <p class="rl" id="rt"></p>
         <div class="rv" id="rv" aria-live="polite"><div id="num" class="num">-</div><div id="ru"></div></div>
       </div>
-      <p class="eqln gl" id="eqln" aria-live="polite"></p>
-      <div id="tip" class="tip" role="status"></div>
+      <p class="eqln" id="eqln" aria-live="polite"></p>
       <div class="acts">
         <button class="ab pri" id="bCopy" type="button"></button>
         <button class="ab" id="bSave" type="button"></button>
         <button class="ab" id="bClr" type="button"></button>
       </div>
     </section>
+    <div id="tip" class="tip" role="status"></div>
+    <p class="gh" data-key="help"></p>
     <div id="helps" style="display:contents"></div>
   </main>
   <script src="/footer-global.js"></script>
@@ -525,7 +557,7 @@ IC.eraser=lu('<path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.8
 IC.bookmark=lu('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>');
 
 /* ---------- 3. Textes ---------- */
-const T={fr:{calc:"Grandeur recherchée",known:"Données",
+const T={fr:{calc:"Grandeur recherchée",known:"Données",result:"Résultat",help:"Aide",
 u_mass:"Masse",u_vol:"Volume",u_mol:"Quantité de matière",u_solv:"Masse de solvant",a_exp:"Exposant (puissance de 10)",a_unit:"Unité",
 btn_copy:"Copier",btn_copied:"Copié",btn_save:"Enregistrer",btn_saved:"Enregistré",btn_clr:"Effacer",
 hist_title:"Historique",hist_empty:"Aucun calcul enregistré.",hist_clear:"Effacer l'historique",
@@ -642,6 +674,7 @@ ${vv('M')?`<div class="card grp">${row({...tb,conv:0},vv('M'))}</div>`:''}
 <div class="card grp">${tb.vars.map(v=>row(tb,v)).join('')}</div>
 </section>`}).join('');
 $('nav').insertAdjacentHTML('beforeend',TABS.map((tb,i)=>`<button class="nb" type="button" data-tab="${i}">${IC[tb.ic]}<span></span></button>`).join(''));
+$('rn').innerHTML=TABS.map(tb=>`<span>${IC[tb.ic]}</span>`).join('');
 $$('[data-ic]').forEach(e=>{e.insertAdjacentHTML('afterbegin',IC[e.dataset.ic]);e.removeAttribute('data-ic')});
 const nbs=$$('.nb');
 
@@ -655,8 +688,6 @@ const HINT={
 const EX={mol:{m:'2,922',M:'58,44',V:'100'},mas:{m:'10',V:'5'},mlal:{m:'5,844',M:'58,44',ms:'100'},rho:{m:'12,6',V:'10'},pct:{w:'37',rho:'1,19',M:'36,46'}};
 const FI={q:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',s:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>'};
 const foldHead=(k,lab)=>`<button type="button" class="fh" aria-expanded="false"><i class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FI[k]}</svg></i><span>${lab}</span>${IC.chev}</button>`;
-const ILL=[];
-$('ill').innerHTML=ILL.join('');
 $('helps').innerHTML=TABS.map((tb,i)=>`<div class="fgrp hp" data-i="${i}" hidden>
 <div class="fold" data-f="how">${foldHead('q','Comment ça marche ?')}<div class="fx"><div class="how"><ol>${HINT[tb.id].map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${tb.id}">Essayer un exemple</button></div></div></div>
 <div class="fold" data-f="fml">${foldHead('s','Formule et calcul')}<div class="fx"><div><div class="fml" id="${tb.id}-fml"></div><div class="det" id="${tb.id}-det"></div></div></div></div>
@@ -694,7 +725,7 @@ const resetBtns=()=>{setBtn($('bCopy'),'copy','btn_copy');setBtn($('bSave'),'boo
 function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:null;S.ctx=ok?o.ctx:null;
   setNum(v);
   const el=$('eqln'),nl=ok&&o.ln?o.ln:'';if(el.dataset.v!==nl){el.dataset.v=nl;el.innerHTML=nl?'<span class="eh">Résultat</span>'+nl:'';if(nl&&!S.inTab)anim(el,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:360,easing:EZO},'in')}
-  const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('#ill svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
+  const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
   $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();
@@ -737,14 +768,14 @@ function setTab(i){
   navCtl.select(i);nbs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-current',k===i?'page':'false')});
   $$('.view').forEach((v,k)=>v.classList.toggle('on',k===i));
   $$('.hp').forEach(h=>h.hidden=+h.dataset.i!==i);
-  $('tt').textContent=t('tabs')[i];
-  $$('#ill svg').forEach((v,k)=>v.classList.toggle('on',k===i));
-  anim($$('#ill svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
+  $('rn').style.transform=$('rtt').style.transform=`translateY(${-i*100/TABS.length}%)`;
+  $('rsgh').textContent=TABS[i].conv?'Actions':t('result');
+  anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
-  if(!dir){if(old<0&&!RM){const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  if(!dir){if(old<0&&!RM){const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
     els.forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY(26px) scale(.96)'},{opacity:1,transform:'none'}],{duration:620,delay:60+k*70,easing:EZO,fill:'backwards'},'tab'))}return}
-  const els=[$('tt'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  const els=[document.querySelector('.thead'),...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
   els.forEach((e,k)=>anim(e,[{opacity:0,transform:`translateX(${dir*34}px) scale(.97)`},{opacity:1,transform:'none'}],{duration:460,delay:Math.min(k,6)*40,easing:EZO,fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
@@ -886,6 +917,7 @@ function texts(){
   $$('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
   $$('[data-ph]').forEach(e=>e.placeholder=dec(e.dataset.ph));
   nbs.forEach((b,i)=>b.lastElementChild.textContent=t('nav')[i]);
+  $('rtt').innerHTML=t('tabs').map(x=>`<span>${esc(x)}</span>`).join('');
   renderHist()}
 $('mb').addEventListener('click',()=>{buzz();let n=0;const go=()=>typeof window.openCapsuleMenu==='function'?window.openCapsuleMenu():++n<40&&setTimeout(go,100);go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
