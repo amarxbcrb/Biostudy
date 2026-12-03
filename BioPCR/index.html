@@ -727,7 +727,7 @@ html[data-theme=light] .res .lr+.lr{border-top-color:rgba(60,60,67,.12)}
 const $=id=>document.getElementById(id),BC=$('bc'),root=document.documentElement;
 const $$=(s,c=BC)=>[...c.querySelectorAll(s)];
 const sto={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let RM=false; /* animations toujours actives, comme BioChem (Windows « effets d'animation » coupés les supprimait) */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 /* retour haptique : vibration courte (Android), sinon interrupteur natif caché (iPhone, iOS 18+) */
@@ -1000,9 +1000,10 @@ function setTab(i,dir){
   $$('.view').forEach(v=>v.classList.toggle('on',next.includes(v)));
   [0,1].forEach(k=>$('hp'+k).hidden=k!==i);$('helpGh').hidden=i>1;
   shown={};render();
-  if(RM||!prev)return;
-  const els=[...$$('.gh,.gf,.card,.mhead',next[0]),...$$('.gh,.card',next[1]),...(i<2?[$('helpGh'),$('hp'+i)]:[])];
-  els.forEach((e,k)=>play(e,[{transform:`translateX(${dir*40}px)`},{transform:'none'}],{duration:620,delay:k*40,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}))}
+  const ic=$$('#rn svg')[i];if(ic)play(ic,[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'});
+  const els=[...next[0].children,...next[1].children,...(i<2?[$('helpGh'),$('hp'+i)]:[])].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  if(!prev){els.forEach((e,k)=>play(e,[{transform:'translateY(28px)'},{transform:'none'}],{duration:900,delay:40+k*60,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'}));return}
+  els.forEach((e,k)=>play(e,[{transform:`translateX(${dir*Math.min(96,innerWidth*.22)}px)`},{transform:'none'}],{duration:640,delay:Math.min(k,5)*28,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'}))}
 /* barre : lentille qui suit le doigt (liquid-glass.js) ; sans le moteur, simple pastille */
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
