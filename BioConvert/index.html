@@ -15,7 +15,7 @@
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioConvertTheme');
 document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
+if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';const b=+g('bsWallBlur')||0;if(b)d.style.setProperty('--wb',b+'px');if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
 </script>
 <style>
 /* BioConvert v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
@@ -490,7 +490,7 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
 /* thème image : un fond photo pour montrer le verre */
 html[data-wall],html[data-wall] body{background:#07071a}
 html[data-wall] .mesh{display:none!important}
-html[data-wall] #bc::before{background:var(--wall,none) center/cover no-repeat,radial-gradient(80% 60% at 85% 10%,#1b1450,transparent),radial-gradient(70% 60% at 10% 90%,#0b2350,transparent),#05050f!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
+html[data-wall] #bc::before{background:var(--wall,none) center/cover no-repeat,radial-gradient(80% 60% at 85% 10%,#1b1450,transparent),radial-gradient(70% 60% at 10% 90%,#0b2350,transparent),#05050f!important;filter:blur(var(--wb,0px))!important;opacity:1!important;inset:calc(var(--wb,0px)*-2)!important;animation:wallIn 1.2s ease-out}
 html[data-wall] #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 40%,rgba(0,0,0,.28))!important}
 html[data-wall]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
   --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
@@ -520,12 +520,14 @@ html:not([data-wall]) #wallBtn{display:none}
 .wlk button{height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
 .wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
 #wov .sheet{overflow-y:auto}
+.wbl{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;border-top:.5px solid var(--sep);font-size:16px}.wbl span{flex:none}.wbl output{flex:none;min-width:34px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
+.wbl input{flex:1;min-width:0;accent-color:var(--acc);height:28px}
 .wsc{cursor:pointer}.wsc span{flex:1}
 .wsw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.4);position:relative;flex:none;transition:background-color .25s;cursor:pointer}
 .wsw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
 .wsw:checked{background:var(--acc)}.wsw:checked::after{transform:translateX(20px)}
 #bc #hl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}#bc #hl::before,#bc #hl::after{display:none}
-.wvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+.wvid{position:fixed;inset:calc(var(--wb,0px)*-2);width:calc(100% + var(--wb,0px)*4);height:calc(100% + var(--wb,0px)*4);filter:blur(var(--wb,0px));object-fit:cover;z-index:0;pointer-events:none}
 html:not([data-wall]) .wvid{display:none}
 .wpvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
@@ -585,6 +587,7 @@ html:not([data-wall]) .wvid{display:none}
   <div class="hl wl">
     <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
     <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
+    <div class="wbl"><span>Flou du fond</span><input type="range" id="wBl" min="0" max="24" step="1" value="0" aria-label="Flou du fond"><output id="wBv">0</output></div>
     <label class="wr wsc" for="wOwn"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Seulement pour cet outil</span><input type="checkbox" id="wOwn" class="wsw"></label>
     <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
     <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Retirer mon fond</span></button>
@@ -1108,6 +1111,8 @@ function paint(){const im=get(KIf()),vd=get(KVf());
   $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Aucun fond choisi';$('wDef').hidden=!(im||vd)}
 function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
 function putImg(v){try{localStorage.setItem(KIf(),v);del(KVf());paint();return true}catch(e){return false}}
+function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb',v+'px');$('wBl').value=v;$('wBv').textContent=v;if(save)try{v?localStorage.setItem('bsWallBlur',v):localStorage.removeItem('bsWallBlur')}catch(e){}}
+$('wBl').addEventListener('input',e=>blur(e.target.value,1));blur(get('bsWallBlur'));
 function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
 $('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
 ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
