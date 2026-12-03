@@ -625,6 +625,9 @@ html[data-theme=light]{--fb:rgba(60,60,67,.24);--c-green:#34c759;--c-teal:#30b0c
 #bc .lb>.sym{min-width:40px;justify-content:flex-start}
 @media(max-width:599px){#bc .val{width:100px}#bc .ctl.sci .val{width:64px}#bc .lb{gap:8px;min-width:96px}#bc .lb>.sym{min-width:36px}#bc .vr{gap:8px}#bc .ctl{gap:6px}#bc .ctl.sci .exp{width:44px;padding:0 4px}#bc .ctl.sci .val{width:56px;padding:0 8px}}
 @media(max-width:389px){#bc .val{width:84px}#bc .ctl.sci .val{width:54px}}
+
+/* changement d'onglet : les blocs qui glissent ne doivent pas élargir la page (sinon tout se décale et la barre sort de l'écran) */
+html{overflow-x:clip}#bc,#bc .shell,#bc main,#bc .view{overflow-x:clip}
 </style>
 </head>
 <body>

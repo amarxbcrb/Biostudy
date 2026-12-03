@@ -482,6 +482,9 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
 #bc .lb>.sym{min-width:40px;justify-content:flex-start}
 @media(max-width:599px){#bc .val{width:100px}#bc .ctl.sci .val{width:64px}#bc .lb{gap:8px;min-width:96px}#bc .lb>.sym{min-width:36px}#bc .vr{gap:8px}#bc .ctl{gap:6px}#bc .ctl.sci .exp{width:44px;padding:0 4px}#bc .ctl.sci .val{width:56px;padding:0 8px}}
 @media(max-width:389px){#bc .val{width:84px}#bc .ctl.sci .val{width:54px}}
+
+/* changement d'onglet : les blocs qui glissent ne doivent pas élargir la page (sinon tout se décale et la barre sort de l'écran) */
+html{overflow-x:clip}#bc,#bc .shell,#bc main,#bc .view{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -822,9 +825,9 @@ function setTab(i){
   anim($$('.rnb svg')[i],[{opacity:0,transform:'scale(.55) rotate(-8deg)'},{opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.5,.64,1)'},'kick');
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
-  if(!dir){if(old<0&&!RM){const els=[...$('view'+i).children,$('resBox'),$('rsgh'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  if(!dir){if(old<0&&!RM){const els=[...$('view'+i).children,$('resBox'),$('rsgh'),$$('.hp')[i],...$$('.stage>.gh[data-key=help],#bMore,#more')].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
     els.forEach((e,k)=>anim(e,[{transform:'translateY(28px)'},{transform:'none'}],{duration:900,delay:40+k*60,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'},'tab'))}return}
-  const els=[...$('view'+i).children,$('resBox'),$('rsgh'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
+  const els=[...$('view'+i).children,$('resBox'),$('rsgh'),$$('.hp')[i],...$$('.stage>.gh[data-key=help],#bMore,#more')].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
   els.forEach((e,k)=>anim(e,[{transform:`translateX(${dir*Math.min(96,innerWidth*.22)}px)`},{transform:'none'}],{duration:640,delay:Math.min(k,5)*28,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
