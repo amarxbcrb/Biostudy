@@ -277,6 +277,38 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
 [data-theme=light] #bc .shell>footer svg{filter:brightness(0)!important}
 [data-theme=light] #bc .shell>footer :is(span,p){color:#000!important}
 
+/* ===== 6b. Aération (déc. 2026) : plus d'espace entre les blocs et dans les lignes ===== */
+.thead{margin:16px 4px 4px}
+.gh{margin:32px 16px 10px}
+.mhead{margin:32px 4px 10px 16px}
+.stage{gap:40px}
+.vr{min-height:62px;padding:9px 14px 9px 16px}
+.rr{padding:12px 12px 18px 16px}
+.rh{min-height:46px;gap:10px}
+.rc{gap:8px;padding:6px 4px 0 32px}
+.cf{gap:6px}
+.add{min-height:56px}
+.hh{min-height:58px}
+.hx>div>div{padding:2px 18px 18px 50px}
+.hx ol{margin-bottom:16px}.hx li+li{margin-top:8px}
+.hx .fm{line-height:1.9}
+.hx .fm sub,.lb sub,.cf small sub,.rcols sub{font-size:.7em}
+.big{min-height:110px;padding:30px 16px 10px;gap:12px}
+.bl{font-family:inherit;font-style:normal;font-size:22px;font-weight:700}
+.eq{padding:4px 16px 22px}
+.bar{margin:0 16px 22px}
+.lr{min-height:54px;gap:12px}
+.lr .k{white-space:normal;line-height:1.3;padding:8px 0}
+.ab{height:56px}
+.tip{margin:14px 16px 0;gap:10px}
+.st{gap:14px;padding:18px 16px 18px 14px}
+.std{margin-top:5px}
+.sl2{margin-top:12px}
+.sl2 div{min-height:42px;padding:6px 14px}
+.sl2 span{white-space:normal;line-height:1.3}
+.st .pp{margin-top:10px}
+#bc .shell>footer{margin-top:72px!important}
+
 /* ===== 7. Adaptations ===== */
 @media(max-width:599px){.sub{display:none}
 #bc .shell>footer{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important;padding-inline:6px!important}
@@ -343,7 +375,7 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
       <section class="view" id="L0">
         <p class="gh" data-key="g_tube"></p>
         <div class="grp">
-          <div class="vr"><div class="lb"><span class="sym">V</span><span data-key="v_tot"></span></div><div class="ctl"><input id="vt" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_tot" data-ph="25"><span class="uc">µL</span></div></div>
+          <div class="vr"><div class="lb"><span class="sym">V<sub>f</sub></span><span data-key="v_tot"></span></div><div class="ctl"><input id="vt" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_tot" data-ph="25"><span class="uc">µL</span></div></div>
           <div class="vr"><div class="lb"><span class="sym">V<sub>ADN</sub></span><span data-key="v_dna"></span></div><div class="ctl"><input id="vd" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_dna" data-ph="2"><span class="uc">µL</span></div></div>
         </div>
         <div class="mhead"><p class="gh" data-key="g_reag"></p><div class="seg" id="modeSeg"><i class="th"></i><button type="button" data-key="m_dil"></button><button type="button" data-key="m_dir"></button></div></div>
@@ -358,12 +390,12 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
         <p class="gh" data-key="g_samp"></p>
         <div class="grp">
           <div class="vr"><div class="lb"><span class="sym">n</span><span data-key="v_n"></span></div><div class="ctl"><input id="ns" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_n" data-ph="8"><span class="uc" data-key="u_tubes"></span></div></div>
-          <div class="vr"><div class="lb"><span class="sym">+</span><span data-key="v_ex"></span></div><div class="ctl"><input id="ex" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_ex" data-ph="1"><button id="exu" class="sel" type="button" value="t" data-o="t|%" data-al="a_unit">nb</button></div></div>
+          <div class="vr"><div class="lb"><span class="sym">s</span><span data-key="v_ex"></span></div><div class="ctl"><input id="ex" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_ex" data-ph="1"><button id="exu" class="sel" type="button" value="t" data-o="t|%" data-al="a_unit">nb</button></div></div>
         </div>
+                <p class="gh" data-key="g_tubeR"></p>
+        <div class="grp" id="mixPer"></div>
         <p class="gh">Aide</p>
         <div class="grp hlp" id="hp1"></div>
-        <p class="gh" data-key="g_tubeR"></p>
-        <div class="grp" id="mixPer"></div>
       </section>
 
       <!-- Protocole -->
@@ -462,17 +494,17 @@ const T={
 fr:{subtitle:"Réaction, master mix et protocole",nav:["Réaction","Master mix","Protocole"],tabs:["Réaction PCR","Master mix","Protocole"],
 g_tube:"Réaction (un tube)",v_tot:"Volume réactionnel final",v_dna:"Volume d'ADN matrice",g_reag:"Réactifs",m_dil:"Dilution",m_dir:"Volume",
 
-reag:"Réactif",stock:"C mère",final:"C finale",add:"Ajouter un réactif",newR:"Nouveau réactif",empty:"Aucun réactif : ajoutez-en un.",a_name:"Nom du réactif",a_del:"Supprimer",a_unit:"Unité",a_val:"Valeur",
-g_samp:"Nombre de réactions",v_n:"Échantillons et témoins",v_ex:"Surplus",u_tubes:"réactions",u_nb:"nb",
+reag:"Réactif",stock:"Solution mère (C<sub>i</sub>)",final:"Finale (C<sub>f</sub>)",add:"Ajouter un réactif",newR:"Nouveau réactif",empty:"Aucun réactif : ajoutez-en un.",a_name:"Nom du réactif",a_del:"Supprimer",a_unit:"Unité",a_val:"Valeur",
+g_samp:"Nombre de réactions",v_n:"Échantillons et témoins",v_ex:"Surplus",u_tubes:"réactions",u_nb:"réact.",
 g_tubeR:"Récapitulatif",
 how:"Comment ça marche ?",fml:"Formule et calcul",ex:"Essayer un exemple",
 how0:["Indiquez le volume réactionnel final et le volume d'ADN matrice.","Dilution : pour chaque réactif, la concentration de la solution mère (Cᵢ) et la concentration finale (C_f), ou la quantité par réaction (U, pmol, ng). Volume : saisissez directement le volume par réaction.","Le volume d'eau exempte de nucléases s'affiche aussitôt. Touchez une unité pour la changer."],
 how1:["Comptez une réaction par échantillon et par témoin (le témoin négatif reçoit de l'eau exempte de nucléases à la place de l'ADN matrice).","Ajoutez un surplus (réactions supplémentaires, en nombre ou en %) : il compense les pertes de pipetage, sinon le dernier tube risque de recevoir moins de master mix.","Le master mix est calculé pour : échantillons et témoins + surplus."],
-fm0d:"Vᵢ = C_f · V_f / Cᵢ  (ou Vᵢ = quantité / Cᵢ)\nV_eau = V_f − V_ADN − Σ Vᵢ",fm0v:"V_eau = V_f − V_ADN − Σ Vᵢ",
-fm1:"N = n + surplus  (surplus en % : N = n · (1 + s / 100))\nVolume de chaque réactif dans le mix = N · Vᵢ\nMaster mix par tube = V_f − V_ADN",g_steps:"Étapes",proto_hint:"Touchez une étape pour la cocher.",
+fm0d:"V<sub>i</sub> = C<sub>f</sub> · V<sub>f</sub> / C<sub>i</sub>   (ou V<sub>i</sub> = quantité / C<sub>i</sub>)\nV<sub>eau</sub> = V<sub>f</sub> − V<sub>ADN</sub> − Σ V<sub>i</sub>",fm0v:"V<sub>eau</sub> = V<sub>f</sub> − V<sub>ADN</sub> − Σ V<sub>i</sub>",
+fm1:"N = n + s   (surplus s en % : N = n · (1 + s / 100))\nVolume d'un réactif dans le master mix = N · V<sub>i</sub>\nMaster mix par tube = V<sub>f</sub> − V<sub>ADN</sub>\nVolume total = N · (V<sub>f</sub> − V<sub>ADN</sub>)",g_steps:"Étapes",proto_hint:"Touchez une étape pour la cocher.",
 r_water:"Eau exempte de nucléases par réaction",r_mix:"Master mix à préparer (volume total)",r_prog:"Progression",
 lg_r:"Réactifs",lg_d:"ADN",lg_w:"Eau exempte de nucléases",water:"Eau exempte de nucléases",dna:"ADN matrice à ajouter par tube",mixPT:"Master mix à distribuer par tube",tubesT:"Réactions comptées dans le master mix",tot:"Total",
-eq_w:"{t} − {d} (ADN) − {r} (réactifs)",eq_m:"{n} réactions × {v} µL de master mix",
+eq_w:"{t} − {d} µL (ADN) − {r} µL (réactifs)",eq_m:"{n} réactions × {v} µL de master mix",
 btn_copy:"Copier",btn_copied:"Copié",btn_reset:"Par défaut",btn_proto:"Protocole",btn_uncheck:"Tout décocher",
 reset_q:"Remplacer la recette par la recette par défaut ?",
 wait:"En attente de saisie",tip_wait:"Saisissez le volume réactionnel et les réactifs : le volume d'eau se calcule aussitôt.",
@@ -491,7 +523,7 @@ s2t:"Préparer le master mix",s2d:"Dans un tube stérile, pour <b>{n}</b> réact
 s3t:"Homogénéiser",s3d:"Homogénéiser doucement par pipetage (ou bref passage au vortex si le fabricant l'autorise), puis centrifuger quelques secondes.",
 s4t:"Distribuer le master mix",s4d:"Distribuer <b>{v} µL</b> de master mix dans chaque tube PCR (échantillons et témoins).",
 s5t:"Ajouter l'ADN matrice",s5d:"Ajouter <b>{v} µL</b> d'ADN matrice dans chaque tube d'échantillon. Témoin négatif : <b>{v} µL</b> d'eau exempte de nucléases à la place de l'ADN.",
-s6t:"Lancer la PCR",s6d:"Fermer les tubes, centrifuger brièvement et placer dans le thermocycleur.",
+s6t:"Lancer la PCR",s6d:"Fermer les tubes, centrifuger brièvement, puis les placer dans le thermocycleur et lancer le programme.",
 last:"(en dernier)",t_theme:"Changer le thème",t_menu:"Menu",
 foot_dev:"Design & Développement",
 cp_r:"Réaction PCR · {v} µL par réaction",cp_m:"Master mix PCR · {n} réactions",
@@ -540,7 +572,7 @@ function rowHTML(r,i){const dir=S.mode==='dir',head=`<span class="no">${i+1}</sp
 function renderR(anim){const l=$('rl');
   l.innerHTML=(S.R.length?S.R.map(rowHTML).join(''):`<div class="empty">${t('empty')}</div>`)+`<button class="add" id="addR" type="button">${IC.plus}<span>${t('add')}</span></button>`;
   if(!anim)$$('.rr',l).forEach(e=>e.style.animation='none');
-  $('rcols').innerHTML=S.mode==='dir'||!S.R.length?'':['',t('reag'),t('stock'),'',t('final'),'Vol.',''].map(x=>`<span>${x}</span>`).join('');
+  $('rcols').innerHTML=S.mode==='dir'||!S.R.length?'':['',t('reag'),t('stock'),'',t('final'),'V<sub>i</sub>',''].map(x=>`<span>${x}</span>`).join('');
   helps()}
 
 /* aide repliée (comme BioChem) : Comment ça marche ? + Formule et calcul */
@@ -548,7 +580,7 @@ const hdHTML=(f,ic,lab,body,open)=>`<div class="hd${open?' open':''}" data-f="${
 function helps(){[0,1].forEach(i=>{const h=$('hp'+i);if(!h)return;const op=[...h.querySelectorAll('.hd.open')].map(d=>d.dataset.f);
   const fm=i?t('fm1'):t(S.mode==='dir'?'fm0v':'fm0d');
   h.innerHTML=hdHTML('how','q',t('how'),`<ol>${t('how'+i).map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${i}">${t('ex')}</button>`,op.includes('how'))
-   +hdHTML('fml','sig',t('fml'),`<div class="fm">${esc(fm)}</div>`,op.includes('fml'))})}
+   +hdHTML('fml','sig',t('fml'),`<div class="fm">${fm}</div>`,op.includes('fml'))})}
 BC.addEventListener('click',e=>{const hh=e.target.closest('.hh');
   if(hh){buzz(8);const d=hh.parentNode,on=!d.classList.contains('open');d.classList.toggle('open',on);hh.setAttribute('aria-expanded',on);return}
   const ex=e.target.closest('.hx .ex');if(!ex)return;buzz(OK);
