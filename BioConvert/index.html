@@ -521,19 +521,27 @@ html:not([data-wall]) #wallBtn{display:none}
 .wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
 #wov .sheet{overflow-y:auto}
 .wbl{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;border-top:.5px solid var(--sep);font-size:16px}.wbl span{flex:none}.wbl output{flex:none;min-width:34px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
-.wbl{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:0}.wbl span{flex:1}.wbl input{flex:0 0 100%;order:3}
-/* curseur façon liquid glass : piste fine remplie, poignée en capsule qui grossit et devient verre quand on la touche */
-.wbl input{-webkit-appearance:none;appearance:none;width:100%;height:46px;margin:0;background:transparent;cursor:grab;--tw:56px;--p:0}
-.wbl input:active{cursor:grabbing}
-.wbl input::-webkit-slider-runnable-track{height:12px;border-radius:999px;background:linear-gradient(90deg,var(--acc) calc(var(--p)*(100% - var(--tw))/100 + var(--tw)/2),rgba(120,120,128,.38) 0)}
-.wbl input::-moz-range-track{height:12px;border-radius:999px;background:rgba(120,120,128,.38)}
-.wbl input::-moz-range-progress{height:12px;border-radius:999px;background:var(--acc)}
-.wbl input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:34px;margin-top:-11px;border-radius:999px;border:0;background:#fff;
-  box-shadow:inset 1px -1px 2px rgba(255,255,255,.5),inset 1px 1px 2px rgba(77,77,77,.45),inset -8px 4px 10px -6px rgba(77,77,77,.25),2px 2px 6px rgba(0,0,0,.22),3px 6px 16px -6px rgba(0,0,0,.4);
-  transition:transform .6s linear(0,.61 3.7%,1.03 7.2%,1.17 9%,1.28 11%,1.36 13%,1.4 16%,1.37 19.6%,1.32 22%,1.14 29%,1.06 33%,.99 37%,.96 42%,.95 48%,.99 63%,1 100%),background-color .25s,box-shadow .25s}
-.wbl input::-moz-range-thumb{width:var(--tw);height:34px;border-radius:999px;border:0;background:#fff;box-shadow:inset 1px 1px 2px rgba(77,77,77,.45),2px 2px 6px rgba(0,0,0,.22),3px 6px 16px -6px rgba(0,0,0,.4)}
-.wbl input:active::-webkit-slider-thumb{transform:scale(1.4,1.25);background:rgba(255,255,255,.38);box-shadow:inset 1px 1px 3px rgba(255,255,255,.9),inset -1px -1px 3px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(255,255,255,.7),0 6px 18px rgba(0,0,0,.28)}
-.wbl input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:999px}
+.wbl{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:0}.wbl span{flex:1}.wbl .lsl{flex:0 0 100%;order:3}
+/* curseur liquid glass : piste, remplissage et poignée dessinés ; l'input invisible par-dessus gère le toucher */
+.lsl{position:relative;width:100%;height:52px;container-type:inline-size;--tw:60px;--th:36px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.lsl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3;touch-action:pan-y}
+.lsl input:active{cursor:grabbing}
+.lsl .lt{position:absolute;left:0;right:0;top:50%;height:14px;translate:0 -50%;border-radius:999px;background:rgba(120,120,128,.32);box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.12);overflow:hidden}
+.lsl .lf{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*(100% - var(--tw))/100 + var(--tw)/2);border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 60%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);transition:width .09s ease-out}
+.lsl .lk{position:absolute;left:0;top:50%;width:var(--tw);height:var(--th);margin-top:calc(var(--th)/-2);border-radius:999px;pointer-events:none;z-index:2;
+  translate:calc(var(--p)/100*(100cqi - var(--tw))) 0;transition:translate .09s ease-out;
+  --sx:1;--sy:1;scale:var(--sx) var(--sy);
+  background:linear-gradient(180deg,#fff,#f1f1f6);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgba(60,60,90,.12),0 0 0 .5px rgba(0,0,0,.1),0 3px 8px rgba(0,0,0,.28),0 10px 20px -8px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%)}
+.lsl .lk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,0) 45%);opacity:.55;transition:opacity .3s}
+.lsl.on .lk{--sx:1.42;--sy:1.22;background:rgba(255,255,255,.2);
+  -webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.1);backdrop-filter:blur(3px) saturate(190%) brightness(1.1);
+  box-shadow:inset 1.5px 1.5px 3px rgba(255,255,255,.95),inset -1.5px -1.5px 3px rgba(255,255,255,.55),inset 0 0 0 .75px rgba(255,255,255,.75),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.3)}
+.lsl.on .lk::after{opacity:.9}
+.lsl:not(.on) .lk{transition:translate .09s ease-out,scale .75s linear(0,.6 4%,1.02 7%,1.17 9%,1.28 11%,1.35 13%,1.38 16%,1.34 20%,1.14 29%,1.05 33%,.99 38%,.96 42%,.95 49%,.99 63%,1 100%),box-shadow .3s,background .3s}
+.lsl.on .lk{transition:translate .09s ease-out,scale .65s linear(0,.6 4%,1.02 7%,1.17 9%,1.28 11%,1.35 13%,1.38 16%,1.34 20%,1.14 29%,1.05 33%,.99 38%,.96 42%,.95 49%,.99 63%,1 100%),box-shadow .3s,background .3s}
+.lsl:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px;border-radius:999px}
 .wsc{cursor:pointer}.wsc span{flex:1}
 .wsw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.4);position:relative;flex:none;transition:background-color .25s;cursor:pointer}
 .wsw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
@@ -1124,10 +1132,11 @@ function paint(){const im=get(KIf()),vd=get(KVf());
   $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Aucun fond choisi';$('wDef').hidden=!(im||vd)}
 function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
 function putImg(v){try{localStorage.setItem(KIf(),v);del(KVf());paint();return true}catch(e){return false}}
-function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb',v+'px');$('wBl').value=v;$('wBl').style.setProperty('--p',v/24*100);$('wBv').textContent=v;if(save)try{v?localStorage.setItem('bsWallBlur',v):localStorage.removeItem('bsWallBlur')}catch(e){}}
+function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb',v+'px');$('wBl').value=v;$('wBl').parentNode.style.setProperty('--p',v/24*100);$('wBv').textContent=Math.round(v);if(save)try{v?localStorage.setItem('bsWallBlur',v):localStorage.removeItem('bsWallBlur')}catch(e){}}
 $('wBl').addEventListener('input',e=>blur(e.target.value,1));blur(get('bsWallBlur'));
-function gblur(v,save){v=Math.max(0,Math.min(40,isNaN(+v)?16:+v));R.style.setProperty('--gb',v+'px');$('wGl').value=v;$('wGl').style.setProperty('--p',v/40*100);$('wGv').textContent=v;if(save)try{localStorage.setItem('bsWallGlass',v)}catch(e){}}
+function gblur(v,save){v=Math.max(0,Math.min(40,isNaN(+v)?16:+v));R.style.setProperty('--gb',v+'px');$('wGl').value=v;$('wGl').parentNode.style.setProperty('--p',v/40*100);$('wGv').textContent=Math.round(v);if(save)try{localStorage.setItem('bsWallGlass',v)}catch(e){}}
 $('wGl').addEventListener('input',e=>gblur(e.target.value,1));{const g=get('bsWallGlass');gblur(g===null?16:g)}
+function wire(){ document.querySelectorAll('.wbl input[type=range]').forEach(inp=>{const w=document.createElement('div');w.className='lsl';inp.parentNode.insertBefore(w,inp);   w.innerHTML='<div class="lt"><div class="lf"></div></div><div class="lk"></div>';w.append(inp);inp.step='0.1';   let last=+inp.value,dec=0;const on=v=>{w.classList.toggle('on',v);vib()};   const rel=()=>{w.classList.remove('on');w.style.removeProperty('--sx')};   inp.addEventListener('pointerdown',()=>on(true));addEventListener('pointerup',rel);addEventListener('pointercancel',rel);   inp.addEventListener('keydown',()=>w.classList.add('on'));inp.addEventListener('keyup',rel);   inp.addEventListener('input',()=>{const d=(+inp.value-last)/(+inp.max)*100;last=+inp.value;const k=w.querySelector('.lk');     if(w.classList.contains('on')){const q=Math.max(-8,Math.min(8,d*3));k.style.setProperty('--sx',1.42+Math.abs(q)*.035);k.style.setProperty('--sy',1.22-Math.abs(q)*.02);clearTimeout(dec);dec=setTimeout(()=>{k.style.removeProperty('--sx');k.style.removeProperty('--sy')},90)}})}); }
 function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
 $('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
 ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
@@ -1154,7 +1163,7 @@ function link(){const v=$('wUrl').value.trim();if(!/^https?:\/\/\S+$/i.test(v))r
 $('wGo').addEventListener('click',link);$('wUrl').addEventListener('keydown',e=>{if(e.key==='Enter')link()});
 $('wDef').addEventListener('click',()=>{del(KIf());del(KVf());vib();paint();msg("Fond retiré : choisissez une image, un GIF ou une vidéo.")});
 document.addEventListener('visibilitychange',vidState);let wasW=R.dataset.wall==='1';new MutationObserver(()=>{const w=R.dataset.wall==='1';if(w&&!wasW&&!get(KIf())&&!get(KVf()))setTimeout(()=>open(true),250);wasW=w}).observe(R,{attributes:true,attributeFilter:['data-wall']});new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
-paint()})();
+wire();blur(get('bsWallBlur'));{const g=get('bsWallGlass');gblur(g===null?16:g)}paint()})();
 </script>
 </body>
 </html>
