@@ -340,6 +340,7 @@ Cinq onglets :
 - localStorage : `pcr_state` (v2, reprend l'ancien `pcr_calc_state`), `pcr_tab`, `pcrTheme` + `pcrThemePeriod`, `bc_lang`.
 - PC ≥ 1280 px : chaque réactif sur une seule ligne de tableau (n°, nom, stock → final, volume, supprimer) avec en-têtes `#rcols` ; 1024–1279 px : réactif sur deux lignes.
 - Libellés longs : retour à la ligne (pas de « … »).
+- **Décembre 2026** : français seulement (bouton langue et textes anglais retirés) ; thème Image (`fond-ecran.js`, bouton thème Sombre → Clair → Image comme BioChem) ; **unités en listes maison** (bouton `.sel` avec `value` + `data-o`, liste en verre `.dd` clampée dans l'écran, `ddOpen`/`setSel`, événement `change` conservé ; plus aucun `<select>`) ; aide repliée « Comment ça marche ? » (+ « Essayer un exemple ») et « Formule et calcul » dans les onglets Réaction et Master mix (`helps()`, `#hp0`, `#hp1`, classes `.hd .hh .hx`) ; symboles en largeur fixe (`.lb>.sym` 44 px).
 - Cas de référence (25 µL, ADN 2 µL) : tampon 10X→1X 2,5 µL ; MgCl₂ 25→1,5 mM 1,5 µL ; dNTPs 10→0,2 mM 0,5 µL ; amorces 10→0,4 µM 1 µL ; Taq 5 U/µL→1 U 0,2 µL → **eau 16,3 µL** ; 8 + 1 tubes → **mix 207 µL** ; amorce 10 µM → 10 pmol = **1 µL**.
 
 ## BioBand (`/BioBand/`) : refait sur le moteur commun (socle CSS de BioMicro)

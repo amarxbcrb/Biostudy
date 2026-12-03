@@ -15,6 +15,7 @@
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('pcrTheme');
 document.documentElement.dataset.theme=th&&g('pcrThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
 </script>
+<script src="/fond-ecran.js"></script>
 <style>
 /* ===== 1. Jetons : palette Réglages iOS (identique à BioChem) ===== */
 #bc{--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);
@@ -75,10 +76,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-
 @media(hover:hover){.tb:hover{background:var(--fill)}.mb:hover{transform:scale(1.06)}}
 .pop{position:absolute;top:calc(100% + 10px);right:56px;padding:6px;border-radius:26px;display:none;flex-direction:column;transform-origin:top right}
 .pop.on{display:flex;animation:pop .45s var(--spring)}
-.lmenu{min-width:176px}
 @keyframes pop{from{opacity:0;transform:scale(.86) translateY(-8px)}}
-.lmenu button{position:relative;z-index:1;min-height:44px;padding:11px 16px;border-radius:999px;text-align:left;font-size:15px;font-weight:600}
-.lmenu button:hover,.lmenu button.on{background:var(--fill);color:var(--acc-tx)}
 
 /* ===== 4. Page : saisie à gauche, résultat à droite ===== */
 .shell{min-height:100dvh;max-width:1080px;margin:auto;display:flex;flex-direction:column;
@@ -113,7 +111,8 @@ transform:translateX(calc(var(--i)*100%));transition:transform .5s var(--spring)
 .vr:focus-within,.rr:focus-within{background:color-mix(in srgb,var(--grp) 94%,var(--acc))}
 .lb{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600}
 .lb{align-items:center}.lb span{line-height:1.25;overflow-wrap:anywhere}
-.sym{min-width:16px;font-family:var(--serif);font-style:italic;font-size:19px;font-weight:700;line-height:1;color:var(--acc-tx);white-space:nowrap}
+.sym{flex:none;min-width:44px;font-size:17px;font-weight:600;line-height:1;color:var(--acc-tx);white-space:nowrap}
+@media(max-width:599px){.lb>.sym{min-width:40px}.vr .val{width:84px}.vr .uc{min-width:48px;padding:0 10px}}
 .sym sub{font-size:.6em}
 .ctl{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .val{--fbg:transparent;
@@ -129,6 +128,31 @@ background:var(--fill) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2
 .sel:active{transform:scale(.97)}
 .sel:focus-visible{box-shadow:0 0 0 2px var(--acc)}
 .sel option{background:var(--grp);color:var(--tx)}
+button.sel{color:var(--tx)}
+/* liste d'unités maison (pas de liste système) */
+.dd{position:fixed;z-index:200;min-width:132px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;padding:6px;border-radius:24px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(0,0,0,.22);transform-origin:top center;animation:ddin .26s cubic-bezier(.34,1.4,.64,1) backwards}
+.dd[hidden]{display:none!important}
+@keyframes ddin{from{opacity:0;transform:scale(.9) translateY(-6px)}}
+.dd button{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-height:42px;padding:0 16px 0 12px;border-radius:999px;font-size:15px;font-weight:600;text-align:left;color:var(--tx)}
+.dd button .ic{width:16px;height:16px;color:var(--acc-tx);visibility:hidden}
+.dd button.on{color:var(--acc-tx)}.dd button.on .ic{visibility:visible}
+.dd button:hover{background:var(--fill)}
+/* aide repliée, comme BioChem */
+.hd{position:relative}
+.hlp>.hd+.hd::before{left:52px}
+.hh{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;text-align:left;font-size:16px;font-weight:500;color:var(--tx)}
+.hh>span{flex:1}
+.hh .hi{width:22px;height:22px;color:var(--acc-tx)}
+.hd[data-f=fml] .hh .hi{color:var(--c-indigo,#5856d6)}
+.hh .cv{width:15px;height:15px;color:var(--tx3);transition:transform .35s cubic-bezier(.34,1.4,.64,1)}
+.hd.open .hh .cv{transform:rotate(90deg)}
+.hx{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.32,.72,0,1),opacity .3s}
+.hd.open .hx{grid-template-rows:1fr;opacity:1}
+.hx>div{overflow:hidden;min-height:0}
+.hx>div>div{padding:0 16px 16px 50px;color:var(--tx2);font-size:15px;line-height:1.45}
+.hx ol{margin:0 0 12px;padding-left:18px}.hx li+li{margin-top:4px}
+.hx .fm{color:var(--tx);font-weight:600;white-space:pre-line}
+.hx .ex{height:36px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc-tx);font-weight:600;font-size:15px}
 /* réactifs */
 .mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:20px 4px 7px 16px}
 .mhead .gh{margin:0}
@@ -304,10 +328,8 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
   <div class="logo-c"><div class="logo">Bio<i>PCR</i></div><div class="sub" data-key="subtitle"></div></div>
   <div class="hact">
     <div class="tools glass">
-      <button class="tb" id="langBtn" data-tk="t_lang" data-ic="lang" aria-haspopup="true"></button>
       <button class="tb" id="themeBtn" data-tk="t_theme"></button>
     </div>
-    <div class="pop lmenu glass" id="lmenu"><button data-l="fr">FR · Français</button><button data-l="en">EN · English</button></div>
     <button class="mb glass" id="mb" type="button" data-menu data-tk="t_menu" data-ic="menu"></button>
   </div>
 </div></header>
@@ -327,7 +349,8 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
         <div class="mhead"><p class="gh" data-key="g_reag"></p><div class="seg" id="modeSeg"><i class="th"></i><button type="button" data-key="m_dil"></button><button type="button" data-key="m_dir"></button></div></div>
         <div class="rcols" id="rcols" aria-hidden="true"></div>
         <div class="grp" id="rl"></div>
-        <p class="gf" id="mhint"></p>
+        <p class="gh">Aide</p>
+        <div class="grp hlp" id="hp0"></div>
       </section>
 
       <!-- Master mix -->
@@ -335,9 +358,10 @@ opacity:0;translate:0 16px;pointer-events:none;transition:opacity .3s,translate 
         <p class="gh" data-key="g_samp"></p>
         <div class="grp">
           <div class="vr"><div class="lb"><span class="sym">n</span><span data-key="v_n"></span></div><div class="ctl"><input id="ns" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_n" data-ph="8"><span class="uc" data-key="u_tubes"></span></div></div>
-          <div class="vr"><div class="lb"><span class="sym">+</span><span data-key="v_ex"></span></div><div class="ctl"><input id="ex" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_ex" data-ph="1"><select id="exu" class="sel" data-al="a_unit"><option value="t"></option><option value="%">%</option></select></div></div>
+          <div class="vr"><div class="lb"><span class="sym">+</span><span data-key="v_ex"></span></div><div class="ctl"><input id="ex" class="val" type="text" inputmode="decimal" autocomplete="off" data-al="v_ex" data-ph="1"><button id="exu" class="sel" type="button" value="t" data-o="t|%" data-al="a_unit">nb</button></div></div>
         </div>
-        <p class="gf" data-key="mix_hint"></p>
+        <p class="gh">Aide</p>
+        <div class="grp hlp" id="hp1"></div>
         <p class="gh" data-key="g_tubeR"></p>
         <div class="grp" id="mixPer"></div>
       </section>
@@ -419,7 +443,10 @@ const IC=Object.fromEntries(Object.entries({
   minus:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
   reset:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   next:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  img:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+  q:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  sig:'<path d="M18 7V4H6l6 8-6 8h12v-3"/>',
+  chev:'<path d="m9 18 6-6-6-6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
   dl:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
@@ -434,10 +461,15 @@ const IC=Object.fromEntries(Object.entries({
 const T={
 fr:{subtitle:"Réaction, master mix et protocole",nav:["Réaction","Master mix","Protocole"],tabs:["Réaction PCR","Master mix","Protocole"],
 g_tube:"Réaction (un tube)",v_tot:"Volume réactionnel final",v_dna:"Volume d'ADN matrice",g_reag:"Réactifs",m_dil:"Dilution",m_dir:"Volume",
-h_dil:"Pour chaque réactif, indiquez la concentration de la solution mère (Cᵢ) et la concentration finale voulue dans la réaction (C_f), ou la quantité par réaction (U, pmol, ng). Volume à prélever par réaction : Vᵢ = C_f · V_f / Cᵢ, ou Vᵢ = quantité / Cᵢ.",h_dir:"Saisissez directement le volume de chaque réactif pour une réaction.",
+
 reag:"Réactif",stock:"C mère",final:"C finale",add:"Ajouter un réactif",newR:"Nouveau réactif",empty:"Aucun réactif : ajoutez-en un.",a_name:"Nom du réactif",a_del:"Supprimer",a_unit:"Unité",a_val:"Valeur",
-g_samp:"Nombre de réactions",v_n:"Échantillons et témoins",v_ex:"Surplus",u_tubes:"réactions",u_nb:"nb",mix_hint:"Comptez une réaction par échantillon et par témoin (le témoin négatif reçoit de l'eau exempte de nucléases à la place de l'ADN matrice). Le surplus (réactions supplémentaires, en nombre ou en %) compense les pertes de pipetage : sans lui, le dernier tube risque de recevoir moins de master mix (au labo, on parle parfois de « tube rab »). Le master mix est calculé pour : échantillons et témoins + surplus.",
-g_tubeR:"Récapitulatif",g_steps:"Étapes",proto_hint:"Touchez une étape pour la cocher.",
+g_samp:"Nombre de réactions",v_n:"Échantillons et témoins",v_ex:"Surplus",u_tubes:"réactions",u_nb:"nb",
+g_tubeR:"Récapitulatif",
+how:"Comment ça marche ?",fml:"Formule et calcul",ex:"Essayer un exemple",
+how0:["Indiquez le volume réactionnel final et le volume d'ADN matrice.","Dilution : pour chaque réactif, la concentration de la solution mère (Cᵢ) et la concentration finale (C_f), ou la quantité par réaction (U, pmol, ng). Volume : saisissez directement le volume par réaction.","Le volume d'eau exempte de nucléases s'affiche aussitôt. Touchez une unité pour la changer."],
+how1:["Comptez une réaction par échantillon et par témoin (le témoin négatif reçoit de l'eau exempte de nucléases à la place de l'ADN matrice).","Ajoutez un surplus (réactions supplémentaires, en nombre ou en %) : il compense les pertes de pipetage, sinon le dernier tube risque de recevoir moins de master mix.","Le master mix est calculé pour : échantillons et témoins + surplus."],
+fm0d:"Vᵢ = C_f · V_f / Cᵢ  (ou Vᵢ = quantité / Cᵢ)\nV_eau = V_f − V_ADN − Σ Vᵢ",fm0v:"V_eau = V_f − V_ADN − Σ Vᵢ",
+fm1:"N = n + surplus  (surplus en % : N = n · (1 + s / 100))\nVolume de chaque réactif dans le mix = N · Vᵢ\nMaster mix par tube = V_f − V_ADN",g_steps:"Étapes",proto_hint:"Touchez une étape pour la cocher.",
 r_water:"Eau exempte de nucléases par réaction",r_mix:"Master mix à préparer (volume total)",r_prog:"Progression",
 lg_r:"Réactifs",lg_d:"ADN",lg_w:"Eau exempte de nucléases",water:"Eau exempte de nucléases",dna:"ADN matrice à ajouter par tube",mixPT:"Master mix à distribuer par tube",tubesT:"Réactions comptées dans le master mix",tot:"Total",
 eq_w:"{t} − {d} (ADN) − {r} (réactifs)",eq_m:"{n} réactions × {v} µL de master mix",
@@ -460,42 +492,10 @@ s3t:"Homogénéiser",s3d:"Homogénéiser doucement par pipetage (ou bref passage
 s4t:"Distribuer le master mix",s4d:"Distribuer <b>{v} µL</b> de master mix dans chaque tube PCR (échantillons et témoins).",
 s5t:"Ajouter l'ADN matrice",s5d:"Ajouter <b>{v} µL</b> d'ADN matrice dans chaque tube d'échantillon. Témoin négatif : <b>{v} µL</b> d'eau exempte de nucléases à la place de l'ADN.",
 s6t:"Lancer la PCR",s6d:"Fermer les tubes, centrifuger brièvement et placer dans le thermocycleur.",
-last:"(en dernier)",t_lang:"Langue",t_theme:"Changer le thème",t_menu:"Menu",
+last:"(en dernier)",t_theme:"Changer le thème",t_menu:"Menu",
 foot_dev:"Design & Développement",
 cp_r:"Réaction PCR · {v} µL par réaction",cp_m:"Master mix PCR · {n} réactions",
-R:["Tampon PCR","MgCl₂","dNTP","Amorce sens (F)","Amorce antisens (R)","Taq ADN polymérase"]},
-en:{subtitle:"Reaction, master mix and protocol",nav:["Reaction","Master mix","Protocol"],tabs:["PCR reaction","Master mix","Protocol"],
-g_tube:"Reaction (one tube)",v_tot:"Final reaction volume",v_dna:"Template DNA volume",g_reag:"Reagents",m_dil:"Dilution",m_dir:"Volume",
-h_dil:"For each reagent, enter the stock concentration (Cᵢ) and the final concentration required in the reaction (C_f), or the amount per reaction (U, pmol, ng). Volume to pipette per reaction: Vᵢ = C_f · V_f / Cᵢ, or Vᵢ = amount / Cᵢ.",h_dir:"Enter the volume of each reagent for one reaction.",
-reag:"Reagent",stock:"Stock C",final:"Final C",add:"Add a reagent",newR:"New reagent",empty:"No reagents: add one.",a_name:"Reagent name",a_del:"Delete",a_unit:"Unit",a_val:"Value",
-g_samp:"Number of reactions",v_n:"Samples and controls",v_ex:"Extra",u_tubes:"reactions",u_nb:"no.",mix_hint:"Count one reaction per sample and per control (the negative control receives nuclease-free water instead of template DNA). Extra reactions, as a number or a percentage, compensate for pipetting losses so that the last tube still receives its full volume of master mix. The master mix is calculated for: samples and controls + extra reactions.",
-g_tubeR:"Summary",g_steps:"Steps",proto_hint:"Tap a step to check it off.",
-r_water:"Nuclease-free water per reaction",r_mix:"Master mix to prepare (total volume)",r_prog:"Progress",
-lg_r:"Reagents",lg_d:"DNA",lg_w:"Nuclease-free water",water:"Nuclease-free water",dna:"Template DNA to add per tube",mixPT:"Master mix to dispense per tube",tubesT:"Reactions included in the master mix",tot:"Total",
-eq_w:"{t} − {d} (DNA) − {r} (reagents)",eq_m:"{n} reactions × {v} µL of master mix",
-btn_copy:"Copy",btn_copied:"Copied",btn_reset:"Default",btn_proto:"Protocol",btn_uncheck:"Uncheck all",
-reset_q:"Replace the recipe with the default recipe?",
-wait:"Awaiting input",tip_wait:"Enter the reaction volume and the reagents: the water volume is calculated instantly.",
-e_bad:"Invalid format",tip_bad:"“{r}”: value not recognised. Write for example 10; 1.5; 2e-3.",
-e_neg:"Inadmissible value",tip_neg:"Volumes and concentrations must be positive: correct the negative value.",
-e_zero:"Calculation impossible",tip_zero:"“{r}”: the stock concentration is zero. Enter the concentration printed on the tube.",
-e_over:"Stock too dilute",tip_over:"“{r}”: the final concentration exceeds the stock concentration (C_f > Cᵢ). Check the units, or use a more concentrated stock.",
-e_full:"Tube overfilled",tip_full:"The reagents and DNA exceed the reaction volume by {v} µL. Reduce a reagent or the DNA volume, or increase the reaction volume.",
-e_vt:"Invalid volume",tip_vt:"The reaction volume must be greater than 0 µL.",
-e_ns:"Invalid number",tip_ns:"Enter a whole number of reactions (at least 1).",
-tip_ok:"Nuclease-free water brings each reaction to {v} µL.",tip_low:"{r}: {v} µL per reaction. Such a small volume is hard to pipette accurately: the relative error of the pipette increases and the amount delivered can vary between tubes. Prepare a master mix: this reagent is then pipetted once for all reactions, in a volume multiplied by the number of reactions.",
-tip_mix:"Prepare the master mix in a {t} tube and keep it on ice. Add the DNA polymerase last.",
-tip_fix:"Fix the reaction first (Reaction tab).",tip_proto:"Work on ice, with filter tips, changing tips for every reagent.",
-s1t:"Thaw",s1d:"Thaw the reagents on ice, mix them and spin down briefly. Keep the DNA polymerase in the freezer until you add it.",
-s2t:"Prepare the master mix",s2d:"In a sterile tube, for <b>{n}</b> reactions, add in this order (DNA polymerase last):",
-s3t:"Mix",s3d:"Mix gently by pipetting (or a brief vortex if the manufacturer allows it), then spin down for a few seconds.",
-s4t:"Dispense the master mix",s4d:"Dispense <b>{v} µL</b> of master mix into each PCR tube (samples and controls).",
-s5t:"Add the template DNA",s5d:"Add <b>{v} µL</b> of template DNA to each sample tube. Negative control: <b>{v} µL</b> of nuclease-free water instead of DNA.",
-s6t:"Run the PCR",s6d:"Close the tubes, spin down briefly and place them in the thermocycler.",
-last:"(last)",t_lang:"Language",t_theme:"Toggle theme",t_menu:"Menu",
-foot_dev:"Design & Development",
-cp_r:"PCR reaction · {v} µL per reaction",cp_m:"PCR master mix · {n} reactions",
-R:["PCR buffer","MgCl₂","dNTP","Forward primer (F)","Reverse primer (R)","Taq DNA polymerase"]}};
+R:["Tampon PCR","MgCl₂","dNTP","Amorce sens (F)","Amorce antisens (R)","Taq ADN polymérase"]}};
 const S={lang:'fr',dark:root.dataset.theme==='dark',tab:-1,mode:'dil',R:[],done:new Set(),res:null};
 const t=k=>T[S.lang][k],tr=(k,o)=>t(k).replace(/\{(\w)\}/g,(_,x)=>o[x]);
 
@@ -530,18 +530,52 @@ const nbs=$$('.nb');
 const segSet=(seg,i)=>{seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
 
 /* ---------- 7. Réactifs : une ligne par réactif (nom, volume calculé, stock → final) ---------- */
-const opts=(list,s)=>list.map(u=>`<option${u===s?' selected':''}>${u}</option>`).join('');
+const selB=(f,list,v)=>`<button type="button" class="sel" data-f="${f}" value="${esc(v)}" data-o="${esc(list.join('|'))}" aria-haspopup="listbox" aria-expanded="false" aria-label="${t('a_unit')}">${esc(v)}</button>`;
 const inp=(f,v,cls='val')=>`<input class="${cls}" data-f="${f}" type="text" inputmode="${f==='name'?'text':'decimal'}" autocomplete="off" spellcheck="false" value="${esc(v)}" aria-label="${t(f==='name'?'a_name':'a_val')}">`;
 function rowHTML(r,i){const dir=S.mode==='dir',head=`<span class="no">${i+1}</span>${inp('name',r.name,'nm')}`;
   if(dir)return`<div class="rr direct${isTaq(r)?' taq':''}" data-i="${i}"><div class="rh">${head}${inp('vol',r.vol)}<span class="uc">µL</span><button class="del" type="button" aria-label="${t('a_del')}">${IC.minus}</button></div></div>`;
   return`<div class="rr${isTaq(r)?' taq':''}" data-i="${i}"><div class="rh">${head}<span class="rv" id="rv${i}">-</span><button class="del" type="button" aria-label="${t('a_del')}">${IC.minus}</button></div>
-<div class="rc"><label class="cf"><small>${t('stock')}</small><span class="cx">${inp('stock',r.stock)}<select class="sel" data-f="us" aria-label="${t('a_unit')}">${opts(Object.keys(CONC),r.us)}</select></span></label>
-<span class="arr">→</span><label class="cf"><small>${t('final')}</small><span class="cx">${inp('final',r.final)}<select class="sel" data-f="uf" aria-label="${t('a_unit')}">${opts(finU(r.us),r.uf)}</select></span></label></div></div>`}
+<div class="rc"><label class="cf"><small>${t('stock')}</small><span class="cx">${inp('stock',r.stock)}${selB('us',Object.keys(CONC),r.us)}</span></label>
+<span class="arr">→</span><label class="cf"><small>${t('final')}</small><span class="cx">${inp('final',r.final)}${selB('uf',finU(r.us),r.uf)}</span></label></div></div>`}
 function renderR(anim){const l=$('rl');
   l.innerHTML=(S.R.length?S.R.map(rowHTML).join(''):`<div class="empty">${t('empty')}</div>`)+`<button class="add" id="addR" type="button">${IC.plus}<span>${t('add')}</span></button>`;
   if(!anim)$$('.rr',l).forEach(e=>e.style.animation='none');
   $('rcols').innerHTML=S.mode==='dir'||!S.R.length?'':['',t('reag'),t('stock'),'',t('final'),'Vol.',''].map(x=>`<span>${x}</span>`).join('');
-  $('mhint').textContent=t(S.mode==='dir'?'h_dir':'h_dil')}
+  helps()}
+
+/* aide repliée (comme BioChem) : Comment ça marche ? + Formule et calcul */
+const hdHTML=(f,ic,lab,body,open)=>`<div class="hd${open?' open':''}" data-f="${f}"><button type="button" class="hh" aria-expanded="${!!open}">${IC[ic].replace('class="ic"','class="ic hi"')}<span>${lab}</span>${IC.chev.replace('class="ic"','class="ic cv"')}</button><div class="hx"><div><div>${body}</div></div></div></div>`;
+function helps(){[0,1].forEach(i=>{const h=$('hp'+i);if(!h)return;const op=[...h.querySelectorAll('.hd.open')].map(d=>d.dataset.f);
+  const fm=i?t('fm1'):t(S.mode==='dir'?'fm0v':'fm0d');
+  h.innerHTML=hdHTML('how','q',t('how'),`<ol>${t('how'+i).map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${i}">${t('ex')}</button>`,op.includes('how'))
+   +hdHTML('fml','sig',t('fml'),`<div class="fm">${esc(fm)}</div>`,op.includes('fml'))})}
+BC.addEventListener('click',e=>{const hh=e.target.closest('.hh');
+  if(hh){buzz(8);const d=hh.parentNode,on=!d.classList.contains('open');d.classList.toggle('open',on);hh.setAttribute('aria-expanded',on);return}
+  const ex=e.target.closest('.hx .ex');if(!ex)return;buzz(OK);
+  if(ex.dataset.ex==='1'){$('ns').value='8';$('ex').value='1';setSel($('exu'),'t');render();return}
+  if(JSON.stringify(S.R)!==JSON.stringify(defR())&&!confirm(t('reset_q')))return;
+  S.R=defR();$('vt').value=dec('25');$('vd').value=dec('2');setMode('dil');renderR(true);render()});
+
+/* listes d'unités maison : un bouton .sel (value = unité) ouvre une liste en verre, jamais coupée par l'écran */
+const selLab=(b,v)=>b.id==='exu'?(v==='t'?t('u_nb'):v):v;
+function setSel(b,v,list){if(list)b.dataset.o=list.join('|');b.value=v;b.textContent=selLab(b,v)}
+const DDP=document.createElement('div');DDP.className='dd glass';DDP.hidden=true;DDP.setAttribute('role','listbox');document.getElementById('bc').appendChild(DDP);
+let ddB=null;
+function ddClose(){DDP.hidden=true;if(ddB)ddB.setAttribute('aria-expanded','false');ddB=null}
+function ddOpen(b){if(ddB===b)return ddClose();ddB=b;ddY=scrollY;b.setAttribute('aria-expanded','true');
+  DDP.innerHTML=b.dataset.o.split('|').map(v=>`<button type="button" role="option" data-v="${esc(v)}" class="${v===b.value?'on':''}">${IC.check}<span>${esc(selLab(b,v))}</span></button>`).join('');
+  DDP.hidden=false;DDP.style.animation='none';void DDP.offsetWidth;DDP.style.animation='';
+  const r=b.getBoundingClientRect(),vv=window.visualViewport,H=vv?vv.height:innerHeight,W=innerWidth,w=Math.max(DDP.offsetWidth,r.width),h=DDP.offsetHeight;
+  let x=Math.min(Math.max(8,r.left+r.width/2-w/2),W-w-8),y=r.bottom+6;
+  if(y+h>H-8)y=r.top-6-h>=8?r.top-6-h:Math.max(8,H-8-h);
+  DDP.style.left=x+'px';DDP.style.top=y+'px';DDP.style.transformOrigin=y<r.top?'bottom center':'top center';
+  const on=DDP.querySelector('.on');if(on)on.focus({preventScroll:true})}
+DDP.addEventListener('click',e=>{const o=e.target.closest('[data-v]');if(!o||!ddB)return;const b=ddB,v=o.dataset.v;ddClose();
+  if(v!==b.value){setSel(b,v);b.dispatchEvent(new Event('change',{bubbles:true}))}});
+document.addEventListener('click',e=>{const b=e.target.closest('button.sel');if(b&&BC.contains(b)){buzz(8);ddOpen(b);return}if(!e.target.closest('.dd'))ddClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
+let ddY=0;addEventListener('scroll',()=>{if(ddB&&Math.abs(scrollY-ddY)>40)ddClose()},{passive:true});
+addEventListener('resize',()=>ddB&&!(window.visualViewport&&document.activeElement&&document.activeElement.matches('input'))&&ddClose());
 
 /* ---------- 8. Calcul ---------- */
 /* volume d'un réactif par tube (µL) */
@@ -683,10 +717,10 @@ BC.addEventListener('input',e=>{const el=e.target;
   const row=el.closest('.rr');
   if(row&&el.dataset.f){const r=S.R[+row.dataset.i];r[el.dataset.f]=el.value;if(el.dataset.f==='name')row.classList.toggle('taq',isTaq(r))}
   if(row||TOP.includes(el.id))render()});
-BC.addEventListener('change',e=>{const el=e.target;if(!el.matches('select'))return;buzz();
+BC.addEventListener('change',e=>{const el=e.target;if(!el.matches('.sel'))return;buzz();
   const row=el.closest('.rr');
   if(row){const i=+row.dataset.i,r=S.R[i];r[el.dataset.f]=el.value;
-    if(el.dataset.f==='us'){const L=finU(r.us);if(!L.includes(r.uf))r.uf=L.includes(r.us)?r.us:L[0];row.querySelector('[data-f=uf]').innerHTML=opts(L,r.uf)}}
+    if(el.dataset.f==='us'){const L=finU(r.us);if(!L.includes(r.uf))r.uf=L.includes(r.us)?r.us:L[0];setSel(row.querySelector('[data-f=uf]'),r.uf,L)}}
   render()});
 BC.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.blur()});
 $('rl').addEventListener('click',e=>{
@@ -704,12 +738,12 @@ $('rst').addEventListener('click',()=>{if(!confirm(t('reset_q')))return;buzz(OK)
 
 /* ---------- 13. Thème, langue, installation, menu ---------- */
 const period=()=>{const h=new Date().getHours();return h>=7&&h<20?'day':'night'};
-function applyTheme(){root.dataset.theme=S.dark?'dark':'light';document.body.classList.toggle('theme-light',!S.dark);document.body.classList.toggle('theme-dark',S.dark);$('themeBtn').innerHTML=IC[S.dark?'sun':'moon'];$('metaTheme').content=S.dark?'#000000':'#f2f2f7'}
-$('themeBtn').addEventListener('click',()=>{buzz();S.dark=!S.dark;sto.s('pcrTheme',S.dark?'dark':'light');sto.s('pcrThemePeriod',period());applyTheme()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(sto.g('pcrTheme')&&sto.g('pcrThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
-const pops=id=>['lmenu'].forEach(k=>$(k).classList.toggle('on',k===id&&!$(k).classList.contains('on')));
-document.addEventListener('click',e=>{if(e.target.closest('[data-hap]'))return;if(!e.target.closest('.hact'))pops()});
-addEventListener('keydown',e=>{if(e.key==='Escape')pops()});
+S.wall=root.dataset.wall==='1';
+function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=IC[w?'moon':S.dark?'sun':'img'];$('metaTheme').content=w?'#07071a':d?'#000000':'#f2f2f7'}
+$('themeBtn').addEventListener('click',()=>{buzz();if(S.wall){S.wall=false;S.dark=true}else if(S.dark)S.dark=false;else S.wall=true;
+  sto.s('bsWall',S.wall?'1':'0');if(!S.wall){sto.s('pcrTheme',S.dark?'dark':'light');sto.s('pcrThemePeriod',period())}
+  if(!RM&&document.startViewTransition)document.startViewTransition(applyTheme);else applyTheme()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(S.wall)return;if(sto.g('pcrTheme')&&sto.g('pcrThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
 function footLang(){const f=document.querySelector('.modern-transparent-footer');if(!f)return;
   const w=document.createTreeWalker(f,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());)n.nodeValue=n.nodeValue.replace(/Design & D[ée]velop\w+/,t('foot_dev'))}
 function setLang(l){S.lang=l;sto.s('bc_lang',l);root.lang=l;
@@ -717,15 +751,12 @@ function setLang(l){S.lang=l;sto.s('bc_lang',l);root.lang=l;
   $$('[data-tk]').forEach(e=>{e.title=t(e.dataset.tk);e.setAttribute('aria-label',e.title)});
   $$('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
   $$('[data-ph]').forEach(e=>e.placeholder=dec(e.dataset.ph));
-  $('exu').options[0].textContent=t('u_nb');
-  $$('#lmenu button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  setSel($('exu'),$('exu').value);
   nbs.forEach((b,i)=>b.lastElementChild.textContent=t('nav')[i]);
   $('rtt').innerHTML=t('tabs').map(x=>`<span>${x}</span>`).join('');
   
   setBtn($('cp0'),'copy','btn_copy');setBtn($('cp1'),'copy','btn_copy');setBtn($('rst'),'reset','btn_reset');setBtn($('go2'),'next','btn_proto');setBtn($('pRst'),'reset','btn_uncheck');
-  footLang();pops();if(S.tab>=0){renderR();render()}}
-$('langBtn').addEventListener('click',()=>{buzz(8);pops('lmenu')});
-$('lmenu').addEventListener('click',e=>{const b=e.target.closest('button');if(b){buzz();setLang(b.dataset.l)}});
+  footLang();helps();if(S.tab>=0){renderR();render()}}
 $('mb').addEventListener('click',()=>{buzz();let n=0;const go=()=>typeof window.openCapsuleMenu==='function'?window.openCapsuleMenu():++n<40&&setTimeout(go,100);go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 /* reflet du verre qui suit le pointeur */
@@ -754,7 +785,7 @@ $('cp1').addEventListener('click',()=>{const o=S.res;if(!o.mok)return;
 
 /* ---------- 15. Démarrage (reprend aussi l'ancien format « pcr_calc_state ») ---------- */
 applyTheme();
-S.lang=sto.g('bc_lang')||((navigator.language||'fr').startsWith('fr')?'fr':'en');
+S.lang='fr';
 let st=null;try{st=JSON.parse(sto.g('pcr_state'))}catch(e){}
 if(!st){try{const o=JSON.parse(sto.g('pcr_calc_state'));
   if(o&&Array.isArray(o.reagentsData))st={mode:o.isDirectMode?'dir':'dil',vt:o.rxn_vol,vd:o.dna_vol,ns:o.nb_samples,ex:o.nb_rab,exu:'t',
@@ -763,7 +794,7 @@ if(st&&Array.isArray(st.R))S.R=st.R.filter(r=>r&&typeof r==='object').map(r=>{co
   return{name:String(r.name||''),stock:String(r.stock??''),us,final:String(r.final??''),uf:L.includes(r.uf)?r.uf:L.includes(us)?us:L[0],vol:String(r.vol??'')}});
 else S.R=defR();
 const D0={vt:'25',vd:'2',ns:'8',ex:'1',exu:'t'};
-TOP.forEach(k=>{const v=st&&typeof st[k]==='string'?st[k]:D0[k];if(k!=='exu'||['t','%'].includes(v))$(k).value=v});
+TOP.forEach(k=>{const v=st&&typeof st[k]==='string'?st[k]:D0[k];if(k==='exu'){if(['t','%'].includes(v))setSel($(k),v)}else $(k).value=v});
 setMode(st&&st.mode==='dir'?'dir':'dil',true);
 setLang(S.lang);
 const t0=parseInt(sto.g('pcr_tab'),10);setTab(t0>=0&&t0<TABS.length?t0:0,1);
