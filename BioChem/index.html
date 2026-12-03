@@ -14,9 +14,9 @@
 <script>
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioChemTheme');
-document.documentElement.dataset.theme=th&&g('bioChemThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';const gg=g('bsWallGlass');if(gg!==null)d.style.setProperty('--gb',(+gg||0)+'px');const b=+g('bsWallBlur')||0;if(b)d.style.setProperty('--wb',b+'px');if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
+document.documentElement.dataset.theme=th&&g('bioChemThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();
 </script>
+<script src="/fond-ecran.js"></script>
 <style>
 /* BioChem v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
    verre réservé aux commandes flottantes (en-tête, barre d'onglets, menus). Mêmes règles en clair et en sombre. */
@@ -450,7 +450,7 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
 #bc .rg{padding:calc(var(--pad) + 2px) calc(var(--pad) + 6px) 12px}
 .stage,.view{gap:24px}
 #bc .gh{margin:8px 22px -14px}
-/* ---------- PC : deux colonnes, animations au survol, thème image ---------- */
+/* ---------- PC : deux colonnes, animations au survol ---------- */
 .side{display:contents}
 .stage>.gh[data-key=help],#helps>.hp{order:5}
 @media(min-width:1024px) and (min-height:600px){
@@ -473,72 +473,9 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
   .ab:hover{transform:translateY(-2px)}.ab:active,.sel.ucap:active,.swap:active{transform:scale(.94);transition-duration:.12s}
   .fh:hover{background:rgba(127,127,127,.08)}
   .val:hover,.exp:hover{filter:brightness(1.06)}
-  @keyframes pcIn{from{transform:translateY(36px)}to{transform:none}}
-  @keyframes pcSide{from{transform:translateX(48px)}to{transform:none}}
 }
-/* thème image : un fond photo pour montrer le verre */
-html[data-wall],html[data-wall] body{background:#07071a}
-html[data-wall] .mesh{display:none!important}
-html[data-wall] #bc::before{background:var(--wall,none) center/cover no-repeat,radial-gradient(80% 60% at 85% 10%,#1b1450,transparent),radial-gradient(70% 60% at 10% 90%,#0b2350,transparent),#05050f!important;filter:blur(var(--wb,0px))!important;opacity:1!important;inset:calc(var(--wb,0px)*-2)!important;animation:wallIn 1.2s ease-out}
-html[data-wall] #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 40%,rgba(0,0,0,.28))!important}
-html[data-wall]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
-  --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
-  --g-sh:inset 0 1px 1px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.3)}
-html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(18px) saturate(200%) brightness(.92);backdrop-filter:blur(18px) saturate(200%) brightness(.92)}
-html[data-wall] header::before{background:none!important;-webkit-mask:none;mask:none}
-html[data-wall] .gh,html[data-wall] .ttl,html[data-wall] .rttl{text-shadow:0 1px 8px rgba(0,0,0,.35)}
-html[data-wall]{--acc-tx:#fff;--tx2:rgba(255,255,255,.78);--tx3:rgba(255,255,255,.5);--red:#ffb3ad}
-html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85);backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85)}
-html[data-wall] #bc :is(.num,.num *,.res,.res .val,#bSave,#bClr,#bSave *,#bClr *,.nb.on,.nb.on *){color:#fff!important}
-html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rgba(0,0,0,.35)}
-@keyframes wallIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
-/* fond d'écran personnalisé (thème Image) */
-html:not([data-wall]) #wallBtn{display:none}
-#wallBtn svg,.wr svg,#wClose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wpv{margin:4px 4px 12px;aspect-ratio:16/10;border-radius:26px;background:var(--wall,none) center/cover no-repeat,#0b0b1e;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
-.wpv span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.wl{display:flex;flex-direction:column;overflow:visible}
-.wr{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 18px;font-size:16px;color:var(--tx);text-align:left;border-radius:inherit;transition:background-color .2s}
-.wr+.wr,.wlk+.wr,.wr+.wlk{border-top:.5px solid var(--sep)}
-.wr svg{color:var(--acc-tx);flex:none}.wr:hover{background:rgba(127,127,127,.08)}
-.wd,.wd svg{color:var(--red)}
-.wlk{display:flex;gap:8px;padding:10px 12px}
-.wlk[hidden]{display:none}
-.wlk input{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sep);background:transparent;color:var(--tx);font:inherit;font-size:15px;outline:0}
-.wlk input:focus{border-color:var(--acc)}
-.wlk button{height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
-.wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
-#wov .sheet{overflow-y:auto}
-.wbl{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;border-top:.5px solid var(--sep);font-size:16px}.wbl span{flex:none}.wbl output{flex:none;min-width:34px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
-.wbl{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:0}.wbl span{flex:1}.wbl .lsl{flex:0 0 100%;order:3}
-/* curseur liquid glass : piste, remplissage et poignée dessinés ; l'input invisible par-dessus gère le toucher */
-.lsl{position:relative;width:100%;height:44px;container-type:inline-size;--tw:46px;--th:28px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.lsl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3;touch-action:pan-y}
-.lsl input:active{cursor:grabbing}
-.lsl .lt{position:absolute;left:0;right:0;top:50%;height:11px;translate:0 -50%;border-radius:999px;background:rgba(120,120,128,.32);box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.12);overflow:hidden}
-.lsl .lf{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*(100% - var(--tw))/100 + var(--tw)/2);border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 60%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);transition:width .09s ease-out}
-.lsl .lk{position:absolute;left:0;top:50%;width:var(--tw);height:var(--th);margin-top:calc(var(--th)/-2);border-radius:999px;pointer-events:none;z-index:2;
-  translate:calc(var(--p)/100*(100cqi - var(--tw))) 0;transition:translate .09s ease-out;
-  --sx:1;--sy:1;scale:var(--sx) var(--sy);
-  background:linear-gradient(180deg,#fff,#f1f1f6);
-  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgba(60,60,90,.12),0 0 0 .5px rgba(0,0,0,.1),0 3px 8px rgba(0,0,0,.28),0 10px 20px -8px rgba(0,0,0,.35);
-  -webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%)}
-.lsl .lk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,0) 45%);opacity:.55;transition:opacity .3s}
-.lsl.on .lk{--sx:1.32;--sy:1.16;background:rgba(255,255,255,.2);
-  -webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.1);backdrop-filter:blur(3px) saturate(190%) brightness(1.1);
-  box-shadow:inset 1.5px 1.5px 3px rgba(255,255,255,.95),inset -1.5px -1.5px 3px rgba(255,255,255,.55),inset 0 0 0 .75px rgba(255,255,255,.75),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.3)}
-.lsl.on .lk::after{opacity:.9}
-.lsl:not(.on) .lk{transition:translate .09s ease-out,scale .75s linear(0,.6 4%,1.02 7%,1.17 9%,1.28 11%,1.35 13%,1.38 16%,1.34 20%,1.14 29%,1.05 33%,.99 38%,.96 42%,.95 49%,.99 63%,1 100%),box-shadow .3s,background .3s}
-.lsl.on .lk{transition:translate .09s ease-out,scale .65s linear(0,.6 4%,1.02 7%,1.17 9%,1.28 11%,1.35 13%,1.38 16%,1.34 20%,1.14 29%,1.05 33%,.99 38%,.96 42%,.95 49%,.99 63%,1 100%),box-shadow .3s,background .3s}
-.lsl:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:3px;border-radius:999px}
-.wsc{cursor:pointer}.wsc span{flex:1}
-.wsw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.4);position:relative;flex:none;transition:background-color .25s;cursor:pointer}
-.wsw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
-.wsw:checked{background:var(--acc)}.wsw:checked::after{transform:translateX(20px)}
+/* historique : résultats séparés par des filets, sans capsule */
 #bc #hl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}#bc #hl::before,#bc #hl::after{display:none}
-.wvid{position:fixed;inset:calc(var(--wb,0px)*-2);width:calc(100% + var(--wb,0px)*4);height:calc(100% + var(--wb,0px)*4);filter:blur(var(--wb,0px));object-fit:cover;z-index:0;pointer-events:none}
-html:not([data-wall]) .wvid{display:none}
-.wpvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -550,7 +487,6 @@ html:not([data-wall]) .wvid{display:none}
   <div class="hact">
     <div class="tools gl">
       <button class="tb" id="histBtn" type="button" data-tk="t_hist" data-ic="hist"><i id="badge" class="badge"></i></button>
-      <button class="tb" id="wallBtn" type="button" title="Fond d'écran" aria-label="Fond d'écran"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></button>
       <button class="tb" id="themeBtn" type="button" data-tk="t_theme"></button>
     </div>
     <button class="mb gl" id="mb" type="button" data-menu data-tk="t_menu" data-ic="menu"></button>
@@ -589,21 +525,6 @@ html:not([data-wall]) .wvid{display:none}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="sheet gl">
   <div class="oh"><span class="ot" id="hT" data-key="hist_title"></span><button class="x" id="hClose" type="button" data-ic="close" data-tk="t_close"></button></div>
   <div class="hl" id="hl"></div><button class="clr" id="hClr" type="button" data-key="hist_clear"></button>
-</div></div>
-<div class="ov" id="wov" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="sheet gl">
-  <div class="oh"><span class="ot" id="wT">Fond d'écran</span><button class="x" id="wClose" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-  <div class="wpv" id="wPv"><span id="wTag">Aucun fond choisi</span></div>
-  <div class="hl wl">
-    <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
-    <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
-    <div class="wbl"><span>Flou de l'image</span><input type="range" id="wBl" min="0" max="24" step="1" value="0" aria-label="Flou de l'image"><output id="wBv">0</output></div>
-    <div class="wbl"><span>Flou du verre</span><input type="range" id="wGl" min="0" max="40" step="1" value="16" aria-label="Flou du verre"><output id="wGv">16</output></div>
-    <label class="wr wsc" for="wOwn"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Seulement pour cet outil</span><input type="checkbox" id="wOwn" class="wsw"></label>
-    <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
-    <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Retirer mon fond</span></button>
-  </div>
-  <p class="wmsg" id="wMsg" role="status">Votre image reste enregistrée dans ce navigateur, sur cet appareil.</p>
-  <input type="file" id="wIn" accept="image/jpeg,image/png,image/webp" hidden>
 </div></div>
 <div class="upop gl" id="upop" hidden></div>
 </div>
@@ -1120,55 +1041,5 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
 })();
 </script>
 <script src="/menu-flottant.js"></script>
-<script>
-/* fond d'écran personnalisé : image de l'appareil, ou lien d'une image, d'un GIF ou d'une vidéo ; gardé dans ce navigateur (clés bsWallImg, bsWallVid) */
-(()=>{const $=i=>document.getElementById(i),R=document.documentElement,T=location.pathname.split('/')[1]||'',OW='bsWallOwn:'+T,ov=$('wov');
-const own=()=>get(OW)==='1',KIf=()=>own()?'bsWallImg:'+T:'bsWallImg',KVf=()=>own()?'bsWallVid:'+T:'bsWallVid';
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
-const vib=()=>{try{window.bsBuzz?bsBuzz(8):navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-const mkVid=(src,cls)=>{const v=document.createElement('video');v.className=cls;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=src;return v};
-let bgV=null;
-function vidState(){if(!bgV)return;const on=R.dataset.wall==='1'&&!document.hidden;on?bgV.play().catch(()=>{}):bgV.pause()}
-function paint(){const im=get(KIf()),vd=get(KVf());
-  if(im&&!vd)R.style.setProperty('--wall',`url("${im.replace(/"/g,'%22')}")`);else R.style.removeProperty('--wall');
-  if(vd){if(!bgV||bgV.getAttribute('src')!==vd){bgV&&bgV.remove();bgV=mkVid(vd,'wvid');$('bc').prepend(bgV)}}else if(bgV){bgV.remove();bgV=null}
-  R.classList.toggle('wv',!!vd);vidState();
-  const pv=$('wPv'),old=pv.querySelector('video');if(old)old.remove();if(vd)pv.prepend(mkVid(vd,'wpvv'));pv.querySelector('video')?.play().catch(()=>{});
-  $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Aucun fond choisi';$('wDef').hidden=!(im||vd)}
-function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
-function putImg(v){try{localStorage.setItem(KIf(),v);del(KVf());paint();return true}catch(e){return false}}
-function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb',v+'px');$('wBl').value=v;$('wBl').parentNode.style.setProperty('--p',v/24*100);$('wBv').textContent=Math.round(v);if(save)try{v?localStorage.setItem('bsWallBlur',v):localStorage.removeItem('bsWallBlur')}catch(e){}}
-$('wBl').addEventListener('input',e=>blur(e.target.value,1));blur(get('bsWallBlur'));
-function gblur(v,save){v=Math.max(0,Math.min(40,isNaN(+v)?16:+v));R.style.setProperty('--gb',v+'px');$('wGl').value=v;$('wGl').parentNode.style.setProperty('--p',v/40*100);$('wGv').textContent=Math.round(v);if(save)try{localStorage.setItem('bsWallGlass',v)}catch(e){}}
-$('wGl').addEventListener('input',e=>gblur(e.target.value,1));{const g=get('bsWallGlass');gblur(g===null?16:g)}
-function wire(){ document.querySelectorAll('.wbl input[type=range]').forEach(inp=>{const w=document.createElement('div');w.className='lsl';inp.parentNode.insertBefore(w,inp);   w.innerHTML='<div class="lt"><div class="lf"></div></div><div class="lk"></div>';w.append(inp);inp.step='0.1';   let last=+inp.value,dec=0;const on=v=>{w.classList.toggle('on',v);vib()};   const rel=()=>{w.classList.remove('on');w.style.removeProperty('--sx')};   inp.addEventListener('pointerdown',()=>on(true));addEventListener('pointerup',rel);addEventListener('pointercancel',rel);   inp.addEventListener('keydown',()=>w.classList.add('on'));inp.addEventListener('keyup',rel);   inp.addEventListener('input',()=>{const d=(+inp.value-last)/(+inp.max)*100;last=+inp.value;const k=w.querySelector('.lk');     if(w.classList.contains('on')){const q=Math.max(-8,Math.min(8,d*3));k.style.setProperty('--sx',1.32+Math.abs(q)*.035);k.style.setProperty('--sy',1.22-Math.abs(q)*.02);clearTimeout(dec);dec=setTimeout(()=>{k.style.removeProperty('--sx');k.style.removeProperty('--sy')},90)}})}); }
-function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
-$('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
-ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))open(false)});
-$('wOwn').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem(OW,'1'):localStorage.removeItem(OW)}catch(x){}vib();paint();msg(e.target.checked?(get(KIf())||get(KVf())?'Cet outil a son propre fond.':"Cet outil aura son propre fond : choisissez-le ci-dessous."):'Cet outil utilise le fond commun à tous les outils.')});
-$('wFile').addEventListener('click',()=>$('wIn').click());
-$('wLinkB').addEventListener('click',()=>{const l=$('wLk');l.hidden=!l.hidden;if(!l.hidden)$('wUrl').focus()});
-$('wIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  if(!/^image\//.test(f.type))return msg("Ce fichier n'est pas une image : choisissez un JPG, PNG ou WebP.",1);
-  msg('Préparation de l’image…');const u=URL.createObjectURL(f),im=new Image();
-  im.onload=()=>{URL.revokeObjectURL(u);for(const [mx,q] of [[2000,.86],[1600,.8],[1200,.72],[900,.66]]){
-      const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
-      c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(putImg(c.toDataURL('image/jpeg',q))){vib();return msg('Image appliquée.')}}
-    msg("Image trop lourde pour ce navigateur : essayez une image plus petite.",1)};
-  im.onerror=()=>{URL.revokeObjectURL(u);msg("Impossible de lire cette image : essayez un autre fichier (JPG, PNG ou WebP).",1)};im.src=u});
-function done(){vib();$('wUrl').value='';$('wLk').hidden=true}
-function tryVid(v,fail){const t=mkVid(v,'');let ok=0;const to=setTimeout(()=>{if(!ok)fail()},15000);
-  t.onloadeddata=()=>{ok=1;clearTimeout(to);try{localStorage.setItem(KVf(),v);del(KIf())}catch(e){}paint();msg('Vidéo appliquée (sans le son).');done();t.removeAttribute('src');t.load()};
-  t.onerror=()=>{clearTimeout(to);if(!ok)fail()}}
-function tryImg(v,fail){const im=new Image();im.onload=()=>{putImg(v);msg(/\.gif(\?|#|$)/i.test(v)?'GIF appliqué.':'Image appliquée.');done()};im.onerror=fail;im.src=v}
-function link(){const v=$('wUrl').value.trim();if(!/^https?:\/\/\S+$/i.test(v))return msg("Lien invalide : collez une adresse qui commence par https://",1);
-  const bad=()=>msg("Ce lien ne mène pas à une image, un GIF ou une vidéo : copiez l'adresse du fichier lui-même (clic droit › Copier l'adresse de l'image ou de la vidéo).",1);
-  msg('Chargement…');/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(v)?tryVid(v,()=>tryImg(v,bad)):tryImg(v,()=>tryVid(v,bad))}
-$('wGo').addEventListener('click',link);$('wUrl').addEventListener('keydown',e=>{if(e.key==='Enter')link()});
-$('wDef').addEventListener('click',()=>{del(KIf());del(KVf());vib();paint();msg("Fond retiré : choisissez une image, un GIF ou une vidéo.")});
-document.addEventListener('visibilitychange',vidState);let wasW=R.dataset.wall==='1';new MutationObserver(()=>{const w=R.dataset.wall==='1';if(w&&!wasW&&!get(KIf())&&!get(KVf()))setTimeout(()=>open(true),250);wasW=w}).observe(R,{attributes:true,attributeFilter:['data-wall']});new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
-wire();blur(get('bsWallBlur'));{const g=get('bsWallGlass');gblur(g===null?16:g)}paint()})();
-</script>
 </body>
 </html>

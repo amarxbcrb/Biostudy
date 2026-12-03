@@ -16,6 +16,7 @@
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioDiluTheme');
 document.documentElement.dataset.theme=th&&g('bioDiluThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
 </script>
+<script src="/fond-ecran.js"></script>
 <style>
 /* ===== 1. Jetons : palette Réglages iOS (clair #f2f2f7 / groupes blancs ; sombre noir / groupes #1c1c1e) ===== */
 #bc{--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);
@@ -281,7 +282,6 @@ padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bot
 #ru .sel{height:48px;font-size:24px}
 #bc .shell>footer{margin-top:32px!important}}
 @media(min-width:1024px) and (min-height:600px) and (max-width:1279px){.sub{display:none}.nb{flex-direction:column;gap:2px;font-size:11.5px}.nb .ic{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#bc *,#bc ::before,#bc ::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== 9. BioDilu : options, étapes à la demande, schéma animé ===== */
 .inputs>.seg#fmtSeg{margin-bottom:4px}
@@ -442,7 +442,7 @@ background:color-mix(in srgb,var(--c-orange) calc(var(--o,1)*100%),color-mix(in 
 const $=id=>document.getElementById(id),BC=$('bc'),root=document.documentElement;
 const $$=(s,c=BC)=>[...c.querySelectorAll(s)];
 const sto={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 /* retour haptique : vibration courte (Android), sinon interrupteur natif caché (iPhone, iOS 18+) */
@@ -474,6 +474,7 @@ const IC=Object.fromEntries(Object.entries({
   hist:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  img:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
   dl:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
@@ -1018,9 +1019,12 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){upClose();hist(false)}});
 
 /* ---------- 13. Thème, menu ---------- */
 const period=()=>{const h=new Date().getHours();return h>=7&&h<20?'day':'night'};
-function applyTheme(){root.dataset.theme=S.dark?'dark':'light';document.body.classList.toggle('theme-light',!S.dark);document.body.classList.toggle('theme-dark',S.dark);$('themeBtn').innerHTML=IC[S.dark?'sun':'moon'];$('metaTheme').content=S.dark?'#000000':'#f2f2f7'}
-$('themeBtn').addEventListener('click',()=>{buzz();S.dark=!S.dark;sto.s('bioDiluTheme',S.dark?'dark':'light');sto.s('bioDiluThemePeriod',period());applyTheme()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(sto.g('bioDiluTheme')&&sto.g('bioDiluThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
+/* thème : Sombre → Clair → Image (fond choisi par l'utilisateur, /fond-ecran.js) → Sombre */
+S.wall=root.dataset.wall==='1';
+function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=IC[w?'moon':S.dark?'sun':'img'];$('metaTheme').content=d?'#000000':'#f2f2f7'}
+$('themeBtn').addEventListener('click',()=>{buzz();if(S.wall){S.wall=false;S.dark=true}else if(S.dark)S.dark=false;else S.wall=true;
+  sto.s('bsWall',S.wall?'1':'0');if(!S.wall){sto.s('bioDiluTheme',S.dark?'dark':'light');sto.s('bioDiluThemePeriod',period())}applyTheme()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(S.wall)return;if(sto.g('bioDiluTheme')&&sto.g('bioDiluThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
 function texts(){
   $$('[data-key]').forEach(e=>e.textContent=t(e.dataset.key));
   $$('[data-tk]').forEach(e=>{e.title=t(e.dataset.tk);e.setAttribute('aria-label',e.title)});

@@ -16,6 +16,7 @@
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioBandTheme');
 document.documentElement.dataset.theme=th&&g('bioBandThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
 </script>
+<script src="/fond-ecran.js"></script>
 <style>
 /* ===== 1. Jetons : palette Réglages iOS (clair #f2f2f7 / groupes blancs ; sombre noir / groupes #1c1c1e) ===== */
 #bc{--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.45,.64,1);
@@ -277,7 +278,6 @@ padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bot
 #ru .sel{height:48px;font-size:24px}
 #bc .shell>footer{margin-top:32px!important}}
 @media(min-width:1024px) and (min-height:600px) and (max-width:1279px){.sub{display:none}.nb{flex-direction:column;gap:2px;font-size:11.5px}.nb .ic{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#bc *,#bc ::before,#bc ::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== 9. BioBand : gel, réglages en capsules, échantillons, marqueur, courbe ===== */
 #bc{--acc:var(--c-blue)}#bc[data-tab="1"]{--acc:var(--c-purple)}#bc[data-tab="2"]{--acc:var(--c-orange)}
@@ -518,7 +518,7 @@ padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bot
 const $=id=>document.getElementById(id),BC=$('bc'),root=document.documentElement;
 const $$=(s,c=BC)=>[...c.querySelectorAll(s)];
 const sto={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 /* retour haptique : vibration courte (Android), sinon interrupteur natif caché (iPhone, iOS 18+) */
@@ -537,6 +537,7 @@ const IC={
   ruler:'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
   bulb:'<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  img:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
   menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
   play:'<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
@@ -895,9 +896,12 @@ if(!window.LiquidGlass){nbs.forEach((b,i)=>b.addEventListener('click',()=>setTab
 
 /* ---------- 13. Thème, menu, verre ---------- */
 const period=()=>{const h=new Date().getHours();return h>=7&&h<20?'day':'night'};
-function applyTheme(){root.dataset.theme=S.dark?'dark':'light';document.body.classList.toggle('theme-light',!S.dark);document.body.classList.toggle('theme-dark',S.dark);$('themeBtn').innerHTML=ic(S.dark?'sun':'moon');$('metaTheme').content=S.dark?'#000000':'#f2f2f7'}
-$('themeBtn').addEventListener('click',()=>{buzz();S.dark=!S.dark;sto.s('bioBandTheme',S.dark?'dark':'light');sto.s('bioBandThemePeriod',period());applyTheme()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(sto.g('bioBandTheme')&&sto.g('bioBandThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
+/* thème : Sombre → Clair → Image (fond choisi par l'utilisateur, /fond-ecran.js) → Sombre */
+S.wall=root.dataset.wall==='1';
+function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=ic(w?'moon':S.dark?'sun':'img');$('metaTheme').content=d?'#000000':'#f2f2f7'}
+$('themeBtn').addEventListener('click',()=>{buzz();if(S.wall){S.wall=false;S.dark=true}else if(S.dark)S.dark=false;else S.wall=true;
+  sto.s('bsWall',S.wall?'1':'0');if(!S.wall){sto.s('bioBandTheme',S.dark?'dark':'light');sto.s('bioBandThemePeriod',period())}applyTheme()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(S.wall)return;if(sto.g('bioBandTheme')&&sto.g('bioBandThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
 $('mb').addEventListener('click',()=>{buzz();let n=0;const go=()=>typeof window.openCapsuleMenu==='function'?window.openCapsuleMenu():++n<40&&setTimeout(go,100);go()});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 $$('.tools,.mb,.nav-in').forEach(b=>{
