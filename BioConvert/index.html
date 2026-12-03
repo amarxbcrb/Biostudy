@@ -485,6 +485,11 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
 }
 /* historique : résultats séparés par des filets, sans capsule */
 #bc #hl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}#bc #hl::before,#bc #hl::after{display:none}
+
+/* alignement : symboles de largeur fixe (libellés alignés), champs plus étroits sur téléphone (libellés sur une ligne) */
+#bc .lb>.sym{min-width:40px;justify-content:flex-start}
+@media(max-width:599px){#bc .val{width:100px}#bc .ctl.sci .val{width:64px}#bc .lb{gap:8px;min-width:96px}#bc .lb>.sym{min-width:36px}#bc .vr{gap:8px}#bc .ctl{gap:6px}#bc .ctl.sci .exp{width:44px;padding:0 4px}#bc .ctl.sci .val{width:56px;padding:0 8px}}
+@media(max-width:389px){#bc .val{width:84px}#bc .ctl.sci .val{width:54px}}
 </style>
 </head>
 <body>

@@ -578,6 +578,11 @@ background:color-mix(in srgb,var(--c-orange) calc(var(--o,1)*100%),color-mix(in 
   #mHow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}#mSchW:not([hidden])+#mHow{border-top:.5px solid var(--sep)}#mSchW+#mHow .hs:first-child{border-top:0}
   .hs{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.hs+.hs::before{top:14px;bottom:14px;left:0;right:auto;width:.5px;height:auto}.hv{flex:0 0 auto;width:100%;justify-content:flex-start}
 }
+
+/* alignement : symboles de largeur fixe (libellés alignés), champs plus étroits sur téléphone (libellés sur une ligne) */
+#bc .lb>.sym{min-width:40px;justify-content:flex-start}
+@media(max-width:599px){#bc .val{width:100px}#bc .ctl.sci .val{width:64px}#bc .lb{gap:8px;min-width:96px}#bc .lb>.sym{min-width:36px}#bc .vr{gap:8px}#bc .ctl{gap:6px}#bc .ctl.sci .exp{width:44px;padding:0 4px}#bc .ctl.sci .val{width:56px;padding:0 8px}}
+@media(max-width:389px){#bc .val{width:84px}#bc .ctl.sci .val{width:54px}}
 </style>
 </head>
 <body>

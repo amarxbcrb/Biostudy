@@ -36,6 +36,10 @@ html[data-wall] #bc :is(.card,.fgrp,.acts,.hl,.gl,.glass,.grp,.rg,.cta,.fold,.re
 html[data-wall] #bc :is(.card,.fgrp,.grp,.rg,.cta,.results) :is(.acts,.fold,.o,.fgrp,.grp,.rg,.cta,.card){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-wall] #bc :is(.grp,.rg,.cta,.fold,.results):not(.card){background:rgba(255,255,255,.08)!important}
 html[data-wall] #bc :is(.sel,.ucap,.dd,.uc):not(.gl){background:rgba(255,255,255,.14)!important;color:#fff}
+/* .dd = décimales du résultat (pas une capsule) ; pas de fond pour un bloc posé dans une carte */
+html[data-wall] #bc .num .dd{background:none!important}
+html[data-wall] #bc .sym{color:color-mix(in srgb,var(--sc) 50%,#fff)!important}
+html[data-wall] #bc :is(.card,.results,.grp,.fgrp) :is(.grp,.rg,.cta,.fold){background:none!important}
 html[data-wall] header::before{background:none!important;-webkit-mask:none;mask:none}
 html[data-wall] #bc :is(.gh,.ttl,.rttl,h1){text-shadow:0 1px 8px rgba(0,0,0,.35)}
 html[data-wall] #bc :is(.num,.num *,.res,.res .val,#bSave,#bClr,#bSave *,#bClr *,.nb.on,.nb.on *){color:#fff!important}
