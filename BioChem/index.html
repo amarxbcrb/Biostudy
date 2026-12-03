@@ -343,7 +343,6 @@ html #bc .cvc .vr{flex-direction:column;align-items:stretch;gap:8px;padding:16px
 /* thème : fondu de 0,5 s ; onglets : glissé doux */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 body,.tb,.mb,.nb,.val,.exp,.sel.ucap,.ab,.fh,.ttl h1,.eqln{transition:color .4s ease,background-color .4s ease,box-shadow .4s ease}
-.view.on{animation:vIn .8s cubic-bezier(.22,1,.36,1)}
 @keyframes vIn{from{transform:translateY(24px)}to{transform:none}}
 .sl{transition:translate .5s cubic-bezier(.32,.72,0,1),width .5s cubic-bezier(.32,.72,0,1),background-color .4s}
 
@@ -474,8 +473,6 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
   .ab:hover{transform:translateY(-2px)}.ab:active,.sel.ucap:active,.swap:active{transform:scale(.94);transition-duration:.12s}
   .fh:hover{background:rgba(127,127,127,.08)}
   .val:hover,.exp:hover{filter:brightness(1.06)}
-  .view.on{animation:pcIn .9s cubic-bezier(.22,1,.36,1)}
-  .stage>.side{animation:pcSide 1s .15s cubic-bezier(.22,1,.36,1) backwards}
   @keyframes pcIn{from{transform:translateY(36px)}to{transform:none}}
   @keyframes pcSide{from{transform:translateX(48px)}to{transform:none}}
 }
@@ -899,9 +896,9 @@ function setTab(i){
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
   if(!dir){if(old<0&&!RM){const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
-    els.forEach((e,k)=>anim(e,[{transform:'translateY(60px) scale(.94)'},{transform:'none'}],{duration:1000,delay:80+k*110,easing:EZO,fill:'backwards'},'tab'))}return}
+    els.forEach((e,k)=>anim(e,[{transform:'translateY(28px)'},{transform:'none'}],{duration:900,delay:40+k*60,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'},'tab'))}return}
   const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
-  els.forEach((e,k)=>anim(e,[{transform:`translateX(${dir*70}px) scale(.94)`},{transform:'none'}],{duration:820,delay:Math.min(k,6)*90,easing:EZO,fill:'backwards'},'tab'))}
+  els.forEach((e,k)=>anim(e,[{transform:`translateX(${dir*Math.min(96,innerWidth*.22)}px)`},{transform:'none'}],{duration:640,delay:Math.min(k,5)*28,easing:'cubic-bezier(.32,.72,0,1)',fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
 if(!window.LiquidGlass){nbs.forEach((b,i)=>b.addEventListener('click',()=>setTab(i)));addEventListener('resize',()=>navCtl.select(S.tab))}
