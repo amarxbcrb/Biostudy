@@ -32,6 +32,8 @@ html[data-wall]{--acc-tx:#fff;--tx2:rgba(255,255,255,.78);--tx3:rgba(255,255,255
   --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
   --g-sh:inset 0 1px 1px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.3)}
 html[data-wall] #bc :is(.card,.fgrp,.acts,.hl,.gl,.glass,.grp,.rg,.cta,.fold,.results){-webkit-backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85)!important;backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85)!important}
+/* pas de flou dans un élément déjà flouté : sinon des rectangles de teinte différente apparaissent derrière (boutons, icônes, aide) */
+html[data-wall] #bc :is(.card,.fgrp,.grp,.rg,.cta,.results) :is(.acts,.fold,.o,.fgrp,.grp,.rg,.cta,.card){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 html[data-wall] #bc :is(.grp,.rg,.cta,.fold,.results):not(.card){background:rgba(255,255,255,.08)!important}
 html[data-wall] #bc :is(.sel,.ucap,.dd,.uc):not(.gl){background:rgba(255,255,255,.14)!important;color:#fff}
 html[data-wall] header::before{background:none!important;-webkit-mask:none;mask:none}
