@@ -15,7 +15,7 @@
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioChemTheme');
 document.documentElement.dataset.theme=th&&g('bioChemThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(g('bsWall')==='1'){const d=document.documentElement,w=g('bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
+if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
 </script>
 <style>
 /* BioChem v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
@@ -512,6 +512,10 @@ html:not([data-wall]) #wallBtn{display:none}
 .wlk button{height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
 .wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
 #wov .sheet{overflow-y:auto}
+.wsc{cursor:pointer}.wsc span{flex:1}
+.wsw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.4);position:relative;flex:none;transition:background-color .25s;cursor:pointer}
+.wsw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .3s cubic-bezier(.34,1.4,.64,1)}
+.wsw:checked{background:var(--acc)}.wsw:checked::after{transform:translateX(20px)}
 #bc #hl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}#bc #hl::before,#bc #hl::after{display:none}
 .wvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 html:not([data-wall]) .wvid{display:none}
@@ -573,6 +577,7 @@ html:not([data-wall]) .wvid{display:none}
   <div class="hl wl">
     <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
     <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
+    <label class="wr wsc" for="wOwn"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Seulement pour cet outil</span><input type="checkbox" id="wOwn" class="wsw"></label>
     <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
     <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Retirer mon fond</span></button>
   </div>
@@ -1096,24 +1101,26 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
 <script src="/menu-flottant.js"></script>
 <script>
 /* fond d'écran personnalisé : image de l'appareil, ou lien d'une image, d'un GIF ou d'une vidéo ; gardé dans ce navigateur (clés bsWallImg, bsWallVid) */
-(()=>{const $=i=>document.getElementById(i),R=document.documentElement,KI='bsWallImg',KV='bsWallVid',ov=$('wov');
+(()=>{const $=i=>document.getElementById(i),R=document.documentElement,T=location.pathname.split('/')[1]||'',OW='bsWallOwn:'+T,ov=$('wov');
+const own=()=>get(OW)==='1',KIf=()=>own()?'bsWallImg:'+T:'bsWallImg',KVf=()=>own()?'bsWallVid:'+T:'bsWallVid';
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
 const vib=()=>{try{window.bsBuzz?bsBuzz(8):navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 const mkVid=(src,cls)=>{const v=document.createElement('video');v.className=cls;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=src;return v};
 let bgV=null;
 function vidState(){if(!bgV)return;const on=R.dataset.wall==='1'&&!document.hidden;on?bgV.play().catch(()=>{}):bgV.pause()}
-function paint(){const im=get(KI),vd=get(KV);
+function paint(){const im=get(KIf()),vd=get(KVf());
   if(im&&!vd)R.style.setProperty('--wall',`url("${im.replace(/"/g,'%22')}")`);else R.style.removeProperty('--wall');
   if(vd){if(!bgV||bgV.getAttribute('src')!==vd){bgV&&bgV.remove();bgV=mkVid(vd,'wvid');$('bc').prepend(bgV)}}else if(bgV){bgV.remove();bgV=null}
   R.classList.toggle('wv',!!vd);vidState();
   const pv=$('wPv'),old=pv.querySelector('video');if(old)old.remove();if(vd)pv.prepend(mkVid(vd,'wpvv'));pv.querySelector('video')?.play().catch(()=>{});
   $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Aucun fond choisi';$('wDef').hidden=!(im||vd)}
 function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
-function putImg(v){try{localStorage.setItem(KI,v);del(KV);paint();return true}catch(e){return false}}
-function open(on){ov.classList.toggle('on',on);vib();if(on){paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
+function putImg(v){try{localStorage.setItem(KIf(),v);del(KVf());paint();return true}catch(e){return false}}
+function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
 $('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
 ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))open(false)});
+$('wOwn').addEventListener('change',e=>{try{e.target.checked?localStorage.setItem(OW,'1'):localStorage.removeItem(OW)}catch(x){}vib();paint();msg(e.target.checked?(get(KIf())||get(KVf())?'Cet outil a son propre fond.':"Cet outil aura son propre fond : choisissez-le ci-dessous."):'Cet outil utilise le fond commun à tous les outils.')});
 $('wFile').addEventListener('click',()=>$('wIn').click());
 $('wLinkB').addEventListener('click',()=>{const l=$('wLk');l.hidden=!l.hidden;if(!l.hidden)$('wUrl').focus()});
 $('wIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -1126,15 +1133,15 @@ $('wIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value=
   im.onerror=()=>{URL.revokeObjectURL(u);msg("Impossible de lire cette image : essayez un autre fichier (JPG, PNG ou WebP).",1)};im.src=u});
 function done(){vib();$('wUrl').value='';$('wLk').hidden=true}
 function tryVid(v,fail){const t=mkVid(v,'');let ok=0;const to=setTimeout(()=>{if(!ok)fail()},15000);
-  t.onloadeddata=()=>{ok=1;clearTimeout(to);try{localStorage.setItem(KV,v);del(KI)}catch(e){}paint();msg('Vidéo appliquée (sans le son).');done();t.removeAttribute('src');t.load()};
+  t.onloadeddata=()=>{ok=1;clearTimeout(to);try{localStorage.setItem(KVf(),v);del(KIf())}catch(e){}paint();msg('Vidéo appliquée (sans le son).');done();t.removeAttribute('src');t.load()};
   t.onerror=()=>{clearTimeout(to);if(!ok)fail()}}
 function tryImg(v,fail){const im=new Image();im.onload=()=>{putImg(v);msg(/\.gif(\?|#|$)/i.test(v)?'GIF appliqué.':'Image appliquée.');done()};im.onerror=fail;im.src=v}
 function link(){const v=$('wUrl').value.trim();if(!/^https?:\/\/\S+$/i.test(v))return msg("Lien invalide : collez une adresse qui commence par https://",1);
   const bad=()=>msg("Ce lien ne mène pas à une image, un GIF ou une vidéo : copiez l'adresse du fichier lui-même (clic droit › Copier l'adresse de l'image ou de la vidéo).",1);
   msg('Chargement…');/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(v)?tryVid(v,()=>tryImg(v,bad)):tryImg(v,()=>tryVid(v,bad))}
 $('wGo').addEventListener('click',link);$('wUrl').addEventListener('keydown',e=>{if(e.key==='Enter')link()});
-$('wDef').addEventListener('click',()=>{del(KI);del(KV);vib();paint();msg("Fond retiré : choisissez une image, un GIF ou une vidéo.")});
-document.addEventListener('visibilitychange',vidState);let wasW=R.dataset.wall==='1';new MutationObserver(()=>{const w=R.dataset.wall==='1';if(w&&!wasW&&!get(KI)&&!get(KV))setTimeout(()=>open(true),250);wasW=w}).observe(R,{attributes:true,attributeFilter:['data-wall']});new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
+$('wDef').addEventListener('click',()=>{del(KIf());del(KVf());vib();paint();msg("Fond retiré : choisissez une image, un GIF ou une vidéo.")});
+document.addEventListener('visibilitychange',vidState);let wasW=R.dataset.wall==='1';new MutationObserver(()=>{const w=R.dataset.wall==='1';if(w&&!wasW&&!get(KIf())&&!get(KVf()))setTimeout(()=>open(true),250);wasW=w}).observe(R,{attributes:true,attributeFilter:['data-wall']});new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
 paint()})();
 </script>
 </body>
