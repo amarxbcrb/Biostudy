@@ -1,9 +1,14 @@
-BIOPREP : préparer solutions et milieux
+BIOPREP : préparer solutions, milieux et gels
 ==========================================
-index.html   L'outil, en parcours guidé (« Que voulez-vous faire ? ») :
-             solution à partir d'une poudre, dilution, milieu de culture ou recette
-             (LB, MacConkey, PBS, TAE…), protocole importé avec une IA, conversion.
-             Gels d'électrophorèse : agarose (TAE/TBE, toutes concentrations, colorant)
-             et SDS-PAGE (gels de séparation et de concentration), avec étapes.
-             Check-list au labo à plusieurs, fiche PDF, précautions.
-             Tests intégrés : ouvrir BioPrep/?tests
+index.html   L'outil (v4, décembre 2026), 3 onglets :
+             - Recettes : recherche + liste groupée (milieux, levures, gels,
+               tampons, solutions mères, antibiotiques, mes recettes). Une recette
+               s'ouvre sur une page : volume voulu (+ flacons, gélose), liste
+               « À préparer » (Copier, PDF, Ajouter à mes recettes), étapes au
+               labo à cocher, détail du calcul, bon à savoir.
+             - Créer : nom, volume, composants (poudre, liquide, solution mère,
+               texte), options ; enregistré dans « Mes recettes ».
+             - Importer : consigne à copier, IA extérieure (photo ou PDF),
+               réponse collée puis lue, ouverte dans Créer.
+             Gels d'électrophorèse (agarose, SDS-PAGE) dans la liste des recettes.
+             Tests intégrés : ouvrir BioPrep/?tests (29 tests).
