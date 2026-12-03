@@ -14,7 +14,8 @@
 <script>
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioConvertTheme');
-document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})();
+document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+if(g('bsWall')==='1'){document.documentElement.dataset.theme='dark';document.documentElement.dataset.wall='1'}})();
 </script>
 <style>
 /* BioConvert v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
@@ -266,7 +267,6 @@ html.kb .nav{transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-event
   .shell{padding-top:calc(var(--top) + 32px);padding-bottom:32px}
   .ov{align-items:center}.sheet{transform:translateY(16px) scale(.96);opacity:0;transition:transform .35s var(--ez),opacity .25s}.ov.on .sheet{opacity:1}}
 @media(prefers-reduced-transparency:reduce){.gl{background:var(--grp2);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-reduced-motion:reduce){#bc *,#bc ::before,#bc ::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .ab .o.gl,.eqln.gl,.swap.gl{-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
 .ab .o.gl{background:none;box-shadow:none}
 .eqln.gl{box-shadow:none}
@@ -459,6 +459,50 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
 #bc .rg{padding:calc(var(--pad) + 2px) calc(var(--pad) + 6px) 12px}
 .stage,.view{gap:24px}
 #bc .gh{margin:8px 22px -14px}
+/* ---------- PC : deux colonnes, animations au survol, thème image ---------- */
+.side{display:contents}
+.stage>.gh[data-key=help],#helps>.hp{order:5}
+@media(min-width:1024px) and (min-height:600px){
+  .shell,.hin{max-width:1180px}
+  .shell{padding-inline:40px}
+  .nav{width:auto;min-width:440px}.nav-in{padding-inline:6px}.nb{white-space:nowrap;padding-inline:14px}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,440px);column-gap:40px;row-gap:24px;align-items:start;grid-auto-flow:row dense}
+  .stage{grid-template-rows:repeat(4,auto) 1fr}
+  .stage>*,.stage .view,#helps>.hp{grid-column:1}
+  .thead{grid-row:1}.stage .view{grid-row:2}.stage>.gh[data-key=help]{grid-row:3}#helps>.hp{grid-row:4}
+  .stage>.side{display:flex;flex-direction:column;gap:16px;grid-column:2;grid-row:1/-1;position:sticky;top:calc(var(--top) + 24px);padding-top:64px}
+  .stage>.gh[data-key=help]{margin-top:8px}
+  .thead{margin-bottom:0}
+  #bc .num{font-size:56px}
+  /* survol : le verre se soulève */
+  .card,.fgrp,.seg,.sel.ucap,.ab,.swap,.tb,.mb,.nb,.fh{transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s,background-color .25s,filter .25s}
+  .card:hover,.fgrp:hover{transform:translateY(-3px)}
+  .sel.ucap:hover,.tb:hover,.mb:hover{transform:scale(1.06)}
+  .swap:hover{transform:scale(1.1) rotate(8deg)}
+  .ab:hover{transform:translateY(-2px)}.ab:active,.sel.ucap:active,.swap:active{transform:scale(.94);transition-duration:.12s}
+  .fh:hover{background:rgba(127,127,127,.08)}
+  .val:hover,.exp:hover{filter:brightness(1.06)}
+  .view.on{animation:pcIn .55s cubic-bezier(.22,1,.36,1)}
+  .stage>.side{animation:pcSide .7s .1s cubic-bezier(.22,1,.36,1) backwards}
+  @keyframes pcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pcSide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+}
+/* thème image : un fond photo pour montrer le verre */
+html[data-wall],html[data-wall] body{background:#14082a}
+html[data-wall] .mesh{display:none!important}
+html[data-wall] #bc::before{background:url(/Pictures/fond-verre.webp) center/cover no-repeat,#14082a!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
+html[data-wall] #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 40%,rgba(0,0,0,.28))!important}
+html[data-wall]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
+  --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
+  --g-sh:inset 0 1px 1px rgba(255,255,255,.3),0 12px 34px rgba(0,0,0,.3)}
+html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(18px) saturate(200%) brightness(.92);backdrop-filter:blur(18px) saturate(200%) brightness(.92)}
+html[data-wall] header::before{background:none!important;-webkit-mask:none;mask:none}
+html[data-wall] .gh,html[data-wall] .ttl,html[data-wall] .rttl{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+html[data-wall]{--acc-tx:#fff;--tx2:rgba(255,255,255,.78);--tx3:rgba(255,255,255,.5);--red:#ffb3ad}
+html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(26px) saturate(170%) brightness(.8);backdrop-filter:blur(26px) saturate(170%) brightness(.8)}
+html[data-wall] #bc :is(.num,.num *,.res,.res .val,#bSave,#bClr,#bSave *,#bClr *,.nb.on,.nb.on *){color:#fff!important}
+html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+@keyframes wallIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -480,6 +524,7 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
   <main class="stage" id="card">
     <div class="thead"><div class="roll rnb" aria-hidden="true"><div id="rn"></div></div><h1 class="roll rttl" aria-live="polite"><div id="rtt"></div></h1></div>
     <div id="views" style="display:contents"></div>
+    <div class="side" id="side">
     <p class="gh" id="rsgh" data-key="result"></p>
     <section class="results card" id="resBox">
       <div class="rg" id="rg">
@@ -494,6 +539,7 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
       </div>
     </section>
     <div id="tip" class="tip" role="status"></div>
+    </div>
     <p class="gh" data-key="help"></p>
     <div id="helps" style="display:contents"></div>
   </main>
@@ -517,7 +563,7 @@ html[data-theme=light] #bc #swapBtn{background:#f2f2f7;box-shadow:inset 0 1px 0 
 const $=id=>document.getElementById(id),BC=$('bc'),root=document.documentElement;
 const $$=(s,c=BC)=>[...c.querySelectorAll(s)];
 const sto={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
-const RMQ=matchMedia('(prefers-reduced-motion: reduce)');let RM=RMQ.matches;RMQ.addEventListener('change',e=>RM=e.matches);
+let RM=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const VV=window.visualViewport;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
@@ -556,6 +602,7 @@ const IC=Object.fromEntries(Object.entries({
   hist:'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
   lang:'<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  img:'<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
   moon:'<path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/>',
   dl:'<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>',
   menu:'<path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/>',
@@ -916,10 +963,12 @@ mini.addEventListener('click',()=>$('rg').scrollIntoView({behavior:RM?'auto':'sm
 
 /* ---------- 14. Thème, menu, reflet du verre ---------- */
 const period=()=>{const h=new Date().getHours();return h>=7&&h<20?'day':'night'};
-function applyTheme(){root.dataset.theme=S.dark?'dark':'light';document.body.classList.toggle('theme-light',!S.dark);document.body.classList.toggle('theme-dark',S.dark);$('themeBtn').innerHTML=IC[S.dark?'sun':'moon'];$('metaTheme').content=S.dark?'#000000':'#f2f2f7'}
-$('themeBtn').addEventListener('click',()=>{buzz();S.dark=!S.dark;sto.s('bioConvertTheme',S.dark?'dark':'light');sto.s('bioConvertThemePeriod',period());
+S.wall=root.dataset.wall==='1';
+function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=IC[w?'moon':S.dark?'sun':'img'];$('metaTheme').content=w?'#1b0f33':d?'#000000':'#f2f2f7'}
+$('themeBtn').addEventListener('click',()=>{buzz();if(S.wall){S.wall=false;S.dark=true}else if(S.dark)S.dark=false;else S.wall=true;
+  sto.s('bsWall',S.wall?'1':'0');if(!S.wall){sto.s('bioConvertTheme',S.dark?'dark':'light');sto.s('bioConvertThemePeriod',period())}
   if(!RM&&document.startViewTransition)document.startViewTransition(applyTheme);else applyTheme()});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(sto.g('bioConvertTheme')&&sto.g('bioConvertThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{if(S.wall)return;if(sto.g('bioConvertTheme')&&sto.g('bioConvertThemePeriod')===period())return;S.dark=e.matches;applyTheme()});
 function texts(){
   $$('[data-key]').forEach(e=>e.textContent=t(e.dataset.key));
   $$('[data-tk]').forEach(e=>{e.title=t(e.dataset.tk);e.setAttribute('aria-label',e.title)});

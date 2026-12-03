@@ -5,3 +5,4 @@ favicon.png           Icône de l'onglet du navigateur
 apple-touch-icon.png  Icône sur l'écran d'accueil de l'iPhone
 icon-192.png, icon-512.png, maskable-512.png   Icônes de l'application installée
 Pour changer le logo sans toucher au code : studio → onglet Site.
+- fond-verre.webp : image de fond du thème « Image » (BioConvert, BioChem), abstraite, générée par script.
