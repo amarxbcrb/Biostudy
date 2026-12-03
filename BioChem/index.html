@@ -15,7 +15,7 @@
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioChemTheme');
 document.documentElement.dataset.theme=th&&g('bioChemThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(g('bsWall')==='1'){document.documentElement.dataset.theme='dark';document.documentElement.dataset.wall='1'}})();
+if(g('bsWall')==='1'){const d=document.documentElement,w=g('bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
 </script>
 <style>
 /* BioChem v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
@@ -480,9 +480,9 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
   @keyframes pcSide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 }
 /* thème image : un fond photo pour montrer le verre */
-html[data-wall],html[data-wall] body{background:#14082a}
+html[data-wall],html[data-wall] body{background:#07071a}
 html[data-wall] .mesh{display:none!important}
-html[data-wall] #bc::before{background:url(/Pictures/fond-verre.webp) center/cover no-repeat,#14082a!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
+html[data-wall] #bc::before{background:var(--wall,url(/Pictures/fond-verre.webp)) center/cover no-repeat,#07071a!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
 html[data-wall] #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 40%,rgba(0,0,0,.28))!important}
 html[data-wall]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
   --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
@@ -495,6 +495,26 @@ html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall
 html[data-wall] #bc :is(.num,.num *,.res,.res .val,#bSave,#bClr,#bSave *,#bClr *,.nb.on,.nb.on *){color:#fff!important}
 html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rgba(0,0,0,.35)}
 @keyframes wallIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+/* fond d'écran personnalisé (thème Image) */
+html:not([data-wall]) #wallBtn{display:none}
+#wallBtn svg,.wr svg,#wClose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wpv{margin:4px 4px 12px;aspect-ratio:16/10;border-radius:26px;background:var(--wall,url(/Pictures/fond-verre.webp)) center/cover no-repeat,#0b0b1e;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.wpv span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wl{display:flex;flex-direction:column;overflow:visible}
+.wr{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 18px;font-size:16px;color:var(--tx);text-align:left;border-radius:inherit;transition:background-color .2s}
+.wr+.wr,.wlk+.wr,.wr+.wlk{border-top:.5px solid var(--sep)}
+.wr svg{color:var(--acc-tx);flex:none}.wr:hover{background:rgba(127,127,127,.08)}
+.wd,.wd svg{color:var(--red)}
+.wlk{display:flex;gap:8px;padding:10px 12px}
+.wlk[hidden]{display:none}
+.wlk input{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--sep);background:transparent;color:var(--tx);font:inherit;font-size:15px;outline:0}
+.wlk input:focus{border-color:var(--acc)}
+.wlk button{height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
+.wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
+#wov .sheet{overflow-y:auto}
+.wvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
+html:not([data-wall]) .wvid{display:none}
+.wpvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -506,6 +526,7 @@ html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rg
   <div class="hact">
     <div class="tools gl">
       <button class="tb" id="histBtn" type="button" data-tk="t_hist" data-ic="hist"><i id="badge" class="badge"></i></button>
+      <button class="tb" id="wallBtn" type="button" title="Fond d'écran" aria-label="Fond d'écran"><svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg></button>
       <button class="tb" id="themeBtn" type="button" data-tk="t_theme"></button>
     </div>
     <button class="mb gl" id="mb" type="button" data-menu data-tk="t_menu" data-ic="menu"></button>
@@ -544,6 +565,18 @@ html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rg
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="hT"><div class="sheet gl">
   <div class="oh"><span class="ot" id="hT" data-key="hist_title"></span><button class="x" id="hClose" type="button" data-ic="close" data-tk="t_close"></button></div>
   <div class="hl" id="hl"></div><button class="clr" id="hClr" type="button" data-key="hist_clear"></button>
+</div></div>
+<div class="ov" id="wov" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="sheet gl">
+  <div class="oh"><span class="ot" id="wT">Fond d'écran</span><button class="x" id="wClose" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="wpv" id="wPv"><span id="wTag">Image par défaut</span></div>
+  <div class="hl wl">
+    <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
+    <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
+    <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
+    <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Revenir à l'image par défaut</span></button>
+  </div>
+  <p class="wmsg" id="wMsg" role="status">Votre image reste enregistrée dans ce navigateur, sur cet appareil.</p>
+  <input type="file" id="wIn" accept="image/jpeg,image/png,image/webp" hidden>
 </div></div>
 <div class="upop gl" id="upop" hidden></div>
 </div>
@@ -970,7 +1003,7 @@ mini.addEventListener('click',()=>$('rg').scrollIntoView({behavior:RM?'auto':'sm
 /* ---------- 14. Thème, menu, reflet du verre ---------- */
 const period=()=>{const h=new Date().getHours();return h>=7&&h<20?'day':'night'};
 S.wall=root.dataset.wall==='1';
-function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=IC[w?'moon':S.dark?'sun':'img'];$('metaTheme').content=w?'#1b0f33':d?'#000000':'#f2f2f7'}
+function applyTheme(){const w=S.wall,d=w||S.dark;root.dataset.theme=d?'dark':'light';if(w)root.dataset.wall='1';else delete root.dataset.wall;document.body.classList.toggle('theme-light',!d);document.body.classList.toggle('theme-dark',d);$('themeBtn').innerHTML=IC[w?'moon':S.dark?'sun':'img'];$('metaTheme').content=w?'#07071a':d?'#000000':'#f2f2f7'}
 $('themeBtn').addEventListener('click',()=>{buzz();if(S.wall){S.wall=false;S.dark=true}else if(S.dark)S.dark=false;else S.wall=true;
   sto.s('bsWall',S.wall?'1':'0');if(!S.wall){sto.s('bioChemTheme',S.dark?'dark':'light');sto.s('bioChemThemePeriod',period())}
   if(!RM&&document.startViewTransition)document.startViewTransition(applyTheme);else applyTheme()});
@@ -1060,5 +1093,48 @@ document.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector
 })();
 </script>
 <script src="/menu-flottant.js"></script>
+<script>
+/* fond d'écran personnalisé : image de l'appareil, ou lien d'une image, d'un GIF ou d'une vidéo ; gardé dans ce navigateur (clés bsWallImg, bsWallVid) */
+(()=>{const $=i=>document.getElementById(i),R=document.documentElement,KI='bsWallImg',KV='bsWallVid',ov=$('wov');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},del=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const vib=()=>{try{window.bsBuzz?bsBuzz(8):navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+const mkVid=(src,cls)=>{const v=document.createElement('video');v.className=cls;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src=src;return v};
+let bgV=null;
+function vidState(){if(!bgV)return;const on=R.dataset.wall==='1'&&!document.hidden;on?bgV.play().catch(()=>{}):bgV.pause()}
+function paint(){const im=get(KI),vd=get(KV);
+  if(im&&!vd)R.style.setProperty('--wall',`url("${im.replace(/"/g,'%22')}")`);else R.style.removeProperty('--wall');
+  if(vd){if(!bgV||bgV.getAttribute('src')!==vd){bgV&&bgV.remove();bgV=mkVid(vd,'wvid');$('bc').prepend(bgV)}}else if(bgV){bgV.remove();bgV=null}
+  R.classList.toggle('wv',!!vd);vidState();
+  const pv=$('wPv'),old=pv.querySelector('video');if(old)old.remove();if(vd)pv.prepend(mkVid(vd,'wpvv'));pv.querySelector('video')?.play().catch(()=>{});
+  $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Image par défaut';$('wDef').hidden=!(im||vd)}
+function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
+function putImg(v){try{localStorage.setItem(KI,v);del(KV);paint();return true}catch(e){return false}}
+function open(on){ov.classList.toggle('on',on);vib();if(on){paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
+$('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
+ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))open(false)});
+$('wFile').addEventListener('click',()=>$('wIn').click());
+$('wLinkB').addEventListener('click',()=>{const l=$('wLk');l.hidden=!l.hidden;if(!l.hidden)$('wUrl').focus()});
+$('wIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!/^image\//.test(f.type))return msg("Ce fichier n'est pas une image : choisissez un JPG, PNG ou WebP.",1);
+  msg('Préparation de l’image…');const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);for(const [mx,q] of [[2000,.86],[1600,.8],[1200,.72],[900,.66]]){
+      const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+      c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(putImg(c.toDataURL('image/jpeg',q))){vib();return msg('Image appliquée.')}}
+    msg("Image trop lourde pour ce navigateur : essayez une image plus petite.",1)};
+  im.onerror=()=>{URL.revokeObjectURL(u);msg("Impossible de lire cette image : essayez un autre fichier (JPG, PNG ou WebP).",1)};im.src=u});
+function done(){vib();$('wUrl').value='';$('wLk').hidden=true}
+function tryVid(v,fail){const t=mkVid(v,'');let ok=0;const to=setTimeout(()=>{if(!ok)fail()},15000);
+  t.onloadeddata=()=>{ok=1;clearTimeout(to);try{localStorage.setItem(KV,v);del(KI)}catch(e){}paint();msg('Vidéo appliquée (sans le son).');done();t.removeAttribute('src');t.load()};
+  t.onerror=()=>{clearTimeout(to);if(!ok)fail()}}
+function tryImg(v,fail){const im=new Image();im.onload=()=>{putImg(v);msg(/\.gif(\?|#|$)/i.test(v)?'GIF appliqué.':'Image appliquée.');done()};im.onerror=fail;im.src=v}
+function link(){const v=$('wUrl').value.trim();if(!/^https?:\/\/\S+$/i.test(v))return msg("Lien invalide : collez une adresse qui commence par https://",1);
+  const bad=()=>msg("Ce lien ne mène pas à une image, un GIF ou une vidéo : copiez l'adresse du fichier lui-même (clic droit › Copier l'adresse de l'image ou de la vidéo).",1);
+  msg('Chargement…');/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(v)?tryVid(v,()=>tryImg(v,bad)):tryImg(v,()=>tryVid(v,bad))}
+$('wGo').addEventListener('click',link);$('wUrl').addEventListener('keydown',e=>{if(e.key==='Enter')link()});
+$('wDef').addEventListener('click',()=>{del(KI);del(KV);vib();paint();msg("Image par défaut rétablie.")});
+document.addEventListener('visibilitychange',vidState);new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
+paint()})();
+</script>
 </body>
 </html>
