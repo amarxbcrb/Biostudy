@@ -96,7 +96,7 @@ header::before{content:"";position:absolute;inset:0 0 -20px;z-index:-1;backgroun
 .lb .ls{display:none}
 @media(max-width:599px){.lb .ln+.ls{display:block}.lb .ln:has(+.ls){display:none}}
 /* pastille de symbole = tuile d'icône Réglages (30 px, coin 8 px) */
-.sym{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;font-size:15px;font-weight:600;color:#fff;background:var(--sc)}
+.sym{flex:none;display:inline-flex;align-items:baseline;justify-content:center;line-height:30px;min-width:30px;height:30px;padding:0 6px;border-radius:8px;font-size:15px;font-weight:600;color:#fff;background:var(--sc)}
 .ctl{display:flex;align-items:center;gap:8px;flex:none}
 .val,.exp{height:40px;border-radius:12px;border:0;background:var(--fill2);outline:none;text-align:right;font-size:17px;font-variant-numeric:tabular-nums;padding:0 12px;transition:box-shadow .2s}
 .val{width:132px}
@@ -308,6 +308,7 @@ html[data-theme=light] .sel.ucap,html[data-theme=light] .swap{box-shadow:inset 0
 html[data-theme=light] .seg>.th{background:#fff}
 #bCopy{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px -6px var(--acc)}
 .sl{background:var(--g-ctl);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-theme=light]:not([data-wall]) .sl{background:rgba(120,120,128,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(0,0,0,.1)}
 .sheet.gl,.upop.gl{background:var(--g-fill)}
 .ov.on{background:rgba(0,0,0,.25)}
 
