@@ -520,10 +520,10 @@ html:not([data-wall]) #wallBtn{display:none}
 .wbl{display:flex;align-items:center;gap:14px;padding:0 18px;min-height:54px;border-top:.5px solid var(--sep);font-size:16px}.wbl span{flex:none}.wbl output{flex:none;min-width:34px;text-align:right;color:var(--tx2);font-variant-numeric:tabular-nums}
 .wbl{flex-wrap:wrap;padding-top:8px;padding-bottom:6px;row-gap:0}.wbl span{flex:1}.wbl .lsl{flex:0 0 100%;order:3}
 /* curseur liquid glass : piste, remplissage et poignée dessinés ; l'input invisible par-dessus gère le toucher */
-.lsl{position:relative;width:100%;height:52px;container-type:inline-size;--tw:60px;--th:36px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.lsl{position:relative;width:100%;height:44px;container-type:inline-size;--tw:46px;--th:28px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .lsl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3;touch-action:pan-y}
 .lsl input:active{cursor:grabbing}
-.lsl .lt{position:absolute;left:0;right:0;top:50%;height:14px;translate:0 -50%;border-radius:999px;background:rgba(120,120,128,.32);box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.12);overflow:hidden}
+.lsl .lt{position:absolute;left:0;right:0;top:50%;height:11px;translate:0 -50%;border-radius:999px;background:rgba(120,120,128,.32);box-shadow:inset 0 1px 3px rgba(0,0,0,.28),inset 0 -1px 0 rgba(255,255,255,.12);overflow:hidden}
 .lsl .lf{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*(100% - var(--tw))/100 + var(--tw)/2);border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc) 60%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);transition:width .09s ease-out}
 .lsl .lk{position:absolute;left:0;top:50%;width:var(--tw);height:var(--th);margin-top:calc(var(--th)/-2);border-radius:999px;pointer-events:none;z-index:2;
   translate:calc(var(--p)/100*(100cqi - var(--tw))) 0;transition:translate .09s ease-out;
@@ -532,7 +532,7 @@ html:not([data-wall]) #wallBtn{display:none}
   box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px rgba(60,60,90,.12),0 0 0 .5px rgba(0,0,0,.1),0 3px 8px rgba(0,0,0,.28),0 10px 20px -8px rgba(0,0,0,.35);
   -webkit-backdrop-filter:blur(0) saturate(100%);backdrop-filter:blur(0) saturate(100%)}
 .lsl .lk::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,0) 45%);opacity:.55;transition:opacity .3s}
-.lsl.on .lk{--sx:1.42;--sy:1.22;background:rgba(255,255,255,.2);
+.lsl.on .lk{--sx:1.32;--sy:1.16;background:rgba(255,255,255,.2);
   -webkit-backdrop-filter:blur(3px) saturate(190%) brightness(1.1);backdrop-filter:blur(3px) saturate(190%) brightness(1.1);
   box-shadow:inset 1.5px 1.5px 3px rgba(255,255,255,.95),inset -1.5px -1.5px 3px rgba(255,255,255,.55),inset 0 0 0 .75px rgba(255,255,255,.75),0 0 0 .5px rgba(0,0,0,.12),0 8px 22px rgba(0,0,0,.3)}
 .lsl.on .lk::after{opacity:.9}
@@ -1133,7 +1133,7 @@ function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb
 $('wBl').addEventListener('input',e=>blur(e.target.value,1));blur(get('bsWallBlur'));
 function gblur(v,save){v=Math.max(0,Math.min(40,isNaN(+v)?16:+v));R.style.setProperty('--gb',v+'px');$('wGl').value=v;$('wGl').parentNode.style.setProperty('--p',v/40*100);$('wGv').textContent=Math.round(v);if(save)try{localStorage.setItem('bsWallGlass',v)}catch(e){}}
 $('wGl').addEventListener('input',e=>gblur(e.target.value,1));{const g=get('bsWallGlass');gblur(g===null?16:g)}
-function wire(){ document.querySelectorAll('.wbl input[type=range]').forEach(inp=>{const w=document.createElement('div');w.className='lsl';inp.parentNode.insertBefore(w,inp);   w.innerHTML='<div class="lt"><div class="lf"></div></div><div class="lk"></div>';w.append(inp);inp.step='0.1';   let last=+inp.value,dec=0;const on=v=>{w.classList.toggle('on',v);vib()};   const rel=()=>{w.classList.remove('on');w.style.removeProperty('--sx')};   inp.addEventListener('pointerdown',()=>on(true));addEventListener('pointerup',rel);addEventListener('pointercancel',rel);   inp.addEventListener('keydown',()=>w.classList.add('on'));inp.addEventListener('keyup',rel);   inp.addEventListener('input',()=>{const d=(+inp.value-last)/(+inp.max)*100;last=+inp.value;const k=w.querySelector('.lk');     if(w.classList.contains('on')){const q=Math.max(-8,Math.min(8,d*3));k.style.setProperty('--sx',1.42+Math.abs(q)*.035);k.style.setProperty('--sy',1.22-Math.abs(q)*.02);clearTimeout(dec);dec=setTimeout(()=>{k.style.removeProperty('--sx');k.style.removeProperty('--sy')},90)}})}); }
+function wire(){ document.querySelectorAll('.wbl input[type=range]').forEach(inp=>{const w=document.createElement('div');w.className='lsl';inp.parentNode.insertBefore(w,inp);   w.innerHTML='<div class="lt"><div class="lf"></div></div><div class="lk"></div>';w.append(inp);inp.step='0.1';   let last=+inp.value,dec=0;const on=v=>{w.classList.toggle('on',v);vib()};   const rel=()=>{w.classList.remove('on');w.style.removeProperty('--sx')};   inp.addEventListener('pointerdown',()=>on(true));addEventListener('pointerup',rel);addEventListener('pointercancel',rel);   inp.addEventListener('keydown',()=>w.classList.add('on'));inp.addEventListener('keyup',rel);   inp.addEventListener('input',()=>{const d=(+inp.value-last)/(+inp.max)*100;last=+inp.value;const k=w.querySelector('.lk');     if(w.classList.contains('on')){const q=Math.max(-8,Math.min(8,d*3));k.style.setProperty('--sx',1.32+Math.abs(q)*.035);k.style.setProperty('--sy',1.22-Math.abs(q)*.02);clearTimeout(dec);dec=setTimeout(()=>{k.style.removeProperty('--sx');k.style.removeProperty('--sy')},90)}})}); }
 function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
 $('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
 ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
