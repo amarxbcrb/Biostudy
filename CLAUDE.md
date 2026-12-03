@@ -334,6 +334,7 @@ Cinq onglets :
 - HCl 37 %, d 1,19 → **12,08 M** ; H₂SO₄ 96 %, d 1,84, M 98,08 → **18,01 M**
 
 ## BioPCR (`/BioPCR/`) : même structure que BioChem
+- **Décembre 2026 (demande de l'utilisateur : « que ça paraisse le même site »)** : reconstruit sur l'interface de BioChem v14 (script hors dépôt `build_pcr.py` : CSS de BioChem + composants PCR + HTML refait, JS de BioPCR adapté) : `data-verre="own"` (plus de `verre.css`), cartes `.card` en verre, résultat en capsule (`.res` : libellé, chiffre en accent, équation, détail, Copier plein `.ab.pri` + bouton texte), aide `.fgrp` avec `.fold` comme BioChem (`#helps`, `#hp0`, `#hp1`, après le résultat sur téléphone), PC 2 colonnes (`.side`, `#resWrap`), accent par onglet (bleu / violet / vert). Réactifs toujours sur 2 lignes (plus de tableau `#rcols`), puce de volume `.rvol`, champs `.cx`. Onglets : changement immédiat + entrée en cascade en transformations seules ; plus de balayage. Les notes d'information restent affichées (`.tip.info`).
 - 3 onglets : Réaction (eau = Vtot − V_ADN − Σ réactifs), Master mix (× N tubes, excès en tubes ou %), Protocole (étapes à cocher).
 - Réactifs : mode Dilution (V = Cf·Vtot/Cs, ou V = quantité/Cs si le final est une quantité pmol, nmol, ng, µg, U) ou Volume direct.
 - Familles d'unités (stock → final compatibles) : mol (M, mM, µM, nM ; base µM = pmol/µL), masse (mg/mL, ng/µL ; base ng/µL), X, %, enzyme U/µL → U.
