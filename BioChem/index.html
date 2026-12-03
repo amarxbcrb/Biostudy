@@ -15,7 +15,7 @@
 /* thème avant le premier rendu : choix mémorisé pour la période (jour / nuit) en cours, sinon celui du système */
 (()=>{const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},h=new Date().getHours(),th=g('bioChemTheme');
 document.documentElement.dataset.theme=th&&g('bioChemThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
-if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';const b=+g('bsWallBlur')||0;if(b)d.style.setProperty('--wb',b+'px');if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
+if(g('bsWall')==='1'){const d=document.documentElement,T=location.pathname.split('/')[1]||'',w=g(g('bsWallOwn:'+T)==='1'?'bsWallImg:'+T:'bsWallImg');d.dataset.theme='dark';d.dataset.wall='1';const gg=g('bsWallGlass');if(gg!==null)d.style.setProperty('--gb',(+gg||0)+'px');const b=+g('bsWallBlur')||0;if(b)d.style.setProperty('--wb',b+'px');if(w)d.style.setProperty('--wall','url("'+w.replace(/"/g,'%22')+'")')}})();
 </script>
 <style>
 /* BioChem v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
@@ -343,8 +343,8 @@ html #bc .cvc .vr{flex-direction:column;align-items:stretch;gap:8px;padding:16px
 /* thème : fondu de 0,5 s ; onglets : glissé doux */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 body,.tb,.mb,.nb,.val,.exp,.sel.ucap,.ab,.fh,.ttl h1,.eqln{transition:color .4s ease,background-color .4s ease,box-shadow .4s ease}
-.view.on{animation:vIn .45s cubic-bezier(.22,1,.36,1)}
-@keyframes vIn{from{transform:translateY(8px)}to{transform:none}}
+.view.on{animation:vIn .8s cubic-bezier(.22,1,.36,1)}
+@keyframes vIn{from{transform:translateY(24px)}to{transform:none}}
 .sl{transition:translate .5s cubic-bezier(.32,.72,0,1),width .5s cubic-bezier(.32,.72,0,1),background-color .4s}
 
 /* ---------- v14.3 : noir absolu, formes en pilule, compartiments séparés ---------- */
@@ -474,10 +474,10 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
   .ab:hover{transform:translateY(-2px)}.ab:active,.sel.ucap:active,.swap:active{transform:scale(.94);transition-duration:.12s}
   .fh:hover{background:rgba(127,127,127,.08)}
   .val:hover,.exp:hover{filter:brightness(1.06)}
-  .view.on{animation:pcIn .55s cubic-bezier(.22,1,.36,1)}
-  .stage>.side{animation:pcSide .7s .1s cubic-bezier(.22,1,.36,1) backwards}
-  @keyframes pcIn{from{transform:translateY(14px)}to{transform:none}}
-  @keyframes pcSide{from{transform:translateX(24px)}to{transform:none}}
+  .view.on{animation:pcIn .9s cubic-bezier(.22,1,.36,1)}
+  .stage>.side{animation:pcSide 1s .15s cubic-bezier(.22,1,.36,1) backwards}
+  @keyframes pcIn{from{transform:translateY(36px)}to{transform:none}}
+  @keyframes pcSide{from{transform:translateX(48px)}to{transform:none}}
 }
 /* thème image : un fond photo pour montrer le verre */
 html[data-wall],html[data-wall] body{background:#07071a}
@@ -491,7 +491,7 @@ html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall
 html[data-wall] header::before{background:none!important;-webkit-mask:none;mask:none}
 html[data-wall] .gh,html[data-wall] .ttl,html[data-wall] .rttl{text-shadow:0 1px 8px rgba(0,0,0,.35)}
 html[data-wall]{--acc-tx:#fff;--tx2:rgba(255,255,255,.78);--tx3:rgba(255,255,255,.5);--red:#ffb3ad}
-html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(16px) saturate(170%) brightness(.85);backdrop-filter:blur(16px) saturate(170%) brightness(.85)}
+html[data-wall] .card,html[data-wall] .fgrp,html[data-wall] .acts,html[data-wall] .hl,html[data-wall] .gl{-webkit-backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85);backdrop-filter:blur(var(--gb,16px)) saturate(170%) brightness(.85)}
 html[data-wall] #bc :is(.num,.num *,.res,.res .val,#bSave,#bClr,#bSave *,#bClr *,.nb.on,.nb.on *){color:#fff!important}
 html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rgba(0,0,0,.35)}
 @keyframes wallIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
@@ -579,7 +579,8 @@ html:not([data-wall]) .wvid{display:none}
   <div class="hl wl">
     <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
     <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
-    <div class="wbl"><span>Flou du fond</span><input type="range" id="wBl" min="0" max="24" step="1" value="0" aria-label="Flou du fond"><output id="wBv">0</output></div>
+    <div class="wbl"><span>Flou de l'image</span><input type="range" id="wBl" min="0" max="24" step="1" value="0" aria-label="Flou de l'image"><output id="wBv">0</output></div>
+    <div class="wbl"><span>Flou du verre</span><input type="range" id="wGl" min="0" max="40" step="1" value="16" aria-label="Flou du verre"><output id="wGv">16</output></div>
     <label class="wr wsc" for="wOwn"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span>Seulement pour cet outil</span><input type="checkbox" id="wOwn" class="wsw"></label>
     <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
     <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Retirer mon fond</span></button>
@@ -878,9 +879,9 @@ function setTab(i){
   if(old>=0){buzz();(root.classList.contains('bscroll')?document.body:window).scrollTo(0,0)}
   dockUnit();shown=null;S.inTab=1;recalc();S.inTab=0;
   if(!dir){if(old<0&&!RM){const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
-    els.forEach((e,k)=>anim(e,[{transform:'translateY(26px) scale(.96)'},{transform:'none'}],{duration:620,delay:60+k*70,easing:EZO,fill:'backwards'},'tab'))}return}
+    els.forEach((e,k)=>anim(e,[{transform:'translateY(60px) scale(.94)'},{transform:'none'}],{duration:1000,delay:80+k*110,easing:EZO,fill:'backwards'},'tab'))}return}
   const els=[...$('view'+i).children,...$$('#resBox>*'),$$('.hp')[i]].filter(e=>e&&!e.hidden&&e.offsetParent!==null);
-  els.forEach((e,k)=>anim(e,[{transform:`translateX(${dir*34}px) scale(.97)`},{transform:'none'}],{duration:460,delay:Math.min(k,6)*40,easing:EZO,fill:'backwards'},'tab'))}
+  els.forEach((e,k)=>anim(e,[{transform:`translateX(${dir*70}px) scale(.94)`},{transform:'none'}],{duration:820,delay:Math.min(k,6)*90,easing:EZO,fill:'backwards'},'tab'))}
 const sl=$('sl'),navCtl=window.LiquidGlass?LiquidGlass.tabs({wrap:$('navWrap'),inner:$('nav'),indicator:sl,items:nbs,onSelect:i=>setTab(i),glass:false})
   :{select(i){sl.style.translate=nbs[i].offsetLeft+'px 0';sl.style.width=nbs[i].offsetWidth+'px'}};
 if(!window.LiquidGlass){nbs.forEach((b,i)=>b.addEventListener('click',()=>setTab(i)));addEventListener('resize',()=>navCtl.select(S.tab))}
@@ -1121,6 +1122,8 @@ function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!e
 function putImg(v){try{localStorage.setItem(KIf(),v);del(KVf());paint();return true}catch(e){return false}}
 function blur(v,save){v=Math.max(0,Math.min(24,+v||0));R.style.setProperty('--wb',v+'px');$('wBl').value=v;$('wBv').textContent=v;if(save)try{v?localStorage.setItem('bsWallBlur',v):localStorage.removeItem('bsWallBlur')}catch(e){}}
 $('wBl').addEventListener('input',e=>blur(e.target.value,1));blur(get('bsWallBlur'));
+function gblur(v,save){v=Math.max(0,Math.min(40,isNaN(+v)?16:+v));R.style.setProperty('--gb',v+'px');$('wGl').value=v;$('wGv').textContent=v;if(save)try{localStorage.setItem('bsWallGlass',v)}catch(e){}}
+$('wGl').addEventListener('input',e=>gblur(e.target.value,1));{const g=get('bsWallGlass');gblur(g===null?16:g)}
 function open(on){ov.classList.toggle('on',on);vib();if(on){$('wOwn').checked=own();paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
 $('wallBtn').addEventListener('click',()=>open(true));$('wClose').addEventListener('click',()=>open(false));
 ov.addEventListener('click',e=>{if(e.target===ov)open(false)});
