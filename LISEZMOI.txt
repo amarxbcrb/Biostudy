@@ -42,3 +42,4 @@ AJOUTER UN OUTIL
   1. Créer Dossier/index.html.  2. L'ajouter dans menu-flottant.js (mf_toolsData),
   dans index.html (TOOLS), dans sitemap.xml, dans _routes.json, dans
   functions/_middleware.js (OUTILS) et dans la liste du studio (OUTILS).
+- fond-ecran.js : thème « Image » (fond d'écran choisi par l'utilisateur derrière le verre), partagé par BioConvert, BioChem, BioMicro, BioDilu, BioBand.
