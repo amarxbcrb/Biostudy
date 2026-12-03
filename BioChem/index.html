@@ -482,7 +482,7 @@ html[data-theme=light] #bc .acts{border-top-color:rgba(60,60,67,.18)}
 /* thème image : un fond photo pour montrer le verre */
 html[data-wall],html[data-wall] body{background:#07071a}
 html[data-wall] .mesh{display:none!important}
-html[data-wall] #bc::before{background:var(--wall,url(/Pictures/fond-verre.webp)) center/cover no-repeat,#07071a!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
+html[data-wall] #bc::before{background:var(--wall,none) center/cover no-repeat,radial-gradient(80% 60% at 85% 10%,#1b1450,transparent),radial-gradient(70% 60% at 10% 90%,#0b2350,transparent),#05050f!important;filter:none!important;opacity:1!important;inset:0!important;animation:wallIn 1.2s ease-out}
 html[data-wall] #bc::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08) 40%,rgba(0,0,0,.28))!important}
 html[data-wall]{--g-fill:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
   --g-rim:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.15) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.35));
@@ -498,7 +498,7 @@ html[data-wall] #bc .num,html[data-wall] #bc .res .val{text-shadow:0 1px 14px rg
 /* fond d'écran personnalisé (thème Image) */
 html:not([data-wall]) #wallBtn{display:none}
 #wallBtn svg,.wr svg,#wClose svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wpv{margin:4px 4px 12px;aspect-ratio:16/10;border-radius:26px;background:var(--wall,url(/Pictures/fond-verre.webp)) center/cover no-repeat,#0b0b1e;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.wpv{margin:4px 4px 12px;aspect-ratio:16/10;border-radius:26px;background:var(--wall,none) center/cover no-repeat,#0b0b1e;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
 .wpv span{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .wl{display:flex;flex-direction:column;overflow:visible}
 .wr{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 18px;font-size:16px;color:var(--tx);text-align:left;border-radius:inherit;transition:background-color .2s}
@@ -512,6 +512,7 @@ html:not([data-wall]) #wallBtn{display:none}
 .wlk button{height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:15px}
 .wmsg{margin:10px 16px 6px;font-size:13px;color:var(--tx2);line-height:1.4}.wmsg.err{color:var(--red)}
 #wov .sheet{overflow-y:auto}
+#bc #hl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0}#bc #hl::before,#bc #hl::after{display:none}
 .wvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none}
 html:not([data-wall]) .wvid{display:none}
 .wpvv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -568,12 +569,12 @@ html:not([data-wall]) .wvid{display:none}
 </div></div>
 <div class="ov" id="wov" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="sheet gl">
   <div class="oh"><span class="ot" id="wT">Fond d'écran</span><button class="x" id="wClose" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
-  <div class="wpv" id="wPv"><span id="wTag">Image par défaut</span></div>
+  <div class="wpv" id="wPv"><span id="wTag">Aucun fond choisi</span></div>
   <div class="hl wl">
     <button type="button" class="wr" id="wFile"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg><span>Importer depuis l'appareil</span></button>
     <button type="button" class="wr" id="wLinkB"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Coller un lien (image, GIF ou vidéo)</span></button>
     <div class="wlk" id="wLk" hidden><input id="wUrl" type="url" inputmode="url" placeholder="https://… (.jpg, .gif, .mp4…)" autocomplete="off"><button type="button" id="wGo">Appliquer</button></div>
-    <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Revenir à l'image par défaut</span></button>
+    <button type="button" class="wr wd" id="wDef" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Retirer mon fond</span></button>
   </div>
   <p class="wmsg" id="wMsg" role="status">Votre image reste enregistrée dans ce navigateur, sur cet appareil.</p>
   <input type="file" id="wIn" accept="image/jpeg,image/png,image/webp" hidden>
@@ -1106,7 +1107,7 @@ function paint(){const im=get(KI),vd=get(KV);
   if(vd){if(!bgV||bgV.getAttribute('src')!==vd){bgV&&bgV.remove();bgV=mkVid(vd,'wvid');$('bc').prepend(bgV)}}else if(bgV){bgV.remove();bgV=null}
   R.classList.toggle('wv',!!vd);vidState();
   const pv=$('wPv'),old=pv.querySelector('video');if(old)old.remove();if(vd)pv.prepend(mkVid(vd,'wpvv'));pv.querySelector('video')?.play().catch(()=>{});
-  $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Image par défaut';$('wDef').hidden=!(im||vd)}
+  $('wTag').textContent=vd?'Ma vidéo':im?(/\.gif(\?|#|$)/i.test(im)?'Mon GIF':'Mon image'):'Aucun fond choisi';$('wDef').hidden=!(im||vd)}
 function msg(t,err){$('wMsg').textContent=t;$('wMsg').classList.toggle('err',!!err)}
 function putImg(v){try{localStorage.setItem(KI,v);del(KV);paint();return true}catch(e){return false}}
 function open(on){ov.classList.toggle('on',on);vib();if(on){paint();msg("Votre fond reste enregistré dans ce navigateur, sur cet appareil.")}else $('wPv').querySelector('video')?.pause()}
@@ -1132,8 +1133,8 @@ function link(){const v=$('wUrl').value.trim();if(!/^https?:\/\/\S+$/i.test(v))r
   const bad=()=>msg("Ce lien ne mène pas à une image, un GIF ou une vidéo : copiez l'adresse du fichier lui-même (clic droit › Copier l'adresse de l'image ou de la vidéo).",1);
   msg('Chargement…');/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(v)?tryVid(v,()=>tryImg(v,bad)):tryImg(v,()=>tryVid(v,bad))}
 $('wGo').addEventListener('click',link);$('wUrl').addEventListener('keydown',e=>{if(e.key==='Enter')link()});
-$('wDef').addEventListener('click',()=>{del(KI);del(KV);vib();paint();msg("Image par défaut rétablie.")});
-document.addEventListener('visibilitychange',vidState);new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
+$('wDef').addEventListener('click',()=>{del(KI);del(KV);vib();paint();msg("Fond retiré : choisissez une image, un GIF ou une vidéo.")});
+document.addEventListener('visibilitychange',vidState);let wasW=R.dataset.wall==='1';new MutationObserver(()=>{const w=R.dataset.wall==='1';if(w&&!wasW&&!get(KI)&&!get(KV))setTimeout(()=>open(true),250);wasW=w}).observe(R,{attributes:true,attributeFilter:['data-wall']});new MutationObserver(vidState).observe(R,{attributes:true,attributeFilter:['data-wall']});
 paint()})();
 </script>
 </body>
