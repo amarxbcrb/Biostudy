@@ -824,6 +824,14 @@ html[data-theme=light]:not([data-wall]) #hstrip{background:rgba(255,255,255,.86)
 html[data-theme=light]:not([data-wall]) #hstrip button{background:rgba(0,0,0,.05);box-shadow:none}
 #hstrip button.on{color:#fff;background:var(--acc);box-shadow:0 6px 16px -6px var(--acc-glow)}
 #hstrip button:active{transform:scale(.94)}
+#hstrip .hfx{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06)}
+html[data-theme=light]:not([data-wall]) #hstrip .hfx{background:rgba(0,0,0,.05)}
+#hstrip .hfx button{height:38px;min-width:0;padding:0 13px;font-size:14px;background:none!important;box-shadow:none!important;color:var(--tx2)}
+#hstrip .hfx button.on{color:var(--tx);background:rgba(255,255,255,.16)!important}
+html[data-theme=light]:not([data-wall]) #hstrip .hfx button.on{background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
+#hstrip .hsep{flex:none;width:1px;height:28px;background:var(--sep,rgba(255,255,255,.15))}
+#hstrip .hm2{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--tx2)}
+#hstrip .hm2 .ic{width:18px;height:18px}
 #hstrip .hm{display:grid;place-items:center;padding:0;width:44px;min-width:44px;font-size:20px;color:var(--tx2)}
 #hstrip .hm .ic{width:20px;height:20px}
 </style>
@@ -1524,7 +1532,10 @@ function hsOpen(b){hsCap=b;b.classList.add('open');
   const act=document.activeElement;if(act&&act.matches&&act.matches('input'))act.blur();
   const named=Object.keys(D[b.dataset.dim].u),cur=b.value,list=named.includes(cur)?named:[cur,...named];
   hs.setAttribute('aria-label',t('a_unit'));
-  hs.innerHTML=list.map(u=>`<button type="button" role="option" data-hu="${esc(u)}"${u===cur?' class="on" aria-selected="true"':''}>${esc(u)}</button>`).join('')+`<button type="button" class="hm" data-hmore aria-label="Écriture et autres unités">${IC.dots}</button>`;
+  const d=D[b.dataset.dim],sci=(FX[b.id.replace(/-u$/,'')]||FXD)==='sci';
+  hs.innerHTML=`<span class="hfx" role="group" aria-label="Écriture"><button type="button" data-hfx="std"${sci?'':' class="on"'}>1,5</button><button type="button" data-hfx="sci"${sci?' class="on"':''}>1,5 × 10ⁿ</button></span><i class="hsep" aria-hidden="true"></i>`
+   +list.map(u=>`<button type="button" role="option" data-hu="${esc(u)}"${u===cur?' class="on" aria-selected="true"':''}>${esc(u)}</button>`).join('')
+   +(d.r?`<button type="button" class="hm2" data-hmore>${IC.dots}<span>${t(d.lab[0])} / ${t(d.lab[1])}</span></button>`:'');
   hs.hidden=false;
   const r=b.getBoundingClientRect(),vw=innerWidth,W=Math.min(vw-24,620),L=Math.max(12,Math.min(vw-12-W,r.left+r.width/2-W/2)),vv=window.visualViewport,vh=vv?vv.height:innerHeight;
   hs.style.width=W+'px';hs.style.left=L+'px';hs.style.top=Math.max(8,Math.min(vh-70,r.top+r.height/2-31))+'px';
@@ -1542,6 +1553,7 @@ function hsClose(){if(!hsCap)return;const b=hsCap;hsCap=null;b.classList.remove(
   if(an)an.onfinish=()=>{if(!hsCap){hs.hidden=true;an.cancel()}};else hs.hidden=true}
 hs.addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!hsCap)return;const b=hsCap;
   if(x.dataset.hmore!==undefined){buzz(8);hsClose();setTimeout(()=>upOpen(b),60);return}
+  if(x.dataset.hfx){x.parentNode.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===x));setFx(b,x.dataset.hfx);return}
   buzz(8);const u=x.dataset.hu;hs.querySelectorAll('.on').forEach(o=>o.classList.remove('on'));x.classList.add('on');
   if(u!==b.value){setUnit(b,u);b.dispatchEvent(new Event('change',{bubbles:true}))}
   setTimeout(hsClose,140)});
