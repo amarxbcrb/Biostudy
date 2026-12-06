@@ -920,6 +920,55 @@ html[data-theme=light]:not([data-wall]) #bc .hero h1{background:radial-gradient(
 html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){border-radius:32px!important}
 #bc .nb{flex:1 1 auto!important;min-width:max-content!important;padding-inline:9px!important}
 @media(max-width:359px){#bc .nb{font-size:11.5px!important;padding-inline:6px!important}}
+/* ===== v29 : recette de l'image de référence (formes, liserés, lumière, profondeur) =====
+   cartes : verre dégradé (plus clair en haut), flou 20 px qui capte la lumière du fond, liseré qui brille en haut et s'éteint en bas, ombre profonde
+   champs : creusés (fond sombre, ombre intérieure, filet fin) ; capsules (unités, icônes, ⇅) : verre bombé avec reflet en haut */
+html:not([data-wall]) #bc{--v29-card:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.03) 45%,rgba(255,255,255,.02)),rgba(18,18,22,.5);
+  --v29-rim:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.1) 38%,rgba(255,255,255,.04) 70%,rgba(255,255,255,.16));
+  --v29-sh:inset 0 1px 0 rgba(255,255,255,.1),0 30px 60px -28px rgba(0,0,0,.9),0 10px 24px -14px rgba(0,0,0,.7);
+  --v29-well:rgba(0,0,0,.38);--v29-well-b:rgba(255,255,255,.11);--v29-well-sh:inset 0 2px 8px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.04);
+  --v29-cap:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.03));
+  --v29-cap-sh:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 .75px rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.25),0 8px 18px -8px rgba(0,0,0,.75);
+  --v29-glow:rgba(255,255,255,.3)}
+html[data-theme=light]:not([data-wall]) #bc{--v29-card:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.78)),rgba(255,255,255,.4);
+  --v29-rim:linear-gradient(180deg,rgba(255,255,255,1),rgba(255,255,255,.5) 40%,rgba(0,0,0,.05) 75%,rgba(0,0,0,.08));
+  --v29-sh:0 30px 60px -30px rgba(40,45,70,.35),0 8px 20px -12px rgba(40,45,70,.2);
+  --v29-well:rgba(240,240,245,.7);--v29-well-b:rgba(0,0,0,.08);--v29-well-sh:inset 0 2px 6px rgba(0,0,0,.07);
+  --v29-cap:linear-gradient(180deg,#fff,rgba(246,246,250,.9));
+  --v29-cap-sh:inset 0 1px 0 #fff,inset 0 0 0 .75px rgba(0,0,0,.07),0 6px 16px -8px rgba(40,45,70,.35);
+  --v29-glow:rgba(0,0,0,.18)}
+/* cartes */
+html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){background:var(--v29-card)!important;-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important;box-shadow:var(--v29-sh)!important;border-radius:32px!important;position:relative}
+html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp)::before{content:""!important;display:block!important;position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:4;
+  background:var(--v29-rim)!important;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:1!important;filter:none!important}
+/* champs creusés */
+html:not([data-wall]) #bc :is(.val,.exp){background:var(--v29-well)!important;border:1px solid var(--v29-well-b)!important;box-shadow:var(--v29-well-sh)!important}
+html:not([data-wall]) #bc :is(.val,.exp):focus{border-color:color-mix(in srgb,var(--acc) 60%,transparent)!important}
+html:not([data-wall]) #bc .vr.res .val{border:1px solid color-mix(in srgb,var(--acc) 70%,transparent)!important;box-shadow:var(--v29-well-sh),0 0 0 3px color-mix(in srgb,var(--acc) 10%,transparent),0 0 22px -6px var(--v29-glow)!important}
+/* capsules bombées : unités, icônes rondes, ⇅, copier rond, boutons d'en-tête */
+html:not([data-wall]) #bc :is(.sel.ucap,.itl,.swap,.okc,.bc-acc-i){background:var(--v29-cap)!important;box-shadow:var(--v29-cap-sh)!important;border:0!important}
+html:not([data-wall]) #bc .sel.ucap.open{background:var(--acc-soft)!important}
+html:not([data-wall]) #bc .vr.res .itl{background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.22),rgba(255,255,255,.06) 70%)!important;box-shadow:var(--v29-cap-sh),0 0 18px -6px var(--v29-glow)!important}
+html[data-theme=light]:not([data-wall]) #bc .vr.res .itl{background:radial-gradient(circle at 50% 30%,#fff,#ececf1 75%)!important}
+/* filet de ⇅ : s'efface aux deux bouts et s'écarte autour du bouton */
+html:not([data-wall]) #bc .cvc .swl{height:1px!important;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 18%,rgba(255,255,255,.14) 40%,transparent 41.5%,transparent 58.5%,rgba(255,255,255,.14) 60%,rgba(255,255,255,.14) 82%,transparent)!important;border:0!important}
+html[data-theme=light]:not([data-wall]) #bc .cvc .swl{background:linear-gradient(90deg,transparent,rgba(0,0,0,.1) 18%,rgba(0,0,0,.1) 40%,transparent 41.5%,transparent 58.5%,rgba(0,0,0,.1) 60%,rgba(0,0,0,.1) 82%,transparent)!important}
+html:not([data-wall]) #bc .swap{width:52px!important;height:52px!important}
+/* coche de l'équivalence : sphère qui brille */
+html:not([data-wall]) #bc #resBox.ok .okc{background:radial-gradient(circle at 38% 30%,#fff,var(--acc) 55%,color-mix(in srgb,var(--acc) 60%,#000))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 4px color-mix(in srgb,var(--acc) 10%,transparent),0 8px 24px -6px var(--v29-glow)!important}
+/* barre d'onglets : même verre que les cartes, pastille lumineuse */
+html:not([data-wall]) #bc .nav-in{background:var(--v29-card)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important;box-shadow:var(--v29-sh)!important;border-radius:999px!important;position:relative}
+html:not([data-wall]) #bc .nav-in::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:4;background:var(--v29-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html:not([data-theme=light]):not([data-wall]) #bc .sl{border-radius:999px!important;background:radial-gradient(90% 75% at 50% 100%,rgba(255,255,255,.34),rgba(255,255,255,.08) 70%),rgba(255,255,255,.05)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 .75px rgba(255,255,255,.2),0 0 30px -4px rgba(255,255,255,.32),0 10px 24px -10px rgba(0,0,0,.8)!important}
+html[data-theme=light]:not([data-wall]) #bc .sl{border-radius:999px!important}
+/* en-tête : boutons ronds bombés */
+html:not([data-wall]) #bc :is(.tools.gl,.mb){background:var(--v29-cap),rgba(18,18,22,.45)!important;box-shadow:var(--v29-cap-sh)!important}
+html[data-theme=light]:not([data-wall]) #bc :is(.tools.gl,.mb){background:var(--v29-cap)!important}
+/* titre plus grand, sur deux lignes comme l'image */
+html:not([data-wall]) #bc .hero h1{font-size:clamp(38px,11vw,50px)!important;line-height:1.04!important;letter-spacing:-.035em!important}
+html:not([data-wall]) #bc .hs{font-size:15px!important;color:var(--tx2)}
 </style>
 </head>
 <body>
