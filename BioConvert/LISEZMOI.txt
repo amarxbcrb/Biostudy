@@ -3,3 +3,7 @@ BIOCONVERT : conversion d'unités
 index.html   L'outil : masse, volume, concentration (M, mM, g/L, %, ppm, mg/mL…,
              avec la masse molaire si besoin) et moles ↔ grammes.
              Tests intégrés : ouvrir BioConvert/?tests
+kit.js       Composants du kit Liquid Glass UI (github.com/bilalgursen/liquid-glass, MIT) :
+kit.css      barre d'onglets, listes d'unités, ⇅, Copier, Enregistrer | Effacer, accordéon,
+             notification. Construits depuis kit-src/ (voir kit-src/README.md).
+kit-src/     Sources du pont page ↔ kit (main.tsx, kit.css, vite.config.js).

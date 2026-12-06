@@ -1,0 +1,101 @@
+/* BioConvert : pont entre la page (JS sans framework) et les composants du kit Liquid Glass UI
+   (github.com/bilalgursen/liquid-glass, licence MIT, © 2026 Bilal Abdullah Gürşen), installés tels quels dans
+   src/components/liquid-glass. Chaque fonction monte un composant dans un élément de la page et rend un objet
+   pour le mettre à jour. Construit par `npm run build` → BioConvert/kit.js + BioConvert/kit.css. */
+import './kit.css'
+import { createRoot, type Root } from 'react-dom/client'
+import { flushSync } from 'react-dom'
+import type { ReactNode } from 'react'
+import { GlassTabs, GlassButton, GlassActionButton, GlassButtonGroup, GlassButtonGroupItem, GlassButtonGroupSeparator } from './components/liquid-glass'
+import { GlassSelect } from './components/liquid-glass/glass-select'
+import { GlassAccordion, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from './components/liquid-glass/glass-accordion'
+import { GlassToaster, toast } from './components/liquid-glass/glass-toast'
+
+const H = ({ html, className = '' }: { html: string; className?: string }) => <span className={`contents ${className}`} dangerouslySetInnerHTML={{ __html: html }} />
+
+function mount<P>(el: HTMLElement, View: (p: P) => ReactNode, props: P) {
+  const root: Root = createRoot(el)
+  let cur = props
+  const draw = () => flushSync(() => root.render(<View {...cur} />))
+  draw()
+  return { update(p: Partial<P>) { cur = { ...cur, ...p }; draw() }, get props() { return cur }, unmount: () => root.unmount() }
+}
+
+/* Voyager : barre d'onglets et choix de la grandeur recherchée */
+type TabsP = { options: { value: string; label: string; icon?: string }[]; value: string; onChange: (v: string) => void; label: string; size?: 'sm' | 'md' | 'lg'; nav?: boolean }
+const TabsV = ({ options, value, onChange, label, size = 'md', nav }: TabsP) => (
+  <GlassTabs aria-label={label} size={size} value={value} onValueChange={onChange}
+    className={nav ? 'bc-nav w-full' : 'bc-seg w-full'}
+    highlightClassName={nav ? 'bg-[#c23558] dark:bg-[#b02a4e]' : 'bg-white dark:bg-neutral-700'}
+    options={options.map((o) => ({ value: o.value, label: o.label, ...(o.icon ? { icon: <H html={o.icon} /> } : {}) }))} />
+)
+
+/* Étirer : la liste des unités sort de son bouton */
+type SelP = { options: { value: string; label: string }[]; value: string; onChange: (v: string) => void; label: string }
+const SelV = ({ options, value, onChange, label }: SelP) => (
+  <GlassSelect className="bc-sel w-auto gap-0" label={<span className="sr-only">{label}</span>} value={value} options={options} onValueChange={(v) => v && onChange(v)} />
+)
+
+/* Appuyer : bouton de verre (icône seule ou texte) */
+type BtnP = { html: string; label: string; onClick: (e: any) => void; size?: 'sm' | 'md' | 'lg' | 'xl'; disabled?: boolean; round?: boolean }
+const BtnV = ({ html, label, onClick, size = 'lg', disabled, round }: BtnP) => (
+  <GlassButton size={size} aria-label={label} title={label} disabled={disabled} onClick={onClick} className={round ? 'bc-round !px-0' : ''}><H html={html} /></GlassButton>
+)
+
+/* Fusionner : Copier → Copie… → Copié ✓ */
+type ActP = { label: string; pending: string; success: string; onAction: () => Promise<unknown>; disabled?: boolean; icon?: string }
+const ActV = ({ label, pending, success, onAction, disabled, icon }: ActP) => (
+  <GlassActionButton material="tinted" size="lg" className="bc-act w-full bg-[#c23558] text-white" disabled={disabled}
+    pendingLabel={pending} successLabel={success} resetAfter={1600} onAction={onAction} {...(icon ? { icon: <H html={icon} /> } : {})}>{label}</GlassActionButton>
+)
+
+/* Partager : plusieurs actions dans un seul corps de verre */
+type GrpP = { label: string; items: { html: string; label: string; onClick: () => void; disabled?: boolean; danger?: boolean }[] }
+const GrpV = ({ label, items }: GrpP) => (
+  <GlassButtonGroup aria-label={label} size="lg" material="clear" className="bc-grp w-full">
+    {items.map((it, i) => [
+      i ? <GlassButtonGroupSeparator key={'s' + i} /> : null,
+      <GlassButtonGroupItem key={i} onClick={it.onClick} disabled={it.disabled} className={`flex-1 gap-2 ${it.danger ? 'text-[#e5484d]' : ''}`}><H html={it.html} /><span>{it.label}</span></GlassButtonGroupItem>,
+    ])}
+  </GlassButtonGroup>
+)
+
+/* Déplier : tuiles qui s'écartent pour en laisser une s'ouvrir (questions et réponses) */
+type AccP = { items: { value: string; icon: string; title: string; subId?: string; sub?: string; body: string }[] }
+const AccV = ({ items }: AccP) => (
+  <GlassAccordion variant="tiles" keepMounted className="bc-acc w-full">
+    {items.map((it) => (
+      <GlassAccordionItem key={it.value} value={it.value}>
+        <GlassAccordionTrigger className="bc-acc-t">
+          <span className="bc-acc-i"><H html={it.icon} /></span>
+          <span className="bc-acc-l"><b>{it.title}</b><small id={it.subId}>{it.sub}</small></span>
+        </GlassAccordionTrigger>
+        <GlassAccordionContent className="bc-acc-c"><div dangerouslySetInnerHTML={{ __html: it.body }} /></GlassAccordionContent>
+      </GlassAccordionItem>
+    ))}
+  </GlassAccordion>
+)
+
+let toasterOn = false
+function toaster() {
+  if (toasterOn) return
+  toasterOn = true
+  const el = document.createElement('div')
+  el.className = 'bc-toaster'
+  document.body.appendChild(el)
+  createRoot(el).render(<GlassToaster side="top" align="center" />)
+}
+
+;(window as any).LGKit = {
+  tabs: (el: HTMLElement, p: TabsP) => mount(el, TabsV, p),
+  select: (el: HTMLElement, p: SelP) => mount(el, SelV, p),
+  button: (el: HTMLElement, p: BtnP) => mount(el, BtnV, p),
+  action: (el: HTMLElement, p: ActP) => mount(el, ActV, p),
+  group: (el: HTMLElement, p: GrpP) => mount(el, GrpV, p),
+  accordion: (el: HTMLElement, p: AccP) => mount(el, AccV, p),
+  toast: (title: string, o?: { description?: string; type?: 'success' | 'info' | 'error' }) => {
+    toaster()
+    const f = o?.type === 'success' ? toast.success : o?.type === 'error' ? toast.error : toast
+    setTimeout(() => f(title, o?.description ? { description: o.description } : undefined), 0)
+  },
+}

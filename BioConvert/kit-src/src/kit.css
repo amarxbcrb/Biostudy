@@ -1,0 +1,9 @@
+/* Tailwind sans la remise à zéro globale (elle casserait la page) : thème + utilitaires, et une remise à zéro limitée au verre du kit */
+@import 'tailwindcss/theme.css';
+@import 'tailwindcss/utilities.css';
+@source './components';
+@source './main.tsx';
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+/* remise à zéro limitée (sans couche : la page n'en a pas, ses règles l'emporteraient sinon) */
+  :where([data-glass-host],[data-glass-host] *,.bc-toaster *,[data-glass-surface] *){box-sizing:border-box;border:0 solid}
+  :where([data-glass-host]) :where(button){font:inherit;color:inherit;background:none}

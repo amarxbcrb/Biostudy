@@ -17,6 +17,8 @@
 document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();
 </script>
 <script src="/fond-ecran.js"></script>
+<link rel="stylesheet" href="kit.css?v=1">
+<script src="kit.js?v=1"></script>
 <style>
 /* BioConvert v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
    verre réservé aux commandes flottantes (en-tête, barre d'onglets, menus). Mêmes règles en clair et en sombre. */
@@ -751,6 +753,44 @@ html[data-theme] #bc .up-n button.on{box-shadow:inset 1.2px 1.6px 1px -.6px rgba
   #bc .cvc .ctl{gap:8px!important}}
 @media(max-width:389px){#bc .logo{font-size:21px}#bc .ltile{width:42px;height:42px}#bc .tb,#bc .mb{width:40px;height:40px}}
 html[data-theme] #bc .tools.gl{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== v20 : composants du kit Liquid Glass (kit.js / kit.css) à la place des imitations ===== */
+#bc.kit #nav,#bc.kit .seg.cal:has(.th),#bc.kit #bCopy,#bc.kit .bgrp,#bc.kit .swl>[data-swap]{display:none!important}
+#bc.kit .knav{position:relative;display:flex;align-items:center;padding:5px;border-radius:999px}
+#bc.kit .knav>*{width:100%}
+#bc.kit .nav{height:auto}
+#bc .knav [role=radiogroup],#bc .knav [role=tablist]{width:100%}
+#bc .knav button svg,#bc .kseg button svg{width:20px;height:20px}
+#bc .knav button{flex-direction:column;gap:2px;font-size:11px;font-weight:600}
+/* unités : la capsule reste (valeur, fenêtre d'écriture) mais invisible, la liste du kit la remplace */
+#bc .uwrap{position:relative;display:inline-flex;flex:none}
+#bc .uwrap>.ucap{position:absolute!important;inset:0;visibility:hidden;pointer-events:none}
+#bc .kselh{display:inline-flex}
+#bc .bc-sel button[aria-haspopup],#bc .bc-sel [role=combobox]{min-width:88px;height:44px;padding-inline:14px 10px;font-size:15px;font-weight:600;white-space:nowrap}
+/* ⇅ */
+#bc .swl{position:relative}
+#bc .kswap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+#bc .kswap .bc-round{width:48px;height:48px;border-radius:50%}
+#bc .kswap svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* résultat : Copier en pleine largeur, puis Enregistrer | Effacer */
+#bc.kit .acts{display:flex;flex-direction:column;gap:10px}
+#bc .kact,#bc .kgrp{width:100%}
+#bc .kact button{width:100%}
+#bc .kact svg,#bc .kgrp svg{width:18px;height:18px}
+/* accordéon */
+#bc .hp{display:block}
+#bc .bc-acc-t{display:flex;align-items:center;gap:12px;text-align:left;width:100%}
+#bc .bc-acc-i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc-tx)}
+#bc .bc-acc-i svg{width:19px;height:19px}
+#bc .bc-acc-l{display:flex;flex-direction:column;min-width:0;flex:1}
+#bc .bc-acc-l b{font-size:16px;font-weight:600}
+#bc .bc-acc-l small{font-size:13px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bc .bc-acc-c .fml,#bc .bc-acc-c .det,#bc .bc-acc-c .how{padding:4px 2px 8px}
+#bc .bc-acc-c .how ol{margin:0 0 12px;padding-left:20px;line-height:1.5}
+.bc-toaster{position:fixed;z-index:99990}
+#bc .bc-acc-t,#bc .bc-acc-t:hover{text-decoration:none!important}
+#bc .knav svg,#bc .kseg svg,#bc .kgrp svg,#bc .kact svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bc .knav button:is([aria-checked=true],[data-checked],[aria-selected=true]){color:#fff}
 </style>
 </head>
 <body>
@@ -1137,10 +1177,11 @@ $('helps').innerHTML=TABS.map((tb,i)=>`<div class="fgrp hp" data-i="${i}" hidden
 </div>`).join('');
 
 /* ---------- 8. Grandeur recherchée ---------- */
-const segSet=(seg,i)=>{if(seg._lgk)seg._lgk.select(i);seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
-const home=u=>$(u.id.replace(/^(\w+)-(\w+)-u$/,'$1-r-$2')).lastElementChild;
+const segSet=(seg,i)=>{if(seg._lgk)seg._lgk.select(i);if(seg._k)seg._k.update({value:String(i)});seg.style.setProperty('--i',i);seg.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)})};
+const wrapOf=c=>c&&c.parentElement&&c.parentElement.classList.contains('uwrap')?c.parentElement:c;
+const home=u=>$((u.classList.contains('uwrap')?u.firstElementChild:u).id.replace(/^(\w+)-(\w+)-u$/,'$1-r-$2')).lastElementChild;
 function dockUnit(){const ru=$('ru'),o=ru.firstElementChild;if(cur().conv){if(o)home(o).appendChild(o);return}
-  const tb=cur(),u=$(`${tb.id}-${S.tgt[tb.id]}-u`);if(o===u)return;if(o)home(o).appendChild(o);ru.appendChild(u)}
+  const tb=cur(),u=wrapOf($(`${tb.id}-${S.tgt[tb.id]}-u`));if(o===u)return;if(o)home(o).appendChild(o);ru.appendChild(u)}
 function setTarget(tb,k,user){
   S.tgt[tb.id]=k;segSet($(tb.id+'-cal'),tb.vars.findIndex(v=>v.k===k));
   tb.vars.forEach(v=>{const r=$(`${tb.id}-r-${v.k}`),hide=v.k===k&&!tb.conv;
@@ -1179,7 +1220,7 @@ function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:nu
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
-  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();
+  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();if(K.copy){K.copy.update({disabled:!ok});K.grp.update({items:grpItems(ok)})}
   const cv=$(tb.id+'-cvc');if(cv)cv.classList.toggle('hasres',ok);
   $(tb.id+'-det').innerHTML=ok&&tb.more?tb.more(o.ctx):'';
   const me=$(tb.id+'-mem');if(me)me.textContent=memTxt(tb);
@@ -1294,7 +1335,7 @@ function swap(id,btn){const tb=TABS.find(x=>x.id===id),q=k=>$(id+k),ua=q('-a-u')
   const svg=btn.querySelector('svg');btn._r=(btn._r||0)+180;
   if(RM)return;
   anim(svg,[{transform:`rotate(${btn._r-180}deg)`},{transform:`rotate(${btn._r}deg)`}],{duration:420,easing:EZ,fill:'forwards'});
-  LGK.pulse(btn);
+  if(!btn.closest('.kswap'))LGK.pulse(btn);
   [['-r-a',1],['-r-b',-1]].forEach(([r,d])=>anim(q(r).querySelector('.ctl'),[{transform:`translateY(${d*34}px)`,opacity:.2},{transform:'none',opacity:1}],{duration:420,easing:EZO}))}
 function clearTab(){const tb=cur();tb.vars.forEach(v=>{$(`${tb.id}-${v.k}`).value='';$(`${tb.id}-${v.k}-e`).value=''});buzz();
   if(tb.conv)setTarget(tb,'b',false);recalc();save();
@@ -1317,7 +1358,7 @@ function fold(fh){const f=fh.parentNode,fx=f.querySelector('.fx'),h0=f.classList
 
 /* ---------- 12. Fenêtre d'unité : unités nommées, puis molettes Masse | Volume ---------- */
 const upop=$('upop'),ROW=40;let ucap=null;
-const setUnit=(b,u)=>{b.value=u;b.textContent=u;ulab(b)};
+const setUnit=(b,u)=>{b.value=u;b.textContent=u;ulab(b);if(b._k)kUnit(b)};
 function pickUnit(u){if(u===ucap.value)return;setUnit(ucap,u);ucap.dispatchEvent(new Event('change',{bubbles:true}))}
 function upPair(b){const dim=b.dataset.dim,d=D[dim],u=b.value,k=u.indexOf('/'),N=Object.keys(d.r[0]),Q=Object.keys(d.r[1]);
   if(!(u in d.u)&&k>0)return[u.slice(0,k),u.slice(k+1)];
@@ -1439,13 +1480,15 @@ document.addEventListener('pointerleave',()=>{if(litEl){litEl.classList.remove('
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')set(180+Math.atan2(e.clientY-innerHeight/2,e.clientX-innerWidth/2)*57.3)},{passive:true})})();
 /* ---------- 15. Copier, enregistrer, effacer, historique ---------- */
 const pl=v=>String(v).replace(/<sub>([^<]*)<\/sub>/g,(_,d)=>d.replace(/[0-9]/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c])).replace(/<[^>]+>/g,'');
-$('bCopy').addEventListener('click',async()=>{if(!S.ok)return;const b=$('bCopy'),txt=pl(S.last.eq);
+async function doCopy(){if(!S.ok)return;const txt=pl(S.last.eq);
   try{await navigator.clipboard.writeText(txt)}
   catch(e){const a=document.createElement('textarea');a.value=txt;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
-  buzz(OK);LGK.pulse(b);setBtn(b,'check','btn_copied',true);btnTimers.set(b,setTimeout(()=>setBtn(b,'copy','btn_copy'),1600))});
+  buzz(OK)}
+$('bCopy').addEventListener('click',async()=>{if(!S.ok)return;const b=$('bCopy');await doCopy();LGK.pulse(b);setBtn(b,'check','btn_copied',true);btnTimers.set(b,setTimeout(()=>setBtn(b,'copy','btn_copy'),1600))});
 const saveHist=()=>sto.s('bioConvertHistory',JSON.stringify(S.hist));
 $('bSave').addEventListener('click',()=>{if(!S.ok)return;const{from,to}=S.last,b=$('bSave'),h=S.hist[0];buzz(OK);
   if(!(h&&h.from===from&&h.to===to&&h.tab===S.tab)){S.hist.unshift({tab:S.tab,from,to});S.hist.length=Math.min(S.hist.length,30);saveHist();renderHist();$('badge').classList.add('on')}
+  if(window.LGKit)LGKit.toast('Enregistré dans l’historique',{type:'success',description:pl(S.last.eq)});
   setBtn(b,'check','btn_saved',true);btnTimers.set(b,setTimeout(()=>setBtn(b,'bookmark','btn_save'),1600))});
 $('bClr').innerHTML=`<span class="o gl">${IC.eraser}</span><span>${t('btn_clr')}</span>`;
 $('bClr').addEventListener('click',clearTab);
@@ -1485,6 +1528,36 @@ let st={};try{st=JSON.parse(sto.g('bcv_state'))||{}}catch(e){}
 Object.entries(st).forEach(([id,v])=>{const e=id[0]!=='_'&&typeof v==='string'&&$(id);if(!e||!BC.contains(e))return;
   if(e.classList.contains('ucap')){if(fu(e.dataset.dim,v)>0)setUnit(e,v)}else if(e.matches('input'))e.value=v});
 texts();applyFx();
+/* ---------- 17. Composants du kit Liquid Glass (github.com/bilalgursen/liquid-glass, MIT) : kit.js + kit.css ---------- */
+const K={},KG=window.LGKit;
+const ka_=h=>h.replace('<svg ','<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ');
+function kUnit(b){const o=Object.keys(D[b.dataset.dim].u);if(!o.includes(b.value))o.unshift(b.value);
+  b._k.update({value:b.value,options:[...o.map(u=>({value:u,label:u})),{value:'__more',label:'Écriture et autres unités…'}]})}
+function grpItems(ok){return[{html:ka_(IC.bookmark),label:t('btn_save'),disabled:!ok,onClick:()=>$('bSave').click()},{html:ka_(IC.eraser),label:t('btn_clr'),danger:true,onClick:clearTab}]}
+if(KG){BC.classList.add('kit');
+  /* Voyager : barre d'onglets */
+  const kn=document.createElement('div');kn.className='knav gl';$('navWrap').appendChild(kn);
+  K.nav=KG.tabs(kn,{nav:1,size:'lg',label:'Navigation',value:'0',options:TABS.map((tb,i)=>({value:String(i),label:t('nav')[i],icon:ka_(IC[tb.ic])})),onChange:v=>setTab(+v)});
+  navCtl.select=i=>K.nav.update({value:String(i)});
+  /* Grandeur recherchée (Quantité) */
+  $$('.seg.cal').forEach(sg=>{if(!sg.querySelector('.th'))return;const tb=TABS.find(x=>sg.id===x.id+'-cal'),h=document.createElement('div');h.className='kseg';sg.after(h);
+    sg._k=KG.tabs(h,{label:'Grandeur recherchée',value:'0',options:tb.vars.map((v,i)=>({value:String(i),label:`${v.sh} · ${t('s_'+v.n)}`})),onChange:v=>{const k=tb.vars[+v].k;if(S.tgt[tb.id]!==k)setTarget(tb,k,true)}})});
+  /* Étirer : chaque capsule d'unité devient une liste du kit (la fenêtre d'écriture reste dans « Écriture et autres unités… ») */
+  $$('.sel.ucap:not(.u1)').forEach(b=>{const w=document.createElement('span'),h=document.createElement('span');w.className='uwrap';h.className='kselh';b.before(w);w.append(b,h);
+    b._k=KG.select(h,{label:t('a_unit'),value:b.value,options:[],onChange:v=>{if(v==='__more'){buzz(8);kUnit(b);return setTimeout(()=>upOpen(b),80)}if(v!==b.value){setUnit(b,v);b.dispatchEvent(new Event('change',{bubbles:true}))}}});kUnit(b)});
+  /* Appuyer : ⇅ */
+  $$('.swl').forEach(l=>{const o=l.querySelector('[data-swap]'),h=document.createElement('div');h.className='kswap';l.appendChild(h);
+    KG.button(h,{html:ka_(SWAP),label:t('t_swap'),round:1,onClick:e=>swap(o.dataset.swap,e.currentTarget)})});
+  /* Fusionner (Copier) et Partager (Enregistrer | Effacer) */
+  const ka=document.createElement('div'),kg=document.createElement('div');ka.className='kact';kg.className='kgrp';$('resBox').querySelector('.acts').append(ka,kg);
+  K.copy=KG.action(ka,{label:t('btn_copy'),pending:'Copie…',success:t('btn_copied'),disabled:true,icon:ka_(IC.copy),onAction:doCopy});
+  K.grp=KG.group(kg,{label:'Actions',items:grpItems(false)});
+  /* Déplier : tuiles du kit pour « À retenir » et « Comment ça marche ? » */
+  $$('.hp').forEach(hp=>{const tb=TABS[+hp.dataset.i];hp.innerHTML='';
+    KG.accordion(hp,{items:[
+      {value:'fml',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FI.i}</svg>`,title:'À retenir',subId:tb.id+'-mem',sub:'',body:`<div class="fml" id="${tb.id}-fml"></div><div class="det" id="${tb.id}-det"></div>`},
+      {value:'how',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FI.q}</svg>`,title:'Comment ça marche ?',sub:'3 étapes et un exemple',body:`<div class="how"><ol>${HINT[tb.id].map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${tb.id}">Essayer un exemple</button></div>`}]})});
+}
 $$('.seg.cal').forEach(sg=>{const th=sg.querySelector('.th');if(!th)return;const it=[...sg.querySelectorAll('button')];sg._lgk=LGK.tabs({root:sg,items:it,flat:th,onPick:i=>it[i].click()})});
 LGK.pressables('#bc :is(.ab:not(.bgrp .ab),.bgrp,.sel.ucap,.swap,.tb,.mb,.x,.ex,.up-n button,.clr,.hdel,.fold:not(.open),.itl,.okc)');LGK.controls();
 TABS.forEach(tb=>{const k=st._t&&st._t[tb.id];setTarget(tb,tb.vars.some(v=>v.k===k)?k:tb.tgt)});
