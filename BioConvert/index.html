@@ -17,8 +17,8 @@
 document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();
 </script>
 <script src="/fond-ecran.js"></script>
-<link rel="stylesheet" href="kit.css?v=3">
-<script src="kit.js?v=3"></script>
+<link rel="stylesheet" href="kit.css?v=5">
+<script src="kit.js?v=5"></script>
 <style>
 /* BioConvert v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
    verre réservé aux commandes flottantes (en-tête, barre d'onglets, menus). Mêmes règles en clair et en sombre. */
@@ -754,7 +754,7 @@ html[data-theme] #bc .up-n button.on{box-shadow:inset 1.2px 1.6px 1px -.6px rgba
 @media(max-width:389px){#bc .logo{font-size:21px}#bc .ltile{width:42px;height:42px}#bc .tb,#bc .mb{width:40px;height:40px}}
 
 /* ===== v20 : composants du kit Liquid Glass (kit.js / kit.css) à la place des imitations ===== */
-#bc.kit .seg.cal:has(.th),#bc.kit #bCopy,#bc.kit .bgrp{display:none!important}
+#bc.kit .seg.cal:has(.th),#bc.kit #bCopy{display:none!important}
 #bc.kit .knav{position:relative;display:flex;align-items:center;padding:5px;border-radius:999px}
 #bc.kit .knav>*{width:100%}
 #bc .knav [role=radiogroup],#bc .knav [role=tablist]{width:100%}
@@ -814,25 +814,6 @@ html #bc .cvc .vr{padding:22px 18px!important}
 #bc .cvc .swap{margin:-28px 0!important}
 #bc .ic,#bc .kseg svg,#bc .kact svg,#bc .bc-acc-i svg{stroke-width:1.8!important}
 #bc .rtop{padding-bottom:22px}
-#hstrip{position:fixed;z-index:99996;display:flex;align-items:center;gap:8px;height:62px;padding:0 9px;border-radius:999px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none;
-  background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);
-  box-shadow:inset 0 0 0 .75px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px -12px rgba(0,0,0,.7)}
-#hstrip::-webkit-scrollbar{display:none}
-html[data-theme=light]:not([data-wall]) #hstrip{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 .75px rgba(0,0,0,.06),0 18px 40px -14px rgba(0,0,0,.25)}
-#hstrip button{flex:none;height:44px;min-width:52px;padding:0 16px;border-radius:999px;font:600 16px/1 inherit;font-family:inherit;color:var(--tx);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.1);transition:background .2s,color .2s,transform .2s}
-html[data-theme=light]:not([data-wall]) #hstrip button{background:rgba(0,0,0,.05);box-shadow:none}
-#hstrip button.on{color:#fff;background:var(--acc);box-shadow:0 6px 16px -6px var(--acc-glow)}
-#hstrip button:active{transform:scale(.94)}
-#hstrip .hfx{flex:none;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.06)}
-html[data-theme=light]:not([data-wall]) #hstrip .hfx{background:rgba(0,0,0,.05)}
-#hstrip .hfx button{height:38px;min-width:0;padding:0 13px;font-size:14px;background:none!important;box-shadow:none!important;color:var(--tx2)}
-#hstrip .hfx button.on{color:var(--tx);background:rgba(255,255,255,.16)!important}
-html[data-theme=light]:not([data-wall]) #hstrip .hfx button.on{background:#fff!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important}
-#hstrip .hsep{flex:none;width:1px;height:28px;background:var(--sep,rgba(255,255,255,.15))}
-#hstrip .hm2{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--tx2)}
-#hstrip .hm2 .ic{width:18px;height:18px}
-#hstrip .hm{display:grid;place-items:center;padding:0;width:44px;min-width:44px;font-size:20px;color:var(--tx2)}
-#hstrip .hm .ic{width:20px;height:20px}
 
 /* ===== v23 : formes du kit (pilules, cartes 28 px, ronds), icônes d'une seule taille, lignes sans débordement ===== */
 #bc{overflow-x:clip}
@@ -869,11 +850,38 @@ html #bc .card.grp:not(.cvc) .vr{display:flex!important;flex-direction:column;al
 #bc .krow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important}
 html #bc.kit .acts{gap:18px!important}
 /* unités : panneau qui montre tout */
-#hstrip{flex-wrap:wrap;height:auto!important;max-height:min(70vh,480px);overflow-y:auto;overflow-x:hidden;padding:10px!important;border-radius:28px!important;align-content:flex-start}
-#hstrip .hfx{flex:1 1 100%!important;display:grid;grid-template-columns:1fr 1fr}
-#hstrip .hfx button{height:40px}
-#hstrip>button{flex:1 0 auto}
-#hstrip .hm2{flex:1 1 100%!important;justify-content:center}
+
+/* ===== v24 : menu d'unités du kit, une seule grande action, volets dans une carte comme le reste ===== */
+#bc .ucap.umo{visibility:hidden}
+.bc-um .bc-umt{width:100%!important;height:100%!important;padding:0 14px!important;font:600 16px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif!important}
+.bc-umc{width:min(calc(100vw - 24px),344px);max-width:calc(100vw - 24px)}
+.bc-umc{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.bc-umc [data-glass-list]{display:grid!important;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px}
+.bc-umc .w30{grid-column:span 30}.bc-umc .w15{grid-column:span 15}.bc-umc .w10{grid-column:span 10}.bc-umc .w6{grid-column:span 6}.bc-umc .w5{grid-column:span 5}
+.bc-uml{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.55;padding:9px 10px 2px}
+.bc-uml.sep{padding:0;height:1px;margin:4px 10px;background:currentColor;opacity:.14}
+.bc-umi{justify-content:center;gap:4px!important;height:38px!important;padding:0 2px!important;font-size:15px;font-weight:600!important;min-width:0}
+.bc-umi.wfx{height:36px!important;font-size:14px}
+.bc-umi.w5,.bc-umi.w6{font-size:14px;letter-spacing:-.01em}
+.bc-umi.w5 svg,.bc-umi.w6 svg{display:none}
+.bc-umi.bc-on{background:#0a84ff!important;color:#fff!important}
+.bc-umi svg{width:15px!important;height:15px!important}
+/* actions : Copier (grande action) puis Enregistrer | Effacer en boutons simples */
+#bc .acts .kact{width:100%;min-height:48px}
+html #bc.kit .acts{gap:12px!important}
+#bc .acts .bgrp{min-height:50px}
+#bc .bgrp .ab{font-size:15px;font-weight:600;gap:8px;color:var(--tx)}
+#bc .bgrp #bClr{color:#ff453a}
+html[data-theme=light] #bc .bgrp #bClr{color:#ff3b30}
+#bc .bgrp .ab .o{width:auto;height:auto;background:none!important;box-shadow:none!important;font-size:19px}
+/* À retenir / Comment ça marche : une carte avec deux lignes, comme les autres cartes */
+html #bc .hp.fgrp{background:var(--k-card)!important;box-shadow:var(--k-card-rim),var(--k-card-sh)!important;-webkit-backdrop-filter:blur(3px) saturate(150%)!important;backdrop-filter:blur(3px) saturate(150%)!important;border-radius:28px!important;overflow:hidden!important;gap:0!important}
+html #bc .hp .fold{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;overflow:visible}
+html #bc .hp .fold+.fold::before{display:block!important;content:"";position:absolute;top:0;left:78px;right:18px;border-top:.5px solid var(--sep)}
+#bc .hp .fh{min-height:80px;padding:14px 18px;gap:16px}
+#bc .hp .ft b{font-size:17px;font-weight:600}
+#bc .hp .ft small{font-size:15px}
+#bc .hp .fx>div{padding:0 20px 22px 78px}
 </style>
 </head>
 <body>
@@ -1305,7 +1313,7 @@ function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:nu
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
-  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();if(K.copy){K.copy.update({disabled:!ok});K.save.update({disabled:!ok})}
+  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();if(K.copy)K.copy.update({disabled:!ok})
   const cv=$(tb.id+'-cvc');if(cv)cv.classList.toggle('hasres',ok);
   $(tb.id+'-det').innerHTML=ok&&tb.more?tb.more(o.ctx):'';
   const me=$(tb.id+'-mem');if(me)me.textContent=memTxt(tb);
@@ -1443,7 +1451,7 @@ function fold(fh){const f=fh.parentNode,fx=f.querySelector('.fx'),h0=f.classList
 
 /* ---------- 12. Fenêtre d'unité : unités nommées, puis molettes Masse | Volume ---------- */
 const upop=$('upop'),ROW=40;let ucap=null;
-const setUnit=(b,u)=>{b.value=u;b.textContent=u;ulab(b);if(b._k)kUnit(b)};
+const setUnit=(b,u)=>{b.value=u;b.textContent=u;ulab(b)};
 function pickUnit(u){if(u===ucap.value)return;setUnit(ucap,u);ucap.dispatchEvent(new Event('change',{bubbles:true}))}
 function upPair(b){const dim=b.dataset.dim,d=D[dim],u=b.value,k=u.indexOf('/'),N=Object.keys(d.r[0]),Q=Object.keys(d.r[1]);
   if(!(u in d.u)&&k>0)return[u.slice(0,k),u.slice(k+1)];
@@ -1495,8 +1503,7 @@ function upClose(){if(upop.hidden||!ucap)return;const b=ucap;ucap=null;b.classLi
 document.addEventListener('click',e=>{const el=e.target;
   if(el.closest('[data-hap]'))return;
   if(el.closest('#hstrip'))return;
-  const cap=el.closest('.ucap');if(cap){buzz(8);if(cap.classList.contains('u1')||cap.classList.contains('u0')){hsClose();ucap===cap?upClose():upOpen(cap)}else{upClose();hsCap===cap?hsClose():hsOpen(cap)}return}
-  if(hsCap)hsClose();
+  const cap=el.closest('.ucap');if(cap){buzz(8);if(UM)umOpen(cap);else ucap===cap?upClose():upOpen(cap);return}
   const fx=el.closest('#upop [data-fx]');if(fx){if(ucap)setFx(ucap,fx.dataset.fx);return}
   const unit=el.closest('#upop [data-u]');if(unit){buzz(8);pickUnit(unit.dataset.u);upClose();return}
   const item=el.closest('.up-it');if(item){toItem(item.parentElement,item,'smooth');return}
@@ -1565,40 +1572,32 @@ document.addEventListener('pointerleave',()=>{if(litEl){litEl.classList.remove('
  function step(){raf=0;ang+=(want-ang)*.18;root.style.setProperty('--la',ang.toFixed(1)+'deg');if(Math.abs(want-ang)>.3)raf=requestAnimationFrame(step)}
  if(RM)return;
  addEventListener('pointermove',e=>{if(e.pointerType==='mouse')set(180+Math.atan2(e.clientY-innerHeight/2,e.clientX-innerWidth/2)*57.3)},{passive:true})})();
-/* ---------- 14b. Bande d'unités : s'ouvre en largeur depuis la capsule, choix en une touche ; « ⋯ » = écriture et unités composées ---------- */
-const hs=document.createElement('div');hs.id='hstrip';hs.hidden=true;hs.setAttribute('role','listbox');BC.appendChild(hs);
-let hsCap=null;
-function hsOpen(b){hsCap=b;b.classList.add('open');
+/* ---------- 14b. Unités : UN SEUL menu du kit (GlassDropdownMenu) pour toute la page ; son bouton se pose sur la capsule touchée,
+   la liste sort de lui ; écriture, unités, masse et volume s'y choisissent en une touche, sans 2e fenêtre ---------- */
+let UM=null,umCap=null,umT=0;
+function umEnd(){clearTimeout(umT);if(UM.props.open)return;if(umCap)umCap.classList.remove('umo');umCap=null;if(UM.props.shown)UM.update({shown:false})}
+const umPair=b=>{const dim=b.dataset.dim,p=upPair(b),f=fu(dim,b.value);return !(b.value in D[dim].u)||Math.abs(fu(dim,p[0]+'/'+p[1])/f-1)<1e-9?p:['g','L']};
+function umItems(b){const d=D[b.dataset.dim],sci=(FX[b.id.replace(/-u$/,'')]||FXD)==='sci',cur=b.value,L=[];
+  L.push({t:'item',v:'fx:std',l:'1,5',on:!sci,keep:1,c:'w15 wfx'},{t:'item',v:'fx:sci',l:'1,5 × 10ⁿ',on:sci,keep:1,c:'w15 wfx'});
+  if(b.classList.contains('u0'))return L;
+  L.push({t:'label',l:'',c:'w30 sep'});Object.keys(d.u).forEach(u=>L.push({t:'item',v:'u:'+u,l:u,on:u===cur,c:Object.keys(d.u).length>6?'w6':'w10'}));
+  if(d.r){const comp=!(cur in d.u),[n,q]=umPair(b);
+    L.push({t:'label',l:t(d.lab[0])+' / '+t(d.lab[1]),c:'w30'});Object.keys(d.r[0]).forEach(k=>L.push({t:'item',v:'n:'+k,l:k,on:comp&&k===n,keep:1,c:'w5'}));
+    Object.keys(d.r[1]).forEach(k=>L.push({t:'item',v:'q:'+k,l:'/'+k,on:comp&&k===q,keep:1,c:'w6'}))}
+  return L}
+function umPick(v){const b=umCap;if(!b)return;buzz(8);const i=v.indexOf(':'),k=v.slice(0,i),x=v.slice(i+1);
+  if(k==='fx')setFx(b,x);
+  else{const p=umPair(b),u=k==='n'?x+'/'+p[1]:k==='q'?p[0]+'/'+x:x;if(u!==b.value){setUnit(b,u);b.dispatchEvent(new Event('change',{bubbles:true}))}}
+  UM.update({label:b.textContent,items:umItems(b)})}
+function umOpen(b){if(umCap){if(UM.props.open)UM.update({open:false});return}
   const act=document.activeElement;if(act&&act.matches&&act.matches('input'))act.blur();
-  const named=Object.keys(D[b.dataset.dim].u),cur=b.value,list=named.includes(cur)?named:[cur,...named];
-  hs.setAttribute('aria-label',t('a_unit'));
-  const d=D[b.dataset.dim],sci=(FX[b.id.replace(/-u$/,'')]||FXD)==='sci';
-  hs.innerHTML=`<span class="hfx" role="group" aria-label="Écriture"><button type="button" data-hfx="std"${sci?'':' class="on"'}>1,5</button><button type="button" data-hfx="sci"${sci?' class="on"':''}>1,5 × 10ⁿ</button></span>`
-   +list.map(u=>`<button type="button" role="option" data-hu="${esc(u)}"${u===cur?' class="on" aria-selected="true"':''}>${esc(u)}</button>`).join('')
-   +(d.r?`<button type="button" class="hm2" data-hmore>${IC.dots}<span>${t(d.lab[0])} / ${t(d.lab[1])}</span></button>`:'');
-  hs.hidden=false;
-  const r=b.getBoundingClientRect(),vw=innerWidth,W=Math.min(vw-24,440),L=Math.max(12,Math.min(vw-12-W,r.right-W)),vv=window.visualViewport,vh=vv?vv.height:innerHeight;
-  hs.style.width=W+'px';hs.style.left=L+'px';const H=hs.offsetHeight;
-  const below=r.bottom+8+H<=vh-8||r.top-8-H<8,T=below?Math.min(vh-8-H,r.bottom+8):r.top-8-H;hs.style.top=Math.max(8,T)+'px';
-  if(RM)return;
-  const T2=parseFloat(hs.style.top),ci=`inset(${Math.max(0,r.top-T2)}px ${Math.max(0,L+W-r.right)}px ${Math.max(0,T2+H-r.bottom)}px ${Math.max(0,r.left-L)}px round 999px)`;hs._ci=ci;
-  anim(hs,[{clipPath:ci,opacity:.5},{clipPath:'inset(0 0 0 0 round 28px)',opacity:1}],{duration:520,easing:'cubic-bezier(.32,.72,0,1)'},'vis');
-  const cx=r.left+r.width/2;
-  [...hs.children].forEach(c=>{const d=(c.getBoundingClientRect().left+c.offsetWidth/2-cx);
-    anim(c,[{transform:`translate(${-d*.25}px,-6px) scale(.8)`,opacity:0,filter:'blur(4px)'},{transform:'none',opacity:1,filter:'blur(0)'}],{duration:440,delay:40+Math.min(Math.abs(d),400)*.25,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'backwards'},'in')})}
-function hsClose(){if(!hsCap)return;const b=hsCap;hsCap=null;b.classList.remove('open');
-  if(RM){hs.hidden=true;return}
-  const an=anim(hs,[{clipPath:'inset(0 0 0 0 round 28px)',opacity:1},{clipPath:hs._ci||'inset(50% round 999px)',opacity:0}],{duration:220,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'},'vis');
-  if(an)an.onfinish=()=>{if(!hsCap){hs.hidden=true;an.cancel()}};else hs.hidden=true}
-hs.addEventListener('click',e=>{const x=e.target.closest('button');if(!x||!hsCap)return;const b=hsCap;
-  if(x.dataset.hmore!==undefined){buzz(8);hsClose();setTimeout(()=>upOpen(b),60);return}
-  if(x.dataset.hfx){x.parentNode.querySelectorAll('button').forEach(o=>o.classList.toggle('on',o===x));setFx(b,x.dataset.hfx);return}
-  buzz(8);const u=x.dataset.hu;hs.querySelectorAll('.on').forEach(o=>o.classList.remove('on'));x.classList.add('on');
-  if(u!==b.value){setUnit(b,u);b.dispatchEvent(new Event('change',{bubbles:true}))}
-  setTimeout(hsClose,140)});
-addEventListener('keydown',e=>{if(e.key==='Escape')hsClose()});
-addEventListener('resize',()=>{if(hsCap)hsClose()});
-(root.classList.contains('bscroll')?document.body:window).addEventListener('scroll',()=>{if(hsCap)hsClose()},{passive:true});
+  const r=b.getBoundingClientRect();umCap=b;b.classList.add('umo');
+  const vh=VV?VV.height:innerHeight,its=umItems(b),d=D[b.dataset.dim],nu=Object.keys(d.u).length,need=b.classList.contains('u0')?100:130+Math.ceil(nu/(nu>6?5:3))*41+(d.r?27+82:0),below=vh-r.bottom-30;
+  UM.update({shown:true,open:false,label:b.textContent,x:r.left,y:r.top,w:r.width,h:r.height,items:its,side:below<need&&r.top-30>below?'top':'bottom'});
+  requestAnimationFrame(()=>{if(umCap===b)UM.update({open:true})})}
+function umClose(){if(umCap&&UM.props.open)UM.update({open:false})}
+addEventListener('resize',()=>{if(innerWidth!==lastW)umClose()});
+(root.classList.contains('bscroll')?document.body:window).addEventListener('scroll',umClose,{passive:true});
 /* ---------- 15. Copier, enregistrer, effacer, historique ---------- */
 const pl=v=>String(v).replace(/<sub>([^<]*)<\/sub>/g,(_,d)=>d.replace(/[0-9]/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c])).replace(/<[^>]+>/g,'');
 async function doCopy(){if(!S.ok)return;const txt=pl(S.last.eq);
@@ -1652,22 +1651,23 @@ texts();applyFx();
 /* ---------- 17. Composants du kit Liquid Glass (github.com/bilalgursen/liquid-glass, MIT) : kit.js + kit.css ---------- */
 const K={},KG=window.LGKit;
 const ka_=h=>h.replace('<svg ','<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ');
-function kUnit(b){const o=Object.keys(D[b.dataset.dim].u);if(!o.includes(b.value))o.unshift(b.value);
-  b._k.update({value:b.value,options:[...o.map(u=>({value:u,label:u})),{value:'__more',label:'Écriture et autres unités…'}]})}
 if(KG){BC.classList.add('kit');
+  /* le verre du kit se dessine juste après le premier affichage : la page répond tout de suite */
+  const kq=[];
   /* Grandeur recherchée (Quantité) */
   $$('.seg.cal').forEach(sg=>{if(!sg.querySelector('.th'))return;const tb=TABS.find(x=>sg.id===x.id+'-cal'),h=document.createElement('div');h.className='kseg';sg.after(h);
-    sg._k=KG.tabs(h,{label:'Grandeur recherchée',value:'0',options:tb.vars.map((v,i)=>({value:String(i),label:t('s_'+v.n),icon:`<b class="ksym" style="color:var(--c-${DC[v.dim]})">${v.sh}</b>`})),onChange:v=>{const k=tb.vars[+v].k;if(S.tgt[tb.id]!==k)setTarget(tb,k,true)}})});
+    kq.push(()=>sg._k=KG.tabs(h,{label:'Grandeur recherchée',value:String(Math.max(0,tb.vars.findIndex(v=>v.k===S.tgt[tb.id]))),options:tb.vars.map((v,i)=>({value:String(i),label:t('s_'+v.n),icon:`<b class="ksym" style="color:var(--c-${DC[v.dim]})">${v.sh}</b>`})),onChange:v=>{const k=tb.vars[+v].k;if(S.tgt[tb.id]!==k)setTarget(tb,k,true)}}))});
   /* chaque grande action a son « sweep » : la page se penche, puis une vague framboise la traverse au succès */
-  const mk=c=>{const e=document.createElement('div');e.className=c;return e},ka=mk('kact'),kr=mk('krow'),ks=mk('kact'),kc=mk('kact');kr.append(ka,kc);$('resBox').querySelector('.acts').append(kr,ks);
-  K.copy=KG.action(ka,{label:t('btn_copy'),pending:'Copie…',success:t('btn_copied'),disabled:true,icon:ka_(IC.copy),sweep:true,from:'center',onAction:doCopy});
-  K.save=KG.action(ks,{label:t('btn_save'),pending:'Enregistrement…',success:t('btn_saved'),disabled:true,icon:ka_(IC.bookmark),tone:'clear',sweep:true,from:'bottom',onAction:()=>$('bSave').click()});
-  K.clr=KG.action(kc,{label:t('btn_clr'),pending:'Effacement…',success:'Effacé',icon:ka_(IC.eraser),tone:'danger',sweep:true,from:'top',onAction:clearTab});
-  /* Déplier : tuiles du kit pour « À retenir » et « Comment ça marche ? » */
-  $$('.hp').forEach(hp=>{const tb=TABS[+hp.dataset.i];hp.innerHTML='';
-    KG.accordion(hp,{items:[
-      {value:'fml',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FI.i}</svg>`,title:'À retenir',subId:tb.id+'-mem',sub:'',body:`<div class="fml" id="${tb.id}-fml"></div><div class="det" id="${tb.id}-det"></div>`},
-      {value:'how',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${FI.q}</svg>`,title:'Comment ça marche ?',sub:'3 étapes et un exemple',body:`<div class="how"><ol>${HINT[tb.id].map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="ex" data-ex="${tb.id}">Essayer un exemple</button></div>`}]})});
+  /* une seule grande action : Copier (sweep) ; Enregistrer et Effacer restent des boutons simples */
+  const ka=document.createElement('div');ka.className='kact';$('resBox').querySelector('.acts').prepend(ka);
+  kq.push(()=>{K.copy=KG.action(ka,{label:t('btn_copy'),pending:'Copie…',success:t('btn_copied'),disabled:true,icon:ka_(IC.copy),sweep:true,from:'center',onAction:doCopy});K.copy.update({disabled:!S.ok})});
+  /* menu des unités (une seule instance) */
+  const um=document.createElement('div');document.body.appendChild(um);
+  kq.push(()=>UM=KG.umenu(um,{open:false,shown:false,label:'',x:0,y:0,w:0,h:0,items:[],onPick:umPick,
+    onOpen:o=>{if(!o||umCap){UM.update({open:o});clearTimeout(umT);if(!o)umT=setTimeout(umEnd,900)}},
+    onDone:o=>{if(!o)umEnd()}}));
+  requestAnimationFrame(()=>setTimeout(()=>kq.forEach(f=>f()),60));
+
 }
 $$('.seg.cal').forEach(sg=>{const th=sg.querySelector('.th');if(!th)return;const it=[...sg.querySelectorAll('button')];sg._lgk=LGK.tabs({root:sg,items:it,flat:th,onPick:i=>it[i].click()})});
 LGK.pressables('#bc :is(.ab:not(.bgrp .ab),.bgrp,.sel.ucap,.swap,.tb,.mb,.x,.ex,.up-n button,.clr,.hdel,.fold:not(.open),.itl,.okc)');LGK.controls();

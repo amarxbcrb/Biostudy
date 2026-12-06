@@ -10,6 +10,7 @@ import { GlassTabs, GlassButton, GlassActionButton, GlassButtonGroup, GlassButto
 import { GlassSelect } from './components/liquid-glass/glass-select'
 import { GlassAccordion, GlassAccordionItem, GlassAccordionTrigger, GlassAccordionContent } from './components/liquid-glass/glass-accordion'
 import { GlassToaster, toast } from './components/liquid-glass/glass-toast'
+import { GlassDropdownMenu, GlassDropdownMenuTrigger, GlassDropdownMenuContent, GlassDropdownMenuItem } from './components/liquid-glass/glass-dropdown-menu'
 
 const H = ({ html, className = '' }: { html: string; className?: string }) => <span className={`contents ${className}`} dangerouslySetInnerHTML={{ __html: html }} />
 
@@ -81,6 +82,24 @@ const AccV = ({ items }: AccP) => (
   </GlassAccordion>
 )
 
+/* Unités : un seul menu du kit pour toute la page ; son bouton se pose sur la capsule touchée,
+   la liste sort de lui (cou de verre qui s'amincit puis casse) et tout s'y choisit en une touche */
+type UMItem = { t: 'label' | 'item'; v?: string; l: string; on?: boolean; keep?: boolean; c?: string }
+type UMP = { open: boolean; shown: boolean; label: string; x: number; y: number; w: number; h: number; items: UMItem[]; side?: 'top' | 'bottom'; onPick: (v: string) => void; onOpen: (o: boolean) => void; onDone: (o: boolean) => void }
+const CHK = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+const UMV = (p: UMP) => (
+  <div className="bc-um" style={{ position: 'fixed', left: p.x, top: p.y, width: p.w, height: p.h, zIndex: 99990, visibility: p.shown ? 'visible' : 'hidden' }}>
+    <GlassDropdownMenu tempo="quick" open={p.open} onOpenChange={(o) => p.onOpen(o)} onOpenChangeComplete={p.onDone}>
+      <GlassDropdownMenuTrigger className="bc-umt">{p.label}</GlassDropdownMenuTrigger>
+      <GlassDropdownMenuContent align="end" side={p.side || 'bottom'} collisionPadding={10} className="bc-umc">
+        {p.items.map((it, i) => it.t === 'label'
+          ? <div key={'l' + i} data-glass-item="" className={`bc-uml ${it.c || ''}`}>{it.l}</div>
+          : <GlassDropdownMenuItem key={it.v} value={it.v} closeOnSelect={!it.keep} onSelect={() => p.onPick(it.v!)} className={`bc-umi ${it.on ? 'bc-on' : ''} ${it.c || ''}`}>{it.on ? CHK : null}<span>{it.l}</span></GlassDropdownMenuItem>)}
+      </GlassDropdownMenuContent>
+    </GlassDropdownMenu>
+  </div>
+)
+
 let toasterOn = false
 function toaster() {
   if (toasterOn) return
@@ -98,6 +117,7 @@ function toaster() {
   action: (el: HTMLElement, p: ActP) => mount(el, ActV, p),
   group: (el: HTMLElement, p: GrpP) => mount(el, GrpV, p),
   accordion: (el: HTMLElement, p: AccP) => mount(el, AccV, p),
+  umenu: (el: HTMLElement, p: UMP) => mount(el, UMV, p),
   toast: (title: string, o?: { description?: string; type?: 'success' | 'info' | 'error' }) => {
     toaster()
     const f = o?.type === 'success' ? toast.success : o?.type === 'error' ? toast.error : toast
