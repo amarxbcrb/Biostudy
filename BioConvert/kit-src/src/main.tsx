@@ -26,7 +26,7 @@ type TabsP = { options: { value: string; label: string; icon?: string }[]; value
 const TabsV = ({ options, value, onChange, label, size = 'md', nav }: TabsP) => (
   <GlassTabs aria-label={label} size={size} value={value} onValueChange={onChange}
     className={nav ? 'bc-nav w-full' : 'bc-seg w-full'}
-    highlightClassName={nav ? 'bg-[#c23558] dark:bg-[#b02a4e]' : 'bg-white dark:bg-neutral-700'}
+    highlightClassName={nav ? 'bg-[#0a84ff] dark:bg-[#0a6fd8]' : 'bg-white dark:bg-neutral-700'}
     options={options.map((o) => ({ value: o.value, label: o.label, ...(o.icon ? { icon: <H html={o.icon} /> } : {}) }))} />
 )
 
@@ -43,12 +43,12 @@ const BtnV = ({ html, label, onClick, size = 'lg', disabled, round }: BtnP) => (
 )
 
 /* Fusionner : Copier → Copie… → Copié ✓ */
-/* sweep : la page se penche puis une vague framboise la traverse quand l'action réussit */
-const SWEEP_COLORS = ['#3a0a18', '#8e1d3a', '#d23f63', '#ff9db5']
+/* sweep : la page se penche puis une vague bleue la traverse quand l'action réussit */
+const SWEEP_COLORS = ['#04122b', '#0a3f8f', '#0a84ff', '#8ec5ff']
 type ActP = { label: string; pending: string; success: string; onAction: () => unknown; disabled?: boolean; icon?: string; tone?: 'accent' | 'clear' | 'danger'; sweep?: boolean; from?: 'top' | 'bottom' | 'left' | 'right' | 'center' }
 const ActV = ({ label, pending, success, onAction, disabled, icon, tone = 'accent', sweep, from = 'center' }: ActP) => (
   <GlassActionButton material={tone === 'accent' ? 'tinted' : 'clear'} size="lg" disabled={disabled}
-    className={`bc-act bc-${tone} w-full ${tone === 'accent' ? 'bg-[#c23558] text-white' : tone === 'danger' ? 'text-[#e5484d]' : ''}`}
+    className={`bc-act bc-${tone} w-full ${tone === 'accent' ? 'bg-[#0a84ff] text-white' : tone === 'danger' ? 'text-[#e5484d]' : ''}`}
     pendingLabel={pending} successLabel={success} resetAfter={1600} onAction={onAction}
     {...(sweep ? { sweep: { from, colors: SWEEP_COLORS } } : {})}
     {...(icon ? { icon: <H html={icon} /> } : {})}>{label}</GlassActionButton>
