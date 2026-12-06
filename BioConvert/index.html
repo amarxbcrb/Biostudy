@@ -894,6 +894,15 @@ html[data-theme=light] #bc #resBox.ok .okc{background:radial-gradient(circle at 
 #upop{will-change:clip-path}
 #bc .cvc .itl .ic{width:22px;height:22px}
 @media(min-width:1024px) and (min-height:600px){#bc .stage>.hero{grid-row:1;grid-column:1;padding-top:24px!important}}
+/* v27 : boîtes = matière de GlassCard (github.com/bilalgursen/liquid-glass, MIT) : mêmes valeurs, en CSS
+   sombre : #282828 à 62 %, flou 3 px saturé 150 %, ligne blanche à 45 % de 0,95 px juste à l'intérieur, contour noir à 17 % ;
+   clair : blanc à 85 %, sans ligne ; ombre en deux couches ; rayon 28 px ; la carte ne réagit pas au pointeur */
+html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){--gcard-sh:0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08);
+  background:rgba(40,40,40,.62)!important;-webkit-backdrop-filter:blur(3px) saturate(150%)!important;backdrop-filter:blur(3px) saturate(150%)!important;
+  box-shadow:inset 0 0 0 .95px rgba(255,255,255,.45),0 0 0 .1px rgba(0,0,0,.17),var(--gcard-sh)!important;border:0!important;border-radius:28px!important}
+html[data-theme=light]:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){background:rgba(255,255,255,.85)!important;box-shadow:var(--gcard-sh)!important}
+html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp)::before,html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp)::after{display:none!important}
+html:not([data-wall]) #bc .hp.fgrp .fold{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 </style>
 </head>
 <body>
