@@ -43,10 +43,15 @@ const BtnV = ({ html, label, onClick, size = 'lg', disabled, round }: BtnP) => (
 )
 
 /* Fusionner : Copier → Copie… → Copié ✓ */
-type ActP = { label: string; pending: string; success: string; onAction: () => Promise<unknown>; disabled?: boolean; icon?: string }
-const ActV = ({ label, pending, success, onAction, disabled, icon }: ActP) => (
-  <GlassActionButton material="tinted" size="lg" className="bc-act w-full bg-[#c23558] text-white" disabled={disabled}
-    pendingLabel={pending} successLabel={success} resetAfter={1600} onAction={onAction} {...(icon ? { icon: <H html={icon} /> } : {})}>{label}</GlassActionButton>
+/* sweep : la page se penche puis une vague framboise la traverse quand l'action réussit */
+const SWEEP_COLORS = ['#3a0a18', '#8e1d3a', '#d23f63', '#ff9db5']
+type ActP = { label: string; pending: string; success: string; onAction: () => unknown; disabled?: boolean; icon?: string; tone?: 'accent' | 'clear' | 'danger'; sweep?: boolean; from?: 'top' | 'bottom' | 'left' | 'right' | 'center' }
+const ActV = ({ label, pending, success, onAction, disabled, icon, tone = 'accent', sweep, from = 'center' }: ActP) => (
+  <GlassActionButton material={tone === 'accent' ? 'tinted' : 'clear'} size="lg" disabled={disabled}
+    className={`bc-act bc-${tone} w-full ${tone === 'accent' ? 'bg-[#c23558] text-white' : tone === 'danger' ? 'text-[#e5484d]' : ''}`}
+    pendingLabel={pending} successLabel={success} resetAfter={1600} onAction={onAction}
+    {...(sweep ? { sweep: { from, colors: SWEEP_COLORS } } : {})}
+    {...(icon ? { icon: <H html={icon} /> } : {})}>{label}</GlassActionButton>
 )
 
 /* Partager : plusieurs actions dans un seul corps de verre */

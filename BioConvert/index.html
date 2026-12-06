@@ -17,8 +17,8 @@
 document.documentElement.dataset.theme=th&&g('bioConvertThemePeriod')===(h>=7&&h<20?'day':'night')?th:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';})();
 </script>
 <script src="/fond-ecran.js"></script>
-<link rel="stylesheet" href="kit.css?v=1">
-<script src="kit.js?v=1"></script>
+<link rel="stylesheet" href="kit.css?v=2">
+<script src="kit.js?v=2"></script>
 <style>
 /* BioConvert v14 : langage iOS 27. Fond plat, groupes pleins façon Réglages,
    verre réservé aux commandes flottantes (en-tête, barre d'onglets, menus). Mêmes règles en clair et en sombre. */
@@ -791,6 +791,20 @@ html[data-theme] #bc .tools.gl{background:none!important;box-shadow:none!importa
 #bc .bc-acc-t,#bc .bc-acc-t:hover{text-decoration:none!important}
 #bc .knav svg,#bc .kseg svg,#bc .kgrp svg,#bc .kact svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bc .knav button:is([aria-checked=true],[data-checked],[aria-selected=true]){color:#fff}
+
+/* ===== v21 : en-tête épuré, icônes alignées avec leur texte, trois actions avec sweep ===== */
+#bc .hero{min-height:0!important;padding:4px 4px 6px!important}
+#bc .hero h1{margin-top:6px!important;max-width:none!important}
+#bc .hs{max-width:none!important}
+html #bc .cvc .vr{grid-template-columns:40px minmax(0,1fr)!important;row-gap:12px!important}
+#bc .cvc .itl{grid-row:1!important;align-self:center!important;margin:0!important;width:40px;height:40px;border-radius:13px;font-size:20px}
+#bc .cvc .lb{grid-column:2;grid-row:1;align-self:center;display:flex;align-items:center;min-height:40px}
+#bc .cvc .ctl{grid-column:1/-1!important;grid-row:2}
+#bc .vr .lb{align-self:center}
+#bc .ic,#bc .knav svg,#bc .kseg svg,#bc .kact svg,#bc .bc-acc-i svg,#bc .kswap svg{stroke-width:1.9!important}
+#bc .krow{display:grid;grid-template-columns:1fr;gap:14px}
+#bc.kit .acts{gap:14px!important;padding-top:6px}
+#bc .bc-acc-t{align-items:center!important}
 </style>
 </head>
 <body>
@@ -798,7 +812,7 @@ html[data-theme] #bc .tools.gl{background:none!important;box-shadow:none!importa
 <div class="mesh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 
 <header><div class="hin">
-  <div class="logo-c"><span class="ltile" data-ic="flask" aria-hidden="true"></span><div class="logo">Bio<i>Convert</i></div></div>
+  <div class="logo-c"><div class="logo">Bio<i>Convert</i></div></div>
   <div class="hact">
     <div class="tools gl">
       <button class="tb" id="histBtn" type="button" data-tk="t_hist" data-ic="hist"><i id="badge" class="badge"></i></button>
@@ -811,7 +825,7 @@ html[data-theme] #bc .tools.gl{background:none!important;box-shadow:none!importa
 <div class="shell" id="shell">
   <main class="stage" id="card">
     <div class="thead"><div class="roll rnb" aria-hidden="true"><div id="rn"></div></div><div class="roll rttl"><div id="rtt"></div></div></div>
-    <section class="hero" id="hero"><div class="hill" id="hill" aria-hidden="true"></div><span class="hb"><i></i>Outils de laboratoire</span><h1 id="hrT"></h1><p class="hs" id="hrS"></p></section>
+    <section class="hero" id="hero"><h1 id="hrT"></h1><p class="hs" id="hrS"></p></section>
     <div id="views" style="display:contents"></div>
     <div class="side" id="side">
     <p class="gh" id="rsgh" data-key="result"></p>
@@ -1220,7 +1234,7 @@ function show(v,o){const ok=v!=null,was=S.ok,tb=cur();S.ok=ok;S.last=ok?o.rec:nu
   const kv=ok?fmt(v):'';if(ok&&kv!==S.kick&&!S.inTab)anim($$('.rnb svg')[S.tab],[{transform:'none'},{transform:'scale(1.1) rotate(-3deg)',offset:.35},{transform:'scale(.97)',offset:.7},{transform:'none'}],{duration:560,easing:'ease-out'},'kick');S.kick=kv;
   if(ok&&!was&&!tb.conv&&!S.inTab)anim($('num'),[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:EZO},'in');
   const tp=$('tip');tp.classList.toggle('err',!!o.err);tp.classList.toggle('warn',!!o.warn);tp.innerHTML=o.err||o.warn?`${IC.warn}<span>${esc(o.tip)}</span>`:'';
-  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();if(K.copy){K.copy.update({disabled:!ok});K.grp.update({items:grpItems(ok)})}
+  $('bCopy').disabled=$('bSave').disabled=!ok;resetBtns();if(K.copy){K.copy.update({disabled:!ok});K.save.update({disabled:!ok})}
   const cv=$(tb.id+'-cvc');if(cv)cv.classList.toggle('hasres',ok);
   $(tb.id+'-det').innerHTML=ok&&tb.more?tb.more(o.ctx):'';
   const me=$(tb.id+'-mem');if(me)me.textContent=memTxt(tb);
@@ -1290,10 +1304,10 @@ const ILL=[
    <path d="M246 196l30 60" stroke="var(--ill-a)" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>`,
   DISH(CRYST)];
 function heroSet(i,dir){$('hrT').textContent=t('tabs')[i];$('hrS').textContent=HS[i];
-  const h=$('hill');h.innerHTML=`<svg viewBox="0 0 300 360" role="presentation">${ILLD}${TUBES}${ILL[i]}</svg>`;
+  const h=$('hill');if(h)h.innerHTML=`<svg viewBox="0 0 300 360" role="presentation">${ILLD}${TUBES}${ILL[i]}</svg>`;
   const ht=$('hrT');ht.style.fontSize='';let fz=parseFloat(getComputedStyle(ht).fontSize);while(ht.scrollWidth>ht.clientWidth+1&&fz>24){fz-=2;ht.style.fontSize=fz+'px'}
   if(dir===undefined)return;
-  anim(h,[{opacity:0,transform:`translateX(${(dir||1)*40}px) scale(.94)`,filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:760,easing:'cubic-bezier(.22,1,.36,1)'},'tab');
+  if(h)anim(h,[{opacity:0,transform:`translateX(${(dir||1)*40}px) scale(.94)`,filter:'blur(8px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:760,easing:'cubic-bezier(.22,1,.36,1)'},'tab');
   [$('hrT'),$('hrS')].forEach((e,k)=>anim(e,[{opacity:0,transform:'translateY(14px)',filter:'blur(6px)'},{opacity:1,transform:'none',filter:'blur(0)'}],{duration:620,delay:k*70,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'},'tab'))}
 
 /* ---------- 10. Onglets : état posé tout de suite, seule l'entrée est animée (annulable) ---------- */
@@ -1533,7 +1547,6 @@ const K={},KG=window.LGKit;
 const ka_=h=>h.replace('<svg ','<svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ');
 function kUnit(b){const o=Object.keys(D[b.dataset.dim].u);if(!o.includes(b.value))o.unshift(b.value);
   b._k.update({value:b.value,options:[...o.map(u=>({value:u,label:u})),{value:'__more',label:'Écriture et autres unités…'}]})}
-function grpItems(ok){return[{html:ka_(IC.bookmark),label:t('btn_save'),disabled:!ok,onClick:()=>$('bSave').click()},{html:ka_(IC.eraser),label:t('btn_clr'),danger:true,onClick:clearTab}]}
 if(KG){BC.classList.add('kit');
   /* Voyager : barre d'onglets */
   const kn=document.createElement('div');kn.className='knav gl';$('navWrap').appendChild(kn);
@@ -1549,9 +1562,11 @@ if(KG){BC.classList.add('kit');
   $$('.swl').forEach(l=>{const o=l.querySelector('[data-swap]'),h=document.createElement('div');h.className='kswap';l.appendChild(h);
     KG.button(h,{html:ka_(SWAP),label:t('t_swap'),round:1,onClick:e=>swap(o.dataset.swap,e.currentTarget)})});
   /* Fusionner (Copier) et Partager (Enregistrer | Effacer) */
-  const ka=document.createElement('div'),kg=document.createElement('div');ka.className='kact';kg.className='kgrp';$('resBox').querySelector('.acts').append(ka,kg);
-  K.copy=KG.action(ka,{label:t('btn_copy'),pending:'Copie…',success:t('btn_copied'),disabled:true,icon:ka_(IC.copy),onAction:doCopy});
-  K.grp=KG.group(kg,{label:'Actions',items:grpItems(false)});
+  /* chaque grande action a son « sweep » : la page se penche, puis une vague framboise la traverse au succès */
+  const mk=c=>{const e=document.createElement('div');e.className=c;return e},ka=mk('kact'),kr=mk('krow'),ks=mk('kact'),kc=mk('kact');kr.append(ks,kc);$('resBox').querySelector('.acts').append(ka,kr);
+  K.copy=KG.action(ka,{label:t('btn_copy'),pending:'Copie…',success:t('btn_copied'),disabled:true,icon:ka_(IC.copy),sweep:true,from:'center',onAction:doCopy});
+  K.save=KG.action(ks,{label:t('btn_save'),pending:'Enregistrement…',success:t('btn_saved'),disabled:true,icon:ka_(IC.bookmark),tone:'clear',sweep:true,from:'bottom',onAction:()=>$('bSave').click()});
+  K.clr=KG.action(kc,{label:t('btn_clr'),pending:'Effacement…',success:'Effacé',icon:ka_(IC.eraser),tone:'danger',sweep:true,from:'top',onAction:clearTab});
   /* Déplier : tuiles du kit pour « À retenir » et « Comment ça marche ? » */
   $$('.hp').forEach(hp=>{const tb=TABS[+hp.dataset.i];hp.innerHTML='';
     KG.accordion(hp,{items:[
