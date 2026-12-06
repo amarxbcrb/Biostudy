@@ -873,15 +873,15 @@ html #bc .hp .fold+.fold::before{display:block!important;content:"";position:abs
 #bc .hero{padding:0 4px 4px!important}
 #bc .hero h1{margin:10px 0 0!important;max-width:none!important;font-size:clamp(32px,9.4vw,44px)!important;font-weight:800;line-height:1.05!important;letter-spacing:-.03em}
 #bc .hs{margin:12px 0 0!important;max-width:30em!important;padding-left:12px!important;border-left:2px solid var(--acc)!important;font-size:14.5px!important;line-height:1.4!important}
-/* carte Valeur / Résultat : tuile à gauche, libellé puis champ + unité à droite */
-html #bc .cvc .vr{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;column-gap:14px!important;row-gap:8px!important;padding:16px 16px!important}
-#bc .cvc>.vr:first-child{padding-bottom:26px!important}
-#bc .cvc .swl+.vr{padding-top:26px!important}
-#bc .cvc .itl{grid-column:1!important;grid-row:1/3!important;align-self:start!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;border-radius:14px!important}
-#bc .cvc .lb{grid-column:2!important;grid-row:1!important;min-height:0!important;padding-top:2px;font-size:14px;color:var(--tx2)}
-#bc .cvc .ctl{grid-column:2!important;grid-row:2!important}
-#bc .cvc .swl{margin:0 16px 0 74px!important}
-#bc .cvc .swap{margin:-24px 0!important}
+/* carte Valeur / Résultat : icône ronde sur la ligne du libellé, champ + unité dessous sur toute la largeur */
+html #bc .cvc .vr{display:grid!important;grid-template-columns:44px minmax(0,1fr)!important;column-gap:14px!important;row-gap:14px!important;padding:18px 18px!important}
+#bc .cvc>.vr:first-child{padding-bottom:30px!important}
+#bc .cvc .swl+.vr{padding-top:30px!important}
+#bc .cvc .itl{grid-column:1!important;grid-row:1!important;align-self:center!important;margin:0!important;width:44px!important;height:44px!important;min-width:44px!important;border-radius:50%!important}
+#bc .cvc .lb{grid-column:2!important;grid-row:1!important;align-self:center!important;min-height:0!important;font-size:17px;font-weight:600;color:var(--tx)}
+#bc .cvc .ctl{grid-column:1/-1!important;grid-row:2!important}
+#bc .cvc .swl{margin:0 18px!important}
+#bc .cvc .swap{margin:-26px 0!important}
 #bc .vr.res .itl{color:var(--acc-tx)!important;background:var(--acc-soft)!important;box-shadow:inset 0 0 0 .75px rgba(255,255,255,.18),0 6px 18px -8px var(--acc-glow)!important}
 html[data-theme=light] #bc .vr.res .itl{box-shadow:inset 0 0 0 .75px rgba(0,0,0,.12)!important}
 #bc .vr.res .val{border-color:color-mix(in srgb,var(--acc) 55%,transparent)!important}
@@ -892,7 +892,6 @@ html[data-theme=light] #bc .vr.res .itl{box-shadow:inset 0 0 0 .75px rgba(0,0,0,
 #bc #resBox.ok .okc{background:radial-gradient(circle at 35% 30%,#fff,var(--acc) 60%,color-mix(in srgb,var(--acc) 70%,#000))!important;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.5),0 6px 18px -6px var(--acc-glow)!important}
 html[data-theme=light] #bc #resBox.ok .okc{background:radial-gradient(circle at 35% 30%,#636366,var(--acc) 60%,#000)!important}
 #upop{will-change:clip-path}
-#bc .cvc .itl .ic{width:22px;height:22px}
 @media(min-width:1024px) and (min-height:600px){#bc .stage>.hero{grid-row:1;grid-column:1;padding-top:24px!important}}
 /* v27 : boîtes = matière de GlassCard (github.com/bilalgursen/liquid-glass, MIT) : mêmes valeurs, en CSS
    sombre : #282828 à 62 %, flou 3 px saturé 150 %, ligne blanche à 45 % de 0,95 px juste à l'intérieur, contour noir à 17 % ;
@@ -903,6 +902,24 @@ html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){--gcard-sh:0 16.5px 36px r
 html[data-theme=light]:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){background:rgba(255,255,255,.85)!important;box-shadow:var(--gcard-sh)!important}
 html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp)::before,html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp)::after{display:none!important}
 html:not([data-wall]) #bc .hp.fgrp .fold{background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v28 : lumière diffuse derrière le verre, titre qui prend la lumière, coins plus doux, barre qui couvre chaque libellé */
+html:not([data-theme=light]):not([data-wall]) #bc::before{inset:0!important;background:
+  radial-gradient(78% 52% at 104% -4%,rgba(214,218,236,.55),rgba(150,155,180,.2) 45%,transparent 74%),
+  radial-gradient(65% 38% at -8% 42%,rgba(150,155,182,.17),transparent 70%),
+  radial-gradient(80% 44% at 108% 76%,rgba(175,180,205,.28),transparent 72%),
+  radial-gradient(100% 34% at 40% 112%,rgba(255,255,255,.1),transparent 70%),
+  linear-gradient(180deg,#0b0b0e,#000 55%,#050507)!important;filter:none!important;opacity:1!important}
+html[data-theme=light]:not([data-wall]) #bc::before{inset:0!important;background:
+  radial-gradient(70% 48% at 104% -4%,rgba(255,255,255,.95),transparent 72%),
+  radial-gradient(65% 38% at -8% 42%,rgba(190,195,215,.35),transparent 70%),
+  radial-gradient(75% 40% at 108% 78%,rgba(200,205,225,.4),transparent 70%),
+  linear-gradient(180deg,#ececf1,#f4f4f7 55%,#e9e9ef)!important;filter:none!important;opacity:1!important}
+html:not([data-wall]) #bc .hero h1{background:radial-gradient(42% 30% at 100% 0%,#fff,rgba(255,255,255,0)) fixed,linear-gradient(180deg,#fff 0%,#f2f2f6 42%,#a3a5b1 100%)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent}
+html[data-theme=light]:not([data-wall]) #bc .hero h1{background:radial-gradient(42% 30% at 100% 0%,#000,rgba(0,0,0,0)) fixed,linear-gradient(180deg,#000 0%,#1c1c1e 42%,#6c6e7a 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html:not([data-wall]) #bc :is(.card,#resBox,.hp.fgrp){border-radius:32px!important}
+#bc .nb{flex:1 1 auto!important;min-width:max-content!important;padding-inline:9px!important}
+@media(max-width:359px){#bc .nb{font-size:11.5px!important;padding-inline:6px!important}}
 </style>
 </head>
 <body>
@@ -1254,7 +1271,7 @@ const field=(id,cls,al,mode,ph='')=>`<input id="${id}" class="${cls}" type="text
 /* icônes : Tabler Icons (tabler.io, MIT), trait 2 px, un seul pack pour tout l'outil */
 const TBI={"weight":"<path d=\"M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/> <path d=\"M6.835 9h10.33a1 1 0 0 1 .984 .821l1.637 9a1 1 0 0 1 -.984 1.179h-13.604a1 1 0 0 1 -.984 -1.179l1.637 -9a1 1 0 0 1 .984 -.821\"/>","drop2":"<path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\"/>","flask2":"<path d=\"M6.1 15h11.8\"/> <path d=\"M14 3v7.342a6 6 0 0 1 1.318 10.658h-6.635a6 6 0 0 1 1.317 -10.66v-7.34h4\"/> <path d=\"M9 3h6\"/>","tube":"<path d=\"M15 3v15a3 3 0 0 1 -6 0v-15\"/> <path d=\"M9 12h6\"/> <path d=\"M8 3h8\"/>","calc": "<path d=\"M12 12v.01\"/> <path d=\"M19.071 4.929c-1.562 -1.562 -6 .337 -9.9 4.243c-3.905 3.905 -5.804 8.337 -4.242 9.9c1.562 1.561 6 -.338 9.9 -4.244c3.905 -3.905 5.804 -8.337 4.242 -9.9\"/> <path d=\"M4.929 4.929c-1.562 1.562 .337 6 4.243 9.9c3.905 3.905 8.337 5.804 9.9 4.242c1.561 -1.562 -.338 -6 -4.244 -9.9c-3.905 -3.905 -8.337 -5.804 -9.9 -4.242\"/>", "beaker": "<path d=\"M6.1 15h11.8\"/> <path d=\"M14 3v7.342a6 6 0 0 1 1.318 10.658h-6.635a6 6 0 0 1 1.317 -10.66v-7.34h4\"/> <path d=\"M9 3h6\"/>", "flask": "<path d=\"M9 3l6 0\"/> <path d=\"M10 9l4 0\"/> <path d=\"M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6\"/>", "scale": "<path d=\"M7 20l10 0\"/> <path d=\"M6 6l6 -1l6 1\"/> <path d=\"M12 3l0 17\"/> <path d=\"M9 12l-3 -6l-3 6a3 3 0 0 0 6 0\"/> <path d=\"M21 12l-3 -6l-3 6a3 3 0 0 0 6 0\"/>", "weight": "<path d=\"M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\"/> <path d=\"M6.835 9h10.33a1 1 0 0 1 .984 .821l1.637 9a1 1 0 0 1 -.984 1.179h-13.604a1 1 0 0 1 -.984 -1.179l1.637 -9a1 1 0 0 1 .984 -.821\"/>", "box": "<path d=\"M21 16.008v-8.018a1.98 1.98 0 0 0 -1 -1.717l-7 -4.008a2.016 2.016 0 0 0 -2 0l-7 4.008c-.619 .355 -1 1.01 -1 1.718v8.018c0 .709 .381 1.363 1 1.717l7 4.008a2.016 2.016 0 0 0 2 0l7 -4.008c.619 -.355 1 -1.01 1 -1.718\"/> <path d=\"M12 22v-10\"/> <path d=\"M12 12l8.73 -5.04\"/> <path d=\"M3.27 6.96l8.73 5.04\"/>", "drop": "<path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\"/>", "hist": "<path d=\"M12 8l0 4l2 2\"/> <path d=\"M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5\"/>", "sun": "<path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\"/> <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\"/>", "moon": "<path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\"/>", "img": "<path d=\"M15 8h.01\"/> <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\"/> <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\"/> <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\"/>", "menu": "<path d=\"M4 6l16 0\"/> <path d=\"M4 12l16 0\"/> <path d=\"M4 18l16 0\"/>", "copy": "<path d=\"M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666\"/> <path d=\"M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1\"/>", "bookmark": "<path d=\"M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4\"/>", "eraser": "<path d=\"M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3\"/> <path d=\"M18 13.3l-6.3 -6.3\"/>", "check": "<path d=\"M5 12l5 5l10 -10\"/>", "close": "<path d=\"M18 6l-12 12\"/> <path d=\"M6 6l12 12\"/>", "info": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/> <path d=\"M12 9h.01\"/> <path d=\"M11 12h1v4h1\"/>", "warn": "<path d=\"M12 9v4\"/> <path d=\"M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0\"/> <path d=\"M12 16h.01\"/>", "chev": "<path d=\"M9 6l6 6l-6 6\"/>", "list": "<path d=\"M6 9l6 6l6 -6\"/>", "plus": "<path d=\"M12 5l0 14\"/> <path d=\"M5 12l14 0\"/>", "minus": "<path d=\"M5 12l14 0\"/>", "dl": "<path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2\"/> <path d=\"M7 11l5 5l5 -5\"/> <path d=\"M12 4l0 12\"/>", "arrow": "<path d=\"M5 12l14 0\"/> <path d=\"M13 18l6 -6\"/> <path d=\"M13 6l6 6\"/>", "grow": "<path d=\"M3 17l6 -6l4 4l8 -8\"/> <path d=\"M14 7l7 0l0 7\"/>", "save": "<path d=\"M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2\"/> <path d=\"M10 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\"/> <path d=\"M14 4l0 4l-6 0l0 -4\"/>", "tag": "<path d=\"M6.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/> <path d=\"M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592 -5.592a2.41 2.41 0 0 0 0 -3.408l-7.71 -7.71a2 2 0 0 0 -1.414 -.586h-5.172a3 3 0 0 0 -3 3\"/>", "lang": "<path d=\"M9 6.371c0 4.418 -2.239 6.629 -5 6.629\"/> <path d=\"M4 6.371h7\"/> <path d=\"M5 9c0 2.144 2.252 3.908 6 4\"/> <path d=\"M12 20l4 -9l4 9\"/> <path d=\"M19.1 18h-6.2\"/> <path d=\"M6.694 3l.793 .582\"/>", "pencil": "<path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\"/> <path d=\"M13.5 6.5l4 4\"/>", "equal": "<path d=\"M5 10h14\"/> <path d=\"M5 14h14\"/>", "dots": "<path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/> <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/> <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\"/>", "swap": "<path d=\"M7 3l0 18\"/> <path d=\"M10 6l-3 -3l-3 3\"/> <path d=\"M20 18l-3 3l-3 -3\"/> <path d=\"M17 21l0 -18\"/>", "help": "<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\"/> <path d=\"M12 16v.01\"/> <path d=\"M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483\"/>"};
 Object.entries(TBI).forEach(([k,d])=>IC[k]=lu(d));
-const row=(tb,v,cls='')=>`<div class="vr${cls}" id="${tb.id}-r-${v.k}">${tb.conv?`<i class="itl" aria-hidden="true">${IC[v.k==='b'?'flask2':({mass:'weight',vol:'tube',conc:'drop2'})[tb.id]||tb.ic]}</i>`:''}<div class="lb">${tb.conv?'':`<span class="sym" style="--sc:var(--c-${DC[v.dim]})">${v.sh}</span>`}<span class="ln" data-key="v_${v.n}"></span>${tb.conv?'':`<span class="ls" data-key="s_${v.n}"></span>`}</div>
+const row=(tb,v,cls='')=>`<div class="vr${cls}" id="${tb.id}-r-${v.k}">${tb.conv?`<i class="itl" aria-hidden="true">${IC[v.k==='b'?'equal':'pencil']}</i>`:''}<div class="lb">${tb.conv?'':`<span class="sym" style="--sc:var(--c-${DC[v.dim]})">${v.sh}</span>`}<span class="ln" data-key="v_${v.n}"></span>${tb.conv?'':`<span class="ls" data-key="s_${v.n}"></span>`}</div>
 <div class="ctl">${field(`${tb.id}-${v.k}`,'val','v_'+v.n,'decimal',v.ph)}<span class="x10">×10</span>${field(`${tb.id}-${v.k}-e`,'exp','a_exp','text','0')}${unitCtl(`${tb.id}-${v.k}-u`,v.dim,v.u)}</div></div>`;
 const SWAP='<svg viewBox="0 0 24 24" aria-hidden="true">'+TBI.swap+'</svg>';
 $('views').innerHTML=TABS.map((tb,i)=>{const vv=k=>tb.vars.find(v=>v.k===k);
